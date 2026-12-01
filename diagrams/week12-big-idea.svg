@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 248" role="img" aria-label="Week 12 Big Idea: Word Jar, Word Web, and The Horse Test">
+  <defs>
+    <marker id="arrow-patina" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1 1 L 7 4 L 1 7 z" fill="#5fb8a6"/>
+    </marker>
+    <marker id="arrow-muted" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1 1 L 7 4 L 1 7 z" fill="#787d87"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas ground -->
+  <rect x="0" y="0" width="840" height="248" rx="12" fill="#111214"/>
+
+  <!-- Panel connectors -->
+  <path d="M 278 124 L 291 124" stroke="#787d87" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow-muted)"/>
+  <path d="M 548 124 L 561 124" stroke="#787d87" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow-muted)"/>
+
+  <!-- PANEL 1: Word Jar (Random) -->
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <rect x="24" y="16" width="252" height="216" rx="10" fill="#15171a" stroke="#262b33" stroke-width="1.5"/>
+    <rect x="44" y="16" width="212" height="3" rx="1.5" fill="#7aa7d9"/>
+    <text x="150" y="46" text-anchor="middle" fill="#7aa7d9" font-size="15" font-weight="600">1. Word Jar (Random)</text>
+
+    <!-- Jar silhouette -->
+    <rect x="116" y="64" width="68" height="12" rx="4" fill="#191c21" stroke="#7aa7d9" stroke-width="1.5"/>
+    <path d="M 118 76 L 104 91 Q 96 99 96 111 L 96 156 Q 96 168 108 168 L 192 168 Q 204 168 204 156 L 204 111 Q 204 99 196 91 L 182 76 Z" fill="#111214" stroke="#7aa7d9" stroke-width="1.5"/>
+
+    <!-- Scattered word pills -->
+    <g transform="rotate(-7 127 106)">
+      <rect x="106" y="94" width="42" height="24" rx="6" fill="#191c21" stroke="#7aa7d9" stroke-opacity="0.65" stroke-width="1.2"/>
+      <text x="127" y="111" text-anchor="middle" fill="#eceae4" font-size="13.5" font-weight="600">dog</text>
+    </g>
+    <g transform="rotate(8 171 108)">
+      <rect x="153" y="96" width="36" height="24" rx="6" fill="#191c21" stroke="#7aa7d9" stroke-opacity="0.65" stroke-width="1.2"/>
+      <text x="171" y="113" text-anchor="middle" fill="#eceae4" font-size="13.5" font-weight="600">bit</text>
+    </g>
+    <g transform="rotate(5 129 143)">
+      <rect x="106" y="131" width="46" height="24" rx="6" fill="#191c21" stroke="#7aa7d9" stroke-opacity="0.65" stroke-width="1.2"/>
+      <text x="129" y="148" text-anchor="middle" fill="#eceae4" font-size="13.5" font-weight="600">man</text>
+    </g>
+    <g transform="rotate(-6 175 144)">
+      <rect x="156" y="132" width="38" height="24" rx="6" fill="#191c21" stroke="#7aa7d9" stroke-opacity="0.65" stroke-width="1.2"/>
+      <text x="175" y="149" text-anchor="middle" fill="#eceae4" font-size="13.5" font-weight="600">the</text>
+    </g>
+
+    <text x="150" y="201" text-anchor="middle" fill="#a8abb2" font-size="14">No order. Sounds random.</text>
+  </g>
+
+  <!-- PANEL 2: Word Web (Markov -> BERT) -->
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <rect x="294" y="16" width="252" height="216" rx="10" fill="#15171a" stroke="#262b33" stroke-width="1.5"/>
+    <rect x="314" y="16" width="212" height="3" rx="1.5" fill="#5fb8a6"/>
+    <text x="420" y="46" text-anchor="middle" fill="#5fb8a6" font-size="14.5" font-weight="600">2. Word Web (Markov → BERT)</text>
+
+    <!-- Subject / Verb / Object arcs -->
+    <path d="M 339 109 Q 379.5 72 417 107" fill="none" stroke="#5fb8a6" stroke-width="1.8" marker-end="url(#arrow-patina)"/>
+    <text x="379" y="81" text-anchor="middle" fill="#5fb8a6" font-size="13" font-weight="500">who</text>
+
+    <path d="M 423 109 Q 460.5 72 498 107" fill="none" stroke="#5fb8a6" stroke-width="1.8" marker-end="url(#arrow-patina)"/>
+    <text x="462" y="81" text-anchor="middle" fill="#5fb8a6" font-size="13" font-weight="500">whom</text>
+
+    <!-- Long-range attention arc -->
+    <path d="M 339 141 Q 420 172 501 141" fill="none" stroke="#5fb8a6" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <circle cx="339" cy="141" r="2.8" fill="#5fb8a6"/>
+    <circle cx="501" cy="141" r="2.8" fill="#5fb8a6"/>
+    <text x="420" y="170" text-anchor="middle" fill="#a8abb2" font-size="13">whole-sentence link</text>
+
+    <!-- Word chips -->
+    <rect x="312" y="111" width="54" height="28" rx="7" fill="#191c21" stroke="#5fb8a6" stroke-width="1.4"/>
+    <text x="339" y="130" text-anchor="middle" fill="#eceae4" font-size="14" font-weight="600">dog</text>
+
+    <rect x="393" y="111" width="54" height="28" rx="7" fill="#191c21" stroke="#5fb8a6" stroke-width="1.4"/>
+    <text x="420" y="130" text-anchor="middle" fill="#eceae4" font-size="14" font-weight="600">bit</text>
+
+    <rect x="474" y="111" width="54" height="28" rx="7" fill="#191c21" stroke="#5fb8a6" stroke-width="1.4"/>
+    <text x="501" y="130" text-anchor="middle" fill="#eceae4" font-size="14" font-weight="600">man</text>
+
+    <text x="420" y="196" text-anchor="middle" fill="#a8abb2" font-size="14">Links who did what</text>
+    <text x="420" y="215" text-anchor="middle" fill="#a8abb2" font-size="14">across the sentence.</text>
+  </g>
+
+  <!-- PANEL 3: The Horse Test (Clever Hans) -->
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <rect x="564" y="16" width="252" height="216" rx="10" fill="#15171a" stroke="#262b33" stroke-width="1.5"/>
+    <rect x="584" y="16" width="212" height="3" rx="1.5" fill="#d9a45b"/>
+    <text x="690" y="46" text-anchor="middle" fill="#d9a45b" font-size="14.5" font-weight="600">3. The Horse Test (Clever Hans)</text>
+
+    <!-- Score drop badge -->
+    <rect x="586" y="70" width="208" height="94" rx="10" fill="#191c21" stroke="#d9a45b" stroke-opacity="0.5" stroke-width="1.4"/>
+
+    <rect x="598" y="82" width="72" height="70" rx="8" fill="#111214" stroke="#262b33" stroke-width="1.2"/>
+    <text x="634" y="117" text-anchor="middle" fill="#eceae4" font-size="25" font-weight="700">77</text>
+    <text x="634" y="139" text-anchor="middle" fill="#a8abb2" font-size="13">With cue</text>
+
+    <path d="M 675 117 L 700 117" stroke="#d9a45b" stroke-width="2.5" stroke-linecap="round"/>
+    <polygon points="697,111 707,117 697,123" fill="#d9a45b"/>
+
+    <rect x="710" y="82" width="72" height="70" rx="8" fill="#111214" stroke="#d9a45b" stroke-opacity="0.7" stroke-width="1.2"/>
+    <text x="746" y="117" text-anchor="middle" fill="#d9a45b" font-size="25" font-weight="700">53</text>
+    <text x="746" y="139" text-anchor="middle" fill="#d9a45b" font-size="13">No cue</text>
+
+    <text x="690" y="196" text-anchor="middle" fill="#a8abb2" font-size="14">High score != real</text>
+    <text x="690" y="215" text-anchor="middle" fill="#a8abb2" font-size="14">understanding.</text>
+  </g>
+</svg>

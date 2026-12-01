@@ -1,0 +1,13 @@
+{
+  "name": "week12-text-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Week 12 — Illustrated dark-mode Text Deconstruction, AI Understanding & ml5.js Reading Room and Studio.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test week12.test.cjs",
+    "build": "node scripts/build.cjs"
+  }
+}

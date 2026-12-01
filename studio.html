@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#111214">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <title>Week 12 Studio — Text, Markov, Attention &amp; ml5.js (p5@2.3.4 + ml5@1.4.0)</title>
+  <link rel="stylesheet" href="./studio.css">
+  <script defer src="./vendor/p5.min.js"></script>
+  <script defer src="./vendor/ml5.min.js"></script>
+  <script defer src="./text-core.js"></script>
+  <script defer src="./studio-app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main-content">Skip to studio workspace</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">ICM · WEEK 12</span>
+      <span class="brand-title">Homework-Mimi-04 Interactive Study Studio</span>
+    </div>
+    <div class="runtime-badges" aria-label="Offline library status">
+      <span class="pill" id="p5-version-pill">p5@2.3.4: loading…</span>
+      <span class="pill" id="ml5-version-pill">ml5@1.4.0: loading…</span>
+      <a class="pill" href="./">Reading Room</a>
+      <a class="pill" href="./portable.html">Portable HTML</a>
+      <a class="pill" href="https://github.com/noesis-atelier/week12-text-studio" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="shell">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">To what extent can we deconstruct language and put it back together again?</span>
+        <h1>Deconstruct Text, Test Markov Theories &amp; Probe Understanding</h1>
+        <p class="muted">
+          Offline-ready interactive workspace grounded in Mimi Yin's four p5.js 2.3.4 sketches
+          (<code>Bx95ZWp2z</code>, <code>cgHx2OeKd</code>, <code>-mE9aOLiU</code>, <code>gqA1THrae</code>),
+          the <em>Quanta Magazine</em> reading-comprehension debate (<code>GLUE</code>, <code>BERT</code>,
+          <code>Clever Hans</code>), and Coding Train's <code>ml5@1.4.0</code> Teachable Machine classifier.
+        </p>
+      </div>
+      <div class="corpus-bar">
+        <label for="corpus-select" class="mono">Active Week 12 Corpus</label>
+        <select id="corpus-select" aria-label="Select Week 12 text corpus">
+          <option value="turkey">turkey.txt (cgHx2OeKd — 64 tokens)</option>
+          <option value="america">america.txt (-mE9aOLiU — 143 tokens)</option>
+          <option value="virgeon">virgeon.txt (gqA1THrae — 452 tokens)</option>
+          <option value="bang">bang.txt (gqA1THrae — 181 tokens)</option>
+          <option value="ted">Bx95ZWp2z ("Ted fed Fred bread...")</option>
+        </select>
+        <div id="corpus-stats" class="mono muted" aria-live="polite">Loading corpora…</div>
+      </div>
+    </section>
+
+    <div class="tablist" role="tablist" aria-label="Week 12 study modules">
+      <button type="button" role="tab" class="tab-btn" id="tab-btn-tokenize" data-tab="tokenize" aria-selected="true" aria-controls="panel-tokenize">
+        1. Tokenize &amp; Word Cloud
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tab-btn-scramble" data-tab="scramble" aria-selected="false" aria-controls="panel-scramble">
+        2. Scramble &rarr; Markov Lab
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tab-btn-attention" data-tab="attention" aria-selected="false" aria-controls="panel-attention">
+        3. Attention &amp; Clever Hans
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tab-btn-ml5" data-tab="ml5" aria-selected="false" aria-controls="panel-ml5">
+        4. ml5.js 1.x &amp; Final Project
+      </button>
+    </div>
+
+    <!-- TAB 1: TOKENIZE & WORD CLOUD -->
+    <section id="panel-tokenize" role="tabpanel" aria-labelledby="tab-btn-tokenize">
+      <div class="grid-2">
+        <article class="panel">
+          <span class="eyebrow">Sketches Bx95ZWp2z &amp; -mE9aOLiU</span>
+          <h2>Deconstruct &amp; Clean with Regex</h2>
+          <p class="muted">
+            Paste custom text or inspect the selected Week 12 corpus. Tokens are split on whitespace
+            (<code>splitTokens</code>) and stripped via <code>/[-_:;.,!?()]/g</code>, <code>.toLowerCase()</code>, and <code>.trim()</code>.
+          </p>
+          <label for="custom-text-input" class="mono">Editable Corpus Text</label>
+          <textarea id="custom-text-input" rows="5"></textarea>
+          <div class="controls-row">
+            <button type="button" id="apply-custom-btn" class="primary">Re-tokenize Text</button>
+            <button type="button" id="reset-corpus-btn">Reset to Selected File</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Token</th>
+                  <th>Count (<code>word_count</code>)</th>
+                </tr>
+              </thead>
+              <tbody id="freq-table-body"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <span class="eyebrow">p5.js 2.3.4 Canvas</span>
+          <h2>Proportional Word Cloud (<code>-mE9aOLiU</code>)</h2>
+          <p class="muted">
+            Visualizes top vocabulary frequencies proportional to <code>word_count[word]</code> inside a bundled p5 2.3.4 sketch.
+          </p>
+          <div id="wordcloud-canvas-host" class="canvas-host"></div>
+          <pre class="code-block">async function setup() {
+  const lines = await loadStrings("corpora/america.txt");
+  for (const raw of splitTokens(lines.join(" "))) {
+    const clean = raw.replace(/[-_:;.,!?()]/g, "").toLowerCase().trim();
+    if (clean) word_count[clean] = (word_count[clean] || 0) + 1;
+  }
+}</pre>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: SCRAMBLE -> MARKOV LAB -->
+    <section id="panel-scramble" role="tabpanel" aria-labelledby="tab-btn-scramble" hidden>
+      <div class="grid-2">
+        <article class="panel">
+          <span class="eyebrow">cgHx2OeKd (Unigram) vs. gqA1THrae (Markov)</span>
+          <h2>Random Word Scramble &rarr; Seeded Markov Chain</h2>
+          <div class="controls-row">
+            <label class="mono">Order
+              <select id="markov-order">
+                <option value="1">Order 1 (word_chain[w])</option>
+                <option value="2">Order 2 (2-word N-gram)</option>
+              </select>
+            </label>
+            <label class="mono">Seed
+              <input id="markov-seed" type="number" value="20" min="1" max="9999" style="width:88px">
+            </label>
+            <label class="mono">Length
+              <input id="markov-length" type="number" value="18" min="5" max="60" style="width:88px">
+            </label>
+          </div>
+          <div class="controls-row">
+            <label class="mono">
+              <input type="checkbox" id="mashup-toggle"> Mashup with <code>bang.txt</code>
+            </label>
+            <button type="button" id="run-markov-btn" class="primary">Generate Comparison</button>
+          </div>
+
+          <h3>Unigram Scramble (<code>cgHx2OeKd</code>)</h3>
+          <div id="scramble-output" class="output-box mono" aria-live="polite"></div>
+
+          <h3 style="margin-top:14px">Seeded Markov Sequence (<code>gqA1THrae</code>)</h3>
+          <div id="markov-output" class="output-box mono" aria-live="polite"></div>
+
+          <h3 style="margin-top:14px">Mimi's Pre-Reading Theory Box</h3>
+          <p class="muted">How would you improve Random Word Scramble to make sequences more "sensical"?</p>
+          <textarea id="theory-note-input" rows="3" placeholder="Record your pre-reading hypothesis (saved locally in browser)..."></textarea>
+          <div class="controls-row">
+            <button type="button" id="save-notes-btn">Save Notes</button>
+            <button type="button" id="export-notes-btn">Export Notes JSON</button>
+          </div>
+        </article>
+
+        <article class="panel">
+          <span class="eyebrow">p5.js 2.3.4 Transition Graph</span>
+          <h2><code>word_chain</code> Adjacency Visualizer</h2>
+          <p class="muted">
+            Plots unique transitions from the active Markov chain; thicker arcs show higher transition multiplicity.
+          </p>
+          <div id="markov-canvas-host" class="canvas-host"></div>
+          <div id="chain-sample-box" class="code-block" style="margin-top:12px"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 3: ATTENTION & CLEVER HANS EXPLORER -->
+    <section id="panel-attention" role="tabpanel" aria-labelledby="tab-btn-attention" hidden>
+      <div class="grid-2">
+        <article class="panel">
+          <span class="eyebrow">Tal Linzen &amp; Jakob Uszkoreit</span>
+          <h2>Self-Attention Syntax Explorer</h2>
+          <p class="muted">
+            Compare Tal Linzen's minimal pair where bag-of-words counts are identical yet subject/object roles invert.
+          </p>
+          <div class="controls-row">
+            <button type="button" class="primary sentence-btn" data-sentence="a man bit the dog" aria-pressed="true">a man bit the dog</button>
+            <button type="button" class="sentence-btn" data-sentence="a dog bit the man" aria-pressed="false">a dog bit the man</button>
+          </div>
+          <div id="attention-summary" class="output-box mono" aria-live="polite"></div>
+          <div id="attention-heatmap" class="heatmap-grid" aria-label="Attention weight matrix"></div>
+        </article>
+
+        <article class="panel">
+          <span class="eyebrow">Clever Hans &amp; Masked LM</span>
+          <h2>Shortcut Fragility &amp; Annotation Prompt</h2>
+          <div class="controls-row">
+            <label class="mono">
+              <input type="checkbox" id="clever-hans-toggle"> Scrub spurious cue word (<code>"not"</code>)
+            </label>
+          </div>
+          <div id="clever-hans-status" class="output-box" aria-live="polite"></div>
+
+          <h3 style="margin-top:14px">Masked LM Cloze (<code>BERT</code>)</h3>
+          <p class="muted">
+            <em>"George Bush was [MASK] in Connecticut in 1946"</em> &mdash; bidirectional context predicts
+            <code>born</code> using both left (<em>George Bush was</em>) and right (<em>in Connecticut in 1946</em>).
+          </p>
+
+          <h3 style="margin-top:14px">Mimi's Annotation Prompt</h3>
+          <p class="muted"><em>"What does it mean to understand something? Highlight 1 thing you understand. And 1 thing you don't understand."</em></p>
+          <textarea id="annotation-note-input" rows="3" placeholder="1 thing I understand / 1 thing I don't understand..."></textarea>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 4: ML5.JS 1.X & FINAL PROJECT COLLECTOR -->
+    <section id="panel-ml5" role="tabpanel" aria-labelledby="tab-btn-ml5" hidden>
+      <div class="grid-2">
+        <article class="panel">
+          <span class="eyebrow">Coding Train kwcillcWOg0 &amp; ml5@1.4.0</span>
+          <h2>Teachable Machine <code>imageClassifier</code> Sandbox</h2>
+          <p class="muted">
+            Live network model loads and webcam access remain <strong>paused by default</strong> so offline
+            study never fires unexpected requests. Use the offline simulation below or click explicitly to test live <code>ml5.imageClassifier</code>.
+          </p>
+          <pre class="code-block">const modelURL = "https://teachablemachine.withgoogle.com/models/bXy2kDNi/";
+classifier = await ml5.imageClassifier(modelURL + "model.json", { flipped: true });
+classifier.classifyStart(video, gotResult);</pre>
+          <div class="controls-row">
+            <button type="button" id="ml5-sim-btn" class="primary">Run Offline Classification Demo</button>
+            <button type="button" id="ml5-live-btn">Load Live ml5 Classifier (User Click Only)</button>
+          </div>
+          <div id="ml5-output" class="output-box mono" aria-live="polite">Offline mode active. Click a button above to test.</div>
+        </article>
+
+        <article class="panel">
+          <span class="eyebrow">Final Project Prep</span>
+          <h2>Source Material Collector</h2>
+          <p class="muted">
+            Gather your questions, code snippets, images, sounds, colors, and text corpora locally in your browser:
+          </p>
+          <div class="checklist-grid">
+            <label class="mono">Images <input id="fp-images" type="text" placeholder="e.g. sprites, dataset classes"></label>
+            <label class="mono">Sounds <input id="fp-sounds" type="text" placeholder="e.g. synth loops, spoken audio"></label>
+            <label class="mono">Colors <input id="fp-colors" type="text" placeholder="e.g. #111214, #5fb8a6"></label>
+            <label class="mono">Text <input id="fp-text" type="text" placeholder="e.g. virgeon.txt, quotes"></label>
+          </div>
+          <div class="controls-row">
+            <button type="button" id="save-fp-btn" class="primary">Save Collector Checklist</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div id="studio-status" class="status-banner" aria-live="polite">Studio initializing…</div>
+
+    <footer>
+      <span>week12-text-studio · Text &amp; Understanding · Bundled p5@2.3.4 + ml5@1.4.0</span>
+      <span><a href="./">Reading Room</a> · <a href="./portable.html">Portable HTML</a></span>
+    </footer>
+  </main>
+</body>
+</html>

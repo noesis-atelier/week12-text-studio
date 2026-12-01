@@ -1,0 +1,110 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const test = require("node:test");
+
+const ROOT_DIR = __dirname;
+const textCore = require(path.join(ROOT_DIR, "text-core.js"));
+const readerApp = require(path.join(ROOT_DIR, "reader-app.js"));
+const { buildAll } = require(path.join(ROOT_DIR, "scripts", "build.cjs"));
+
+test("build.cjs emits dist/ and standalone offline portable.html", () => {
+  const res = buildAll();
+  assert.ok(res.portableBytes > 100000, "portable.html must inline assets cleanly");
+  for (const rel of [
+    "portable.html",
+    "dist/index.html",
+    "dist/studio.html",
+    "dist/portable.html",
+    "dist/manifest.webmanifest",
+    "dist/sw.js",
+    "dist/.nojekyll",
+  ]) {
+    assert.equal(fs.existsSync(path.join(ROOT_DIR, rel)), true, `Missing build artifact: ${rel}`);
+  }
+});
+
+test("index.html and portable.html are dark editorial, self-contained, and free of external scripts", () => {
+  const html = fs.readFileSync(path.join(ROOT_DIR, "index.html"), "utf8");
+  const portable = fs.readFileSync(path.join(ROOT_DIR, "portable.html"), "utf8");
+
+  assert.ok(html.includes('<meta name="color-scheme" content="dark">'));
+  assert.ok(html.includes('href="./manifest.webmanifest"'));
+  assert.ok(html.includes('class="mobile-bottom-nav"'));
+  assert.ok(html.includes('class="manifest-grid"'));
+
+  for (const figId of [
+    "fig-glue-leap",
+    "fig-word-order",
+    "fig-treelike-bert",
+    "fig-recipe-vs-science",
+    "fig-clever-hans-drop",
+  ]) {
+    assert.ok(html.includes(`id="${figId}"`), `Missing inline figure ${figId}`);
+    assert.ok(portable.includes(`id="${figId}"`), `Missing inline figure ${figId} in portable.html`);
+  }
+
+  assert.ok(portable.includes('data-portable="true"'));
+  assert.ok(portable.includes("window.__PORTABLE_CORPORA__"));
+  assert.equal(
+    /<(?:script|link)\b[^>]*(?:src|href)=["']https?:\/\//i.test(portable),
+    false,
+    "portable.html must not load external HTTP/HTTPS scripts or stylesheets"
+  );
+  assert.equal(
+    /<(?:script|link)\b[^>]*(?:src|href)=["']https?:\/\//i.test(html),
+    false,
+    "index.html must not load external HTTP/HTTPS scripts or stylesheets"
+  );
+});
+
+test("Web App Manifest, dark SVGs, and CSS design tokens are valid", () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, "manifest.webmanifest"), "utf8"));
+  assert.equal(manifest.display, "standalone");
+  assert.equal(manifest.theme_color, "#111214");
+  assert.equal(manifest.background_color, "#111214");
+  for (const icon of manifest.icons) {
+    assert.equal(fs.existsSync(path.join(ROOT_DIR, icon.src)), true, `Missing manifest icon ${icon.src}`);
+  }
+
+  for (const svgName of [
+    "week12-big-idea.svg",
+    "reading-manifest-map.svg",
+    "scramble-to-attention.svg",
+    "clever-hans-vs-understanding.svg",
+    "p5-async-and-ml5-pipeline.svg",
+  ]) {
+    const svg = fs.readFileSync(path.join(ROOT_DIR, "diagrams", svgName), "utf8");
+    for (const lightHex of ["#f5f1e8", "#f2f0fa", "#e8f3ea", "#fbf2e9"]) {
+      assert.equal(svg.includes(lightHex), false, `${svgName} contains light pastel ${lightHex}`);
+    }
+  }
+
+  for (const cssFile of ["reader.css", "studio.css"]) {
+    const css = fs.readFileSync(path.join(ROOT_DIR, cssFile), "utf8");
+    assert.ok(css.includes("color-scheme: dark;"));
+    assert.ok(css.includes("#111214"));
+    assert.equal(css.includes("#faf8f4"), false);
+    assert.equal(css.includes("#0e1418"), false);
+  }
+});
+
+test("text-core.js and reader-app.js helpers behave deterministically", () => {
+  assert.deepEqual(textCore.tokenize("Ted fed Fred. FRED!"), ["ted", "fed", "fred", "fred"]);
+  const corpus = fs.readFileSync(path.join(ROOT_DIR, "corpora", "virgeon.txt"), "utf8");
+  const chain = textCore.buildMarkovChain(corpus, { order: 1 });
+  const a = textCore.generateMarkov(chain, { seed: 20, length: 12 });
+  const b = textCore.generateMarkov(chain, { seed: 20, length: 12 });
+  assert.deepEqual(a, b);
+  assert.equal(a.length, 12);
+
+  let notes = {};
+  notes = readerApp.setParagraphNote(notes, "p-11", "Attention links subject and verb.");
+  notes = readerApp.setParagraphNote(notes, "p-17", "Scrubbing cues drops 77 -> 53.");
+  const grouped = readerApp.groupNotesBySection(notes);
+  assert.equal(grouped.length, 2);
+  assert.equal(grouped[0].sectionId, "sec-3");
+  assert.equal(grouped[1].sectionId, "sec-5");
+});
