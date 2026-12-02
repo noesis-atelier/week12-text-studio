@@ -1,4 +1,4 @@
-const CACHE_NAME = "week12-text-studio-v12";
+const CACHE_NAME = "week12-text-studio-v13";
 const BASE_PATH = new URL("./", self.location).pathname;
 const PORTAL_PREFIX = BASE_PATH + "portal";
 

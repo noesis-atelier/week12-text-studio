@@ -55,6 +55,11 @@ Why does `random(words)` sound absurd? Every draw forgets the previous word (`0`
 
 ## 3. Step 3: Teachable Machine (`kwcillcWOg0`) + `ml5.js 1.x` 5-Step Walkthrough
 
+!!! info "Conceptual Bridge · Teachable Machine ↔ BERT & Clever Hans"
+    Why does Week 12 pair an image classifier video (`kwcillcWOg0`) with a reading-comprehension essay? Both Teachable Machine and BERT are **statistical pattern learners** that minimize training error using whichever cues separate classes fastest. Just as BERT exploited `"not"` as a Clever Hans shortcut (`77 → 53`), a webcam model trained with Class A against a sunny window and Class B against a dark wall memorizes **background brightness or shirt color** instead of your hand gesture—test it by switching rooms or checking `{ flipped: true }`!
+
+    **中文桥梁：** Teachable Machine 与 BERT 本质上都靠统计相关性区分类别：若训练照片 A 背后是亮窗、B 背后是暗墙，模型记住的往往是**背景亮度**而非真实手势——换个房间或检查 `{ flipped: true }` 就能立刻拆穿“聪明汉斯”式投机！
+
 **Version Bridge (`0.x` video vs. `1.x` live runtime):** Coding Train's video (`kwcillcWOg0`) uses legacy `ml5 0.x` (`preload()`, `classifier.classify()`, and error-first `gotResults(error, results)`). Modern NYU `p5.js 2.x` + `ml5.js 1.x` ([`pUzWMkdmE` ↗](https://editor.p5js.org/ml5/collections/pUzWMkdmE) · [Live `docs.ml5js.org` Reference ↗](https://docs.ml5js.org/reference/image-classifier-tm) · [Syllabus `documentation.md` ↗](https://github.com/ml5js/ml5-next-gen/blob/main/documentation.md)) follows five steps:
 
 1. **Train & Export:** Train classes in Teachable Machine and copy your `model.json` URL.

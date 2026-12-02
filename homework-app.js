@@ -234,7 +234,7 @@
   };
 
   const DEFAULT_STARTER_DRAFT = {
-    studentName: "Noeron",
+    studentName: "Your Name",
     postTitle: "Week 12: Text Deconstruction, Understanding & ml5.js",
     blogUrl: "",
     theory: STARTER_THEORIES[0].text,
@@ -257,7 +257,7 @@
   };
 
   const DEFAULT_STARTER_DRAFT_ZH = {
-    studentName: "Noeron",
+    studentName: "Your Name",
     postTitle: "Week 12：文本解构、语言理解与 ml5.js",
     blogUrl: "",
     theory: STARTER_THEORIES[0].textZh,
@@ -581,6 +581,15 @@
       if (nextBtn) nextBtn.disabled = idx >= HELPER_SECTIONS.length - 1;
     }
 
+    function autoGrowTextarea(el) {
+      if (!el || el.tagName !== "TEXTAREA" || el.id === "hw-blog-preview") return;
+      if (typeof el.scrollHeight !== "number" || !el.style) return;
+      el.style.height = "auto";
+      if (el.scrollHeight > 0) {
+        el.style.height = `${Math.max(el.scrollHeight + 2, 72)}px`;
+      }
+    }
+
     function syncInputsFromState() {
       for (const [elId, field, prop] of FIELD_BINDINGS) {
         const el = document.getElementById(elId);
@@ -589,6 +598,7 @@
           el.checked = Boolean(state[field]);
         } else {
           el.value = state[field] || "";
+          autoGrowTextarea(el);
         }
       }
       renderHelperSection();
@@ -655,6 +665,7 @@
         const evtName = prop === "checked" ? "change" : "input";
         el.addEventListener(evtName, () => {
           state[field] = prop === "checked" ? el.checked : el.value;
+          autoGrowTextarea(el);
           saveState();
           renderDashboard();
         });
@@ -696,7 +707,10 @@
         btn.addEventListener("click", () => {
           const picked = STARTER_THEORIES.find((item) => item.id === btn.dataset.theoryId);
           if (!picked) return;
-          const lang = btn.dataset.starterLang || "en";
+          const useZh =
+            btn.dataset.starterLang === "zh" ||
+            (!btn.dataset.starterLang && (state.blogLang === "zh" || document.documentElement?.dataset?.langMode === "zh"));
+          const lang = useZh ? "zh" : "en";
           state.theory = lang === "zh" && picked.textZh ? picked.textZh : picked.text;
           saveState();
           syncInputsFromState();
@@ -779,13 +793,20 @@
         btn.addEventListener("click", () => {
           const picked = SECTION_HIGHLIGHT_OPTIONS.find((item) => item.id === btn.dataset.loadSecPair);
           if (!picked) return;
+          const useZh =
+            btn.dataset.starterLang === "zh" ||
+            (!btn.dataset.starterLang && (state.blogLang === "zh" || document.documentElement?.dataset?.langMode === "zh"));
           state.activeHighlightSection = picked.id;
-          state.understandHighlight = picked.understand;
-          state.questionHighlight = picked.question;
+          state.understandHighlight = useZh && picked.understandZh ? picked.understandZh : picked.understand;
+          state.questionHighlight = useZh && picked.questionZh ? picked.questionZh : picked.question;
           saveState();
           syncInputsFromState();
           renderDashboard();
-          flashStatus(`Loaded ${picked.label} pair — check the shared doc before pasting so you don't repeat a classmate.`);
+          flashStatus(
+            useZh
+              ? `已载入 ${picked.label} 中英精选 1✓ / 1? 组合 — 粘贴前先确认共享文档未被同学占用。`
+              : `Loaded ${picked.label} pair — check the shared doc before pasting so you don't repeat a classmate.`
+          );
         });
       });
 
@@ -834,7 +855,10 @@
         btn.addEventListener("click", () => {
           const picked = UNDERSTANDING_STARTERS.find((item) => item.id === btn.dataset.understandingId);
           if (!picked) return;
-          state.meaningAnswer = picked.text;
+          const useZh =
+            btn.dataset.starterLang === "zh" ||
+            (!btn.dataset.starterLang && (state.blogLang === "zh" || document.documentElement?.dataset?.langMode === "zh"));
+          state.meaningAnswer = useZh && picked.textZh ? picked.textZh : picked.text;
           saveState();
           syncInputsFromState();
           renderDashboard();

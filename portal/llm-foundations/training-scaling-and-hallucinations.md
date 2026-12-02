@@ -26,7 +26,7 @@ title: Training, Scaling & Hallucinations
 
 ## 2. Scaling Laws & Emergence (`尺度定律`)
 
-- Kaplan & Hoffmann (**Chinchilla Scaling Laws**) discovered a smooth law: as you scale **Parameters ($N$)**, **Training Tokens ($D$)**, and **Compute ($C$)** together smoothly, cross-entropy loss drops predictably like gravity!
+- Kaplan & Hoffmann (**Chinchilla Scaling Laws**) discovered a smooth law: as you scale **Parameters (<em>N</em>)**, **Training Tokens (<em>D</em>)**, and **Compute (<em>C</em>)** together smoothly, cross-entropy loss drops predictably like gravity!
 - **Reasoning Tokens (`思考链`):** Generating intermediate scratchpad thoughts gives the Transformer extra computation per hard question — turning quick guesses into verified multi-step solutions.
 
 ---

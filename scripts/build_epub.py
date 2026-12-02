@@ -124,7 +124,89 @@ def _rewrite_md_link(match: re.Match[str], base_dir: PurePosixPath) -> str:
     return f"]({raw_href})"
 
 
-def _transform_chapter(raw_md: str, rel: str = "index.md") -> str:
+def _build_knowledge_graph_svg() -> str:
+    """Return a clean static dark SVG replacing the Week 12 Mermaid knowledge graph."""
+    return """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-label="Understand-Anything Concept Knowledge Graph linking Week 12 Quanta and p5.js roots to Modern LLM Pillars">
+  <defs>
+    <marker id="kg-arrow" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1 1 L 6 3.5 L 1 6 z" fill="#787d87"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="350" rx="10" fill="#111214" stroke="#262b33" stroke-width="1.5"/>
+  <text x="20" y="28" fill="#a8abb2" font-family="ui-monospace, Menlo, monospace" font-size="11.5" letter-spacing="0.8">CONCEPT KNOWLEDGE GRAPH · 知识图谱 (WEEK 12 ROOTS → MODERN LLMS)</text>
+
+  <!-- Left Cluster: Week 12 Roots -->
+  <rect x="18" y="42" width="380" height="292" rx="8" fill="#14171c" stroke="#2f3b4c" stroke-width="1.2"/>
+  <text x="32" y="62" fill="#7aa7d9" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Week 12 · Quanta &amp; p5.js Roots</text>
+
+  <rect x="32" y="74" width="166" height="44" rx="6" fill="#191c21" stroke="#7aa7d9" stroke-width="1.3"/>
+  <text x="115" y="93" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">Random Scramble</text>
+  <text x="115" y="109" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="10">0-word memory (cgHx2OeKd)</text>
+
+  <rect x="218" y="74" width="166" height="44" rx="6" fill="#191c21" stroke="#7aa7d9" stroke-width="1.3"/>
+  <text x="301" y="93" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">Markov Chain</text>
+  <text x="301" y="109" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="10">1-word transitions (gqA1THrae)</text>
+
+  <rect x="32" y="136" width="352" height="44" rx="6" fill="#191c21" stroke="#7aa7d9" stroke-width="1.3"/>
+  <text x="208" y="155" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">Word Order &amp; Syntax (HANS)</text>
+  <text x="208" y="171" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="10">"a man bit the dog" vs. "a dog bit the man"</text>
+
+  <rect x="32" y="198" width="352" height="44" rx="6" fill="#191c21" stroke="#7aa7d9" stroke-width="1.3"/>
+  <text x="208" y="217" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">GLUE Benchmark (69 → 87+)</text>
+  <text x="208" y="233" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="10">Pretraining + Bidirectional BERT → SuperGLUE</text>
+
+  <rect x="32" y="264" width="352" height="54" rx="6" fill="#241d15" stroke="#d9a45b" stroke-width="1.4"/>
+  <text x="208" y="286" text-anchor="middle" fill="#d9a45b" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700">Clever Hans Cue Scrub (77 → 53)</text>
+  <text x="208" y="304" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="10">Spurious "not" cue &amp; Adversarial Filtering</text>
+
+  <!-- Right Cluster: Modern LLM Pillars -->
+  <rect x="422" y="42" width="440" height="292" rx="8" fill="#131a19" stroke="#2c4a44" stroke-width="1.2"/>
+  <text x="436" y="62" fill="#5fb8a6" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Modern LLM Pillars (GPT · Claude · Gemini)</text>
+
+  <rect x="436" y="74" width="200" height="44" rx="6" fill="#15171a" stroke="#5fb8a6" stroke-width="1.3"/>
+  <text x="536" y="93" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">1. BPE Tokenization</text>
+  <text x="536" y="109" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="10">strawberry → ["str","aw","berry"]</text>
+
+  <rect x="436" y="136" width="190" height="44" rx="6" fill="#15171a" stroke="#5fb8a6" stroke-width="1.3"/>
+  <text x="531" y="155" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">2. Vector Embeddings</text>
+  <text x="531" y="171" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="10">king − man + woman ≈ queen</text>
+
+  <rect x="644" y="136" width="204" height="44" rx="6" fill="#15171a" stroke="#5fb8a6" stroke-width="1.3"/>
+  <text x="746" y="155" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">3. Self-Attention Q/K/V</text>
+  <text x="746" y="171" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="10">RoPE + Residual + treelike links</text>
+
+  <rect x="436" y="198" width="190" height="44" rx="6" fill="#15171a" stroke="#5fb8a6" stroke-width="1.3"/>
+  <text x="531" y="217" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">4a. Encoder BERT</text>
+  <text x="531" y="233" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="10">Bidirectional [MASK] comprehension</text>
+
+  <rect x="644" y="198" width="204" height="44" rx="6" fill="#15171a" stroke="#5fb8a6" stroke-width="1.3"/>
+  <text x="746" y="217" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">4b. Decoder LLMs</text>
+  <text x="746" y="233" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="10">Causal left-to-right generation</text>
+
+  <rect x="436" y="264" width="190" height="54" rx="6" fill="#15171a" stroke="#5fb8a6" stroke-width="1.3"/>
+  <text x="531" y="286" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">5. Pretrain → SFT → RLHF</text>
+  <text x="531" y="304" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="10">Chinchilla scaling &amp; alignment</text>
+
+  <rect x="644" y="264" width="204" height="54" rx="6" fill="#241d15" stroke="#d9a45b" stroke-width="1.4"/>
+  <text x="746" y="286" text-anchor="middle" fill="#d9a45b" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700">6. Tool Grounding</text>
+  <text x="746" y="304" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="10">Resist Goodhart &amp; hallucinations</text>
+
+  <!-- Connecting Arrows -->
+  <path d="M 198 96 L 214 96" stroke="#787d87" stroke-width="1.6" marker-end="url(#kg-arrow)"/>
+  <path d="M 384 96 L 432 96" stroke="#787d87" stroke-width="1.6" marker-end="url(#kg-arrow)"/>
+  <path d="M 384 158 L 432 158" stroke="#787d87" stroke-width="1.6" marker-end="url(#kg-arrow)"/>
+  <path d="M 626 158 L 640 158" stroke="#787d87" stroke-width="1.6" marker-end="url(#kg-arrow)"/>
+  <path d="M 384 220 L 432 220" stroke="#787d87" stroke-width="1.6" marker-end="url(#kg-arrow)"/>
+  <path d="M 746 180 L 746 194" stroke="#787d87" stroke-width="1.6" marker-end="url(#kg-arrow)"/>
+  <path d="M 644 176 L 560 196" stroke="#787d87" stroke-width="1.4" marker-end="url(#kg-arrow)"/>
+  <path d="M 644 242 L 560 262" stroke="#787d87" stroke-width="1.4" marker-end="url(#kg-arrow)"/>
+  <path d="M 626 291 L 640 291" stroke="#787d87" stroke-width="1.6" marker-end="url(#kg-arrow)"/>
+  <path d="M 384 304 C 460 336, 610 336, 644 304" fill="none" stroke="#d9a45b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#kg-arrow)"/>
+</svg>
+"""
+
+
+def _transform_chapter(raw_md: str, rel: str = "index.md", *, mermaid_img: str | None = None) -> str:
     text = _strip_frontmatter(raw_md).replace("\r\n", "\n")
 
     # Strip Zensical button attribute lists and EPUB self-download buttons.
@@ -140,6 +222,22 @@ def _transform_chapter(raw_md: str, rel: str = "index.md") -> str:
     while i < len(lines):
         line = lines[i]
 
+        if line.strip().lower() == "```mermaid":
+            i += 1
+            mermaid_body: list[str] = []
+            while i < len(lines) and lines[i].strip() != "```":
+                mermaid_body.append(lines[i])
+                i += 1
+            if i < len(lines) and lines[i].strip() == "```":
+                i += 1
+            if mermaid_img:
+                out.append(f"![Understand-Anything Concept Knowledge Graph]({mermaid_img})")
+                out.append("")
+            else:
+                out.append("> **Concept Knowledge Graph (`知识图谱`):** Links Week 12 roots (`Random Scramble`, `Markov Chain`, `Word Order`, `GLUE`, `Clever Hans`) to Modern LLM pillars (`BPE`, `Embeddings`, `Self-Attention Q/K/V`, `Encoder BERT`, `Decoder LLMs`, `Pretraining → SFT → RLHF`, and `Tool Grounding`).")
+                out.append("")
+            continue
+
         tab_m = re.match(r'^===\s+"([^"]+)"\s*$', line)
         if tab_m:
             title = tab_m.group(1)
@@ -150,9 +248,10 @@ def _transform_chapter(raw_md: str, rel: str = "index.md") -> str:
             out.append("")
             continue
 
-        adm_m = re.match(r'^!!!\s+\w+\s+"([^"]+)"\s*$', line)
+        adm_m = re.match(r'^!!!\s+(\w+)(?:\s+"([^"]*)")?\s*$', line)
         if adm_m:
-            title = adm_m.group(1)
+            kind = adm_m.group(1)
+            title = (adm_m.group(2) or "").strip() or kind.capitalize()
             body, i = _dedent_block(lines, i + 1)
             out.append(f"> **{title}**")
             out.append(">")
@@ -161,9 +260,10 @@ def _transform_chapter(raw_md: str, rel: str = "index.md") -> str:
             out.append("")
             continue
 
-        q_m = re.match(r'^\?\?\?\+?\s+\w+\s+"([^"]+)"\s*$', line)
+        q_m = re.match(r'^\?\?\?\+?\s+(\w+)(?:\s+"([^"]*)")?\s*$', line)
         if q_m:
-            title = q_m.group(1)
+            kind = q_m.group(1)
+            title = (q_m.group(2) or "").strip() or kind.capitalize()
             body, i = _dedent_block(lines, i + 1)
             out.append("<details>")
             out.append(f"<summary>{title}</summary>")
@@ -312,6 +412,8 @@ def validate_epub(epub_path: Path) -> dict[str, int]:
                     )
 
     joined = "\n".join(all_text_chunks)
+    assert "sourceCode mermaid" not in joined, "Raw Mermaid code block leaked into EPUB XHTML"
+    assert "flowchart LR" not in joined, "Raw Mermaid syntax leaked into EPUB XHTML"
     assert svg_count >= 12, f"Expected >= 12 embedded SVG diagrams in EPUB, got {svg_count}"
     assert xhtml_count >= 10, f"Expected >= 10 XHTML documents in EPUB, got {xhtml_count}"
     for required_term in ("中文", "Tokenization", "Self-Attention", "RLHF", "Clever Hans", "Homework-Mimi-04", "Teachable Machine"):
@@ -327,39 +429,46 @@ def build_epub() -> dict[str, int]:
     OUT_EPUB.parent.mkdir(parents=True, exist_ok=True)
     PORTAL_EPUB.parent.mkdir(parents=True, exist_ok=True)
 
-    combined_parts: list[str] = []
-    for rel in ORDERED_CHAPTERS:
-        src = PORTAL_DIR / rel
-        assert src.is_file(), f"Missing chapter source: {src}"
-        combined_parts.append(_transform_chapter(src.read_text(encoding="utf-8"), rel))
+    with tempfile.TemporaryDirectory() as tmp_res_dir:
+        tmp_res_path = Path(tmp_res_dir)
+        kg_svg_name = "llm-knowledge-graph.svg"
+        (tmp_res_path / kg_svg_name).write_text(_build_knowledge_graph_svg(), encoding="utf-8")
 
-    combined_md = "\n\n---\n\n".join(combined_parts)
-    with tempfile.NamedTemporaryFile("w", suffix=".md", encoding="utf-8", delete=False) as tmp:
-        tmp.write(combined_md)
-        tmp_path = Path(tmp.name)
+        combined_parts: list[str] = []
+        for rel in ORDERED_CHAPTERS:
+            src = PORTAL_DIR / rel
+            assert src.is_file(), f"Missing chapter source: {src}"
+            combined_parts.append(
+                _transform_chapter(src.read_text(encoding="utf-8"), rel, mermaid_img=kg_svg_name)
+            )
 
-    try:
-        cmd = [
-            pandoc_bin,
-            str(tmp_path),
-            "--from=markdown",
-            "--to=epub3",
-            "--toc",
-            "--toc-depth=2",
-            "--split-level=1",
-            "--embed-resources",
-            f"--css={EPUB_CSS}",
-            f"--resource-path={DIAGRAMS_DIR}:{PORTAL_DIR / 'assets' / 'diagrams'}:{ROOT_DIR}",
-            "--metadata=title:Week 12: Text, Understanding & Modern LLMs",
-            "--metadata=subtitle:Bilingual (EN + 中文) Guided Companion for NYU ITP ICM",
-            "--metadata=author:Noeron · Noesis Atelier",
-            "--metadata=lang:en",
-            "--output",
-            str(OUT_EPUB),
-        ]
-        subprocess.run(cmd, cwd=ROOT_DIR, check=True)
-    finally:
-        tmp_path.unlink(missing_ok=True)
+        combined_md = "\n\n---\n\n".join(combined_parts)
+        with tempfile.NamedTemporaryFile("w", suffix=".md", encoding="utf-8", delete=False) as tmp:
+            tmp.write(combined_md)
+            tmp_path = Path(tmp.name)
+
+        try:
+            cmd = [
+                pandoc_bin,
+                str(tmp_path),
+                "--from=markdown",
+                "--to=epub3",
+                "--toc",
+                "--toc-depth=2",
+                "--split-level=1",
+                "--embed-resources",
+                f"--css={EPUB_CSS}",
+                f"--resource-path={tmp_res_path}:{DIAGRAMS_DIR}:{PORTAL_DIR / 'assets' / 'diagrams'}:{ROOT_DIR}",
+                "--metadata=title:Week 12: Text, Understanding & Modern LLMs",
+                "--metadata=subtitle:Bilingual (EN + 中文) Guided Companion for NYU ITP ICM",
+                "--metadata=author:Noeron · Noesis Atelier",
+                "--metadata=lang:en",
+                "--output",
+                str(OUT_EPUB),
+            ]
+            subprocess.run(cmd, cwd=ROOT_DIR, check=True)
+        finally:
+            tmp_path.unlink(missing_ok=True)
 
     _reconcile_epub_fragments(OUT_EPUB)
     shutil.copy2(OUT_EPUB, PORTAL_EPUB)

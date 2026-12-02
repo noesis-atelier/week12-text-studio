@@ -16,7 +16,7 @@ title: Start Here · Week 12 Studio
 [Download Readest EPUB3 Book](../downloads/week12-modern-llm-guide.epub){ .md-button }
 [Download Typst Print/iPad PDF](../downloads/week12-modern-llm-handout.pdf){ .md-button }
 [Download Anki FSRS-6 Deck](../downloads/week12-modern-llm-cards.apkg){ .md-button }
-[Open 5-Step Draft Exporter](../homework.html){ .md-button }
+[Open 8-Component Draft Exporter (5-Section Notebook)](../homework.html){ .md-button }
 
 ---
 
@@ -47,7 +47,7 @@ title: Start Here · Week 12 Studio
 | **[1. Guided Reading (§1–§5)](reading/index.md)** | Why BERT beat humans on GLUE (`69 → 87+`) and collapsed (`77 → 53`) when cue words were scrubbed | *Quanta* reading + `1✓ / 1?` Google Doc comments |
 | **[2. Modern LLM Foundations](llm-foundations/index.md)** | How modern LLMs work end-to-end: Tokenization → Embeddings → Attention → Pretraining → RLHF | Deeper intuition on GPT, Claude & Gemini |
 | **[3. Tab 5 · Modern LLM Lab](../studio.html)** | Interactive BPE subword slicer (`"strawberry"`), Q·K word-order switcher, Clever Hans slider + `p5.js` / `ml5.js` | Hands-on intuition in the browser |
-| **[4. 5-Step Homework Guide](homework/index.md)** | Complete 8-component walkthrough, editable EN/中文 starters + Draft Exporter (`../homework.html`) | Finishing `Homework-Mimi-04` quickly |
+| **[4. 8-Component Homework Guide](homework/index.md)** | Complete 8-component walkthrough, editable EN/中文 starters + 5-Section Draft Exporter (`../homework.html`) | Finishing `Homework-Mimi-04` quickly |
 | **[5. SOTA Downloads & Tools](tools/index.md)** | Readest EPUB3 book, Typst Print/iPad PDF handout, 32-card Anki FSRS-6 deck & [Open-Source Stack](tools/sota-stack.md) | Offline iPad/iPhone study & spaced recall |
 
 !!! info "Interesting Fact · 趣味冷知识"

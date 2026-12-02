@@ -22,11 +22,23 @@ title: Step 2, 4 & 5 · Doc, Project Seeds & Wiki Submit
 
 ---
 
-## Step 4A · NYU Worksheet (`16xsTwD2`) Completion Checklist
+## Step 4A · NYU Worksheet (`16xsTwD2`) Completion Checklist & Edge Cases
 
 1. Sign in with your NYU Google account and open [Complete this Worksheet ↗](https://docs.google.com/document/d/16xsTwD2CBUP5Te9x__YleCrIHl8PmCXa/edit?usp=sharing&ouid=109387785994057335338&rtpof=true&sd=true) (`File → Make a copy`).
 2. Apply the `05_text.md` workflow: MDN `String` (`length`, `charAt`, `indexOf`, `substring`, `replace`), `splitTokens()`, regex punctuation removal (`/[-_:;.,!?()]/g`), `word_count` dictionaries, and `word_chain` Markov transitions.
 3. Capture one takeaway below for your blog post.
+
+=== "English Edge Cases"
+    - **`indexOf() === -1` & `substring()`:** `"hello".indexOf("z")` returns `-1` (not `false`!). Passing `-1` straight into `substring()` silently treats it as `0`—always guard `if (idx !== -1)`, and remember `substring()` returns a new string without mutating the original.
+    - **Regex `/g` Flag & Apostrophes:** `"cat, dog!".replace(/[,!]/, "")` without `/g` strips only the comma and leaves `"dog!"` dirty; use `/[-_:;.,!?()]/g` and watch contractions like `"i'll"` before stripping `'`.
+    - **`splitTokens()` Empty Strings & `word_count` Sort:** Double spaces or punctuation-only tokens become `""` after cleaning—filter `if (w.length > 0)` before counting, then rank via `Object.entries(word_count).sort((a, b) => b[1] - a[1])`.
+    - **`word_chain` Wraparound:** In `gqA1THrae`, the final token `tokens[tokens.length - 1]` has no next word unless wrapped back to `tokens[0]` (`tokens[(i + 1) % tokens.length]`); otherwise `random(word_chain[cur])` hits `undefined`.
+
+=== "中文常见边界坑"
+    - **`indexOf() === -1` 与 `substring()`：** 找不到子串时返回 `-1`（不是 `false`）；直接传入 `substring(-1, ...)` 会被当成 `0`！务必先判断 `if (idx !== -1)`，且 `substring()` 不改变原字符串。
+    - **正则 `/g` 全局标志与撇号：** 漏掉 `/g` 只会删第一个匹配符号；用 `/[-_:;.,!?()]/g` 可清全部标点，注意保留 `"i'll"` 里的撇号 `'`。
+    - **空字符串过滤与词频排序：** 连续空格或纯标点清洗后变成 `""`，计数前过滤 `if (w.length > 0)`，排序使用 `Object.entries(word_count).sort((a, b) => b[1] - a[1])`。
+    - **`word_chain` 末词回绕：** 语料最后一个词必须通过 `tokens[(i + 1) % tokens.length]` 回绕连接到首词，否则抽样会报 `undefined`。
 
 ### `[Editable Starter · EN / 中文]` Worksheet Takeaway
 
@@ -47,7 +59,7 @@ title: Step 2, 4 & 5 · Doc, Project Seeds & Wiki Submit
 | Bucket (`素材类别`) | What to Collect Right Now | Example Ideas |
 |---|---|---|
 | **1. Questions (`核心问题`)** | 1 driving question your piece asks or explores | *"How can Markov text transitions reshape live visual & sonic feedback?"* |
-| **2. Code Samples (`代码样本`)** | Existing sketches or APIs you can remix | `cgHx2OeKd`, `gqA1THrae`, `ml5.imageClassifier`, `week9-pixel-studio`, `week11-sound-lab` |
+| **2. Code Samples (`代码样本`)** | Existing sketches or APIs you can remix | `Bx95ZWp2z`, `cgHx2OeKd`, `-mE9aOLiU`, `gqA1THrae`, `ml5.imageClassifier` |
 | **3. Images (`图像`)** | Reference stills, sprites, or webcam training classes | Dark editorial typography frames or Teachable Machine gesture snapshots |
 | **4. Sounds (`声音`)** | Voice samples, field recordings, or synth loops | Generative ambient pads synced to sentence punctuation |
 | **5. Colors (`配色`)** | Calibrated 3–5 hex palette | `#111214, #5fb8a6, #d9a45b, #7aa7d9` |
@@ -58,7 +70,7 @@ title: Step 2, 4 & 5 · Doc, Project Seeds & Wiki Submit
 === "EN Editable Starter"
     ```markdown
     - Questions: How can text sentiment or word transitions drive live visual and sonic feedback?
-    - Code Samples: week11-sound-lab (Markov composition), cgHx2OeKd + gqA1THrae + ml5.imageClassifier
+    - Code Samples: Bx95ZWp2z (Display Strings), cgHx2OeKd (Scramble), -mE9aOLiU (Count Words), gqA1THrae (Markov), ml5.imageClassifier
     - Images: Clean dark editorial typography frames & camera classifier states
     - Sounds: Warm generative synth pads synced to phrase boundaries
     - Colors: #111214, #5fb8a6, #d9a45b, #7aa7d9
@@ -68,7 +80,7 @@ title: Step 2, 4 & 5 · Doc, Project Seeds & Wiki Submit
 === "中文 Editable Starter"
     ```markdown
     - Questions（问题）：文本情感或马尔可夫词链转移如何实时驱动视觉排版与声音合成反馈？
-    - Code Samples（代码样本）：week11-sound-lab（马尔可夫作曲）、cgHx2OeKd + gqA1THrae + ml5.imageClassifier
+    - Code Samples（代码样本）：Bx95ZWp2z（逐字排版）、cgHx2OeKd（随机词袋）、-mE9aOLiU（词频统计）、gqA1THrae（马尔可夫词链）+ ml5.imageClassifier
     - Images（图像）：高对比暗室排版静帧与 Teachable Machine 摄像头分类状态图
     - Sounds（声音）：随句末标点与词链节奏触发的温暖合成器铺底音色
     - Colors（配色）：#111214, #5fb8a6, #d9a45b, #7aa7d9

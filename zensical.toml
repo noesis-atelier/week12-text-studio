@@ -22,10 +22,10 @@ nav = [
     { "Self-Attention & Architectures" = "llm-foundations/attention-and-architectures.md" },
     { "Training, Scaling & Hallucinations" = "llm-foundations/training-scaling-and-hallucinations.md" },
   ] },
-  { "5-Step Homework" = [
+  { "8-Component Homework" = [
     { "Homework Roadmap" = "homework/index.md" },
-    { "Step 1 & 3 · p5.js & ml5.js" = "homework/step1-scramble-and-code.md" },
-    { "Step 2, 4 & 5 · Doc, Project & Wiki" = "homework/step2-worksheet-and-submit.md" },
+    { "p5.js, Scramble & ml5.js" = "homework/step1-scramble-and-code.md" },
+    { "Doc, Worksheet, Project & Wiki" = "homework/step2-worksheet-and-submit.md" },
   ] },
   { "Readest EPUB3 & Tools" = [
     { "Readest EPUB3 & Interactive Apps" = "tools/index.md" },

@@ -207,7 +207,7 @@ test("homework.html and homework-app.js embed §1-§5 Reading Helper, sync, and 
   const hwHtml = fs.readFileSync(path.join(ROOT_DIR, "homework.html"), "utf8");
   const swText = fs.readFileSync(path.join(ROOT_DIR, "sw.js"), "utf8");
 
-  assert.ok(swText.includes("week12-text-studio-v12"), "sw.js must bump cache to v12");
+  assert.ok(swText.includes("week12-text-studio-v13"), "sw.js must bump cache to v13");
   assert.ok(swText.includes('cache: "no-store"'), "sw.js must bypass HTTP cache for precache/navigations");
   assert.ok(swText.includes("./portal/") && swText.includes("./week12-studio.html") && swText.includes("./MANIFEST.json"), "sw.js must precache portal & SSOT");
   assert.ok(
@@ -240,7 +240,7 @@ test("homework.html and homework-app.js embed §1-§5 Reading Helper, sync, and 
       URL,
     }
   );
-  assert.equal(swExports.CACHE_NAME, "week12-text-studio-v12");
+  assert.equal(swExports.CACHE_NAME, "week12-text-studio-v13");
   const precacheSet = new Set(swExports.PRECACHE_URLS);
   const svgNames = fs
     .readdirSync(path.join(ROOT_DIR, "diagrams"))
@@ -332,6 +332,8 @@ test("homework.html and homework-app.js embed §1-§5 Reading Helper, sync, and 
   const filled = homeworkApp.computeHomeworkProgress(homeworkApp.DEFAULT_STARTER_DRAFT);
   assert.equal(filled.doneCount, 5);
   assert.equal(filled.percent, 100);
+  assert.equal(homeworkApp.DEFAULT_STARTER_DRAFT.studentName, "Your Name");
+  assert.equal(homeworkApp.DEFAULT_STARTER_DRAFT_ZH.studentName, "Your Name");
 
   const blog = homeworkApp.formatWeek12BlogPost(homeworkApp.DEFAULT_STARTER_DRAFT);
   assert.ok(blog.includes("## 1. Before Reading: Improving Random Word Scramble"));
@@ -594,6 +596,77 @@ test("Tufte + Distill SSOT (week12-studio.html) and sealed MANIFEST.json verify 
   }
   const homePathLeakRe = new RegExp("/" + "Users/");
   assert.equal(homePathLeakRe.test(ssotHtml), false, "week12-studio.html must contain zero home path leaks");
+});
+
+test("M1 finalization: Grand Orientation, 中文 parity, hierarchy, worked bridges, and starter/notebook UX invariants hold", () => {
+  const ssotHtml = fs.readFileSync(path.join(ROOT_DIR, "week12-studio.html"), "utf8");
+  const hwHtml = fs.readFileSync(path.join(ROOT_DIR, "homework.html"), "utf8");
+
+  // 1. Grand Orientation covers all 5 parts (including dedicated Part III row) in both EN & ZH
+  const openingMatch = ssotHtml.match(/<section id="top"[\s\S]*?<figure class="full-plate"/);
+  assert.ok(openingMatch, "Missing opening spread section #top");
+  const openingChunk = openingMatch[0];
+  for (const hrefTarget of [
+    'href="#part-1-before-reading"',
+    'href="#part-2-main-reading"',
+    'href="#part-3-modern-llms"',
+    'href="#part-4-code-and-ml5"',
+    'href="#part-4-ml5-worksheet"',
+    'href="#part-5-homework-notes"',
+  ]) {
+    assert.equal((openingChunk.match(new RegExp(hrefTarget, "g")) || []).length >= 2, true, `Opening spread must route ${hrefTarget} in both EN and 中文 tables`);
+  }
+  assert.ok(openingChunk.includes("机器真的理解语言吗？"), "Opening spread <h1> must localize for 中文 mode");
+
+  // 2. 中文 parity: shared code walkthroughs visible outside .en-main-prose, 15 .term-trigger spans in .zh-main-prose §1-§5, bilingual MARGIN_GLOSSARY
+  const codeBlockCount = (ssotHtml.match(/<pre class="code-walkthrough"><code>\/\/ (?:Core Week 12 Pipeline|ml5\.js 1\.x)/g) || []).length;
+  assert.equal(codeBlockCount, 2, "Expected both shared code-walkthrough blocks in week12-studio.html");
+  for (const secArt of ["sec-1", "sec-2", "sec-3", "sec-4", "sec-5"]) {
+    const artMatch = ssotHtml.match(new RegExp(`<article id="${secArt}"[\\s\\S]*?<\\/article>`));
+    assert.ok(artMatch, `Missing #${secArt}`);
+    const zhMatches = artMatch[0].match(/<div class="zh-main-prose">[\s\S]*?<\/div>/g) || [];
+    const zhJoined = zhMatches.join("\n");
+    assert.ok(zhJoined.includes('class="term-trigger"'), `.zh-main-prose inside #${secArt} must include interactive .term-trigger spans`);
+    assert.equal(/<button\b/i.test(artMatch[0]), false, `#${secArt} must contain zero <button> elements`);
+  }
+  const allZhTriggers = new Set();
+  for (const m of ssotHtml.matchAll(/<div class="zh-main-prose">[\s\S]*?<\/div>/g)) {
+    for (const t of m[0].matchAll(/class="term-trigger"\s+data-term="([^"]+)"/g)) {
+      allZhTriggers.add(t[1]);
+    }
+  }
+  assert.equal(allZhTriggers.size, 15, `Expected all 15 glossary terms in .zh-main-prose, found ${allZhTriggers.size}`);
+  assert.ok(ssotHtml.includes("聪明汉斯：二十世纪初柏林"), "MARGIN_GLOSSARY must include 中文 definitions");
+
+  // 3. Eyebrow divider, scroll-margin-top, Plate I seed readout, Plate III mobile spacing, glossary margin
+  assert.match(ssotHtml, /\.part-numeral\s*\{[\s\S]*?border-top:\s*1px solid var\(--hairline\)/);
+  assert.match(ssotHtml, /\.part-numeral\s*\+\s*h2\s*\{[\s\S]*?border-top:\s*none/);
+  assert.ok(ssotHtml.includes('#top, [id^="part-"], .reading-sec, figure.full-plate[id], #hw-drawer { scroll-margin-top: 58px; }'));
+  assert.ok(ssotHtml.includes('id="lab-seed-readout"'), "Plate I must include visible #lab-seed-readout");
+  assert.ok(ssotHtml.includes('cx="180" cy="68" r="36"'), "Plate III mobile SVG must use spaced circle cy=68 r=36");
+  assert.ok(ssotHtml.includes('<text x="188" y="55" text-anchor="middle" fill="var(--ink-2)" font-family="Charter, Georgia, serif" font-size="13">man</text>'), "Plate III mobile SVG 'man' must sit strictly inside r=36");
+  assert.ok(ssotHtml.includes('动词 "${res.verbToken || "bit"}"'), "Plate III #lab-attn-note must localize in 中文 mode");
+  assert.ok(ssotHtml.includes("${res.charCount} 个字符 → ${res.tokenCount} 个子词"), "Plate VI #lab-bpe-summary must localize in 中文 mode");
+  assert.match(ssotHtml, /\.inline-glossary-note\s*\{[\s\S]*?margin-bottom:\s*14px/);
+
+  // 4. Worked bridges & worksheet edge cases
+  assert.ok(ssotHtml.includes("The animal didn't cross the street because"), "Part III must include worked Transformer coreference walkthrough");
+  assert.ok(ssotHtml.includes("Teachable Machine ↔ BERT"), "Part IV must include Teachable Machine <-> Clever Hans conceptual bridge");
+  assert.ok(ssotHtml.includes("indexOf() === -1"), "Part IV Worksheet guide must document indexOf() === -1 edge case");
+
+  // 5. Starter switcher, auto-grow rows >= 3, color swatches, outline badge, notebook copy unification
+  assert.equal((ssotHtml.match(/data-starter-tab="en"/g) || []).length >= 5, true, "Each .starter-box must include inline EN switcher");
+  assert.equal((ssotHtml.match(/data-starter-tab="zh"/g) || []).length >= 5, true, "Each .starter-box must include inline 中文 switcher");
+  assert.equal(/class="starter-textarea"[^>]*rows="2"/.test(ssotHtml), false, "Starter textareas must use rows >= 3 to prevent clipping");
+  assert.equal(/id="hw-(?:theory|understand|question|meaning|ml5|worksheet)-input"[^>]*rows="2"/.test(ssotHtml), false, "Notebook textareas must use rows >= 3 to prevent clipping");
+  assert.ok(ssotHtml.includes('id="inline-color-swatches"'), "Part V inline 6-bucket starter must render #inline-color-swatches");
+  assert.ok(ssotHtml.includes("[Outline Preview · Edit in Notebook Below]"), "Part V outline box must use clear preview badge");
+  assert.ok(ssotHtml.includes('id="jump-open-hw-drawer-btn"'), "Part V outline box must provide jump/open button to #hw-drawer");
+  assert.equal((ssotHtml.match(/data-load-sec-pair="sec-[1-5]"/g) || []).length, 5, "#hw-drawer must include curated §1-§5 starter pair loaders");
+  assert.equal((ssotHtml.match(/class="starter-bucket-textarea"/g) || []).length, 12, "Part V 6-bucket inline starters must use 12 wrapping auto-grow textareas (6 EN + 6 中文)");
+  assert.equal(/<input[^>]*data-sync-hw-field="fpQuestions"/.test(ssotHtml), false, "Part V 6-bucket inline starters must not truncate inside single-line <input>");
+  assert.ok(ssotHtml.includes("5-Section Notebook &amp; Exporter") && ssotHtml.includes("All 8 Syllabus Components"));
+  assert.ok(hwHtml.includes("5-Section Notebook &amp; Exporter") && hwHtml.includes("8-Component Guide"));
 });
 
 test("week12-studio.html has zero nested .tufte-row containers, balanced tags, and #part-4-ml5-worksheet as sibling section", () => {
@@ -1006,6 +1079,114 @@ test("initInlineStarterSync in week12-studio.html supports two-way #hw-* sync, b
     s4.document.querySelector('[data-sync-hw-field="meaningAnswer"][data-starter-lang="zh"]').value,
     "理解意味着能跨语境迁移推理，而非靠表面词汇捷径。"
   );
+});
+
+test("Plate III #lab-attn-note and Plate VI #lab-bpe-summary preserve active input and localize on lang toggle", () => {
+  const ssotHtml = fs.readFileSync(path.join(ROOT_DIR, "week12-studio.html"), "utf8");
+  const scripts = [...ssotHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  const [, coreScript, hwScript, controllerScript] = scripts;
+
+  const elementsById = new Map();
+  const bySelectorAll = new Map();
+  const windowListeners = new Map();
+
+  function makeEl({ id = "", dataset = {}, value = "" } = {}) {
+    const listeners = new Map();
+    const el = {
+      id,
+      dataset: { ...dataset },
+      value,
+      hidden: false,
+      textContent: "",
+      innerHTML: "",
+      style: {},
+      attributes: {},
+      classList: { contains() { return false; }, toggle() {} },
+      setAttribute(k, v) { this.attributes[k] = String(v); },
+      getAttribute(k) { return this.attributes[k]; },
+      addEventListener(type, fn) {
+        if (!listeners.has(type)) listeners.set(type, []);
+        listeners.get(type).push(fn);
+      },
+      dispatchEvent(evt) {
+        for (const fn of listeners.get(evt.type) || []) {
+          fn({ ...evt, target: el, currentTarget: el, stopPropagation() {} });
+        }
+      },
+      appendChild() {},
+      closest() { return null; },
+      querySelector() { return null; },
+      querySelectorAll() { return []; },
+    };
+    if (id) elementsById.set(id, el);
+    return el;
+  }
+
+  for (const id of ["lab-attn-note", "lab-bpe-tokens", "lab-bpe-summary"]) {
+    makeEl({ id });
+  }
+  const bpeInput = makeEl({ id: "lab-bpe-input", value: "strawberry" });
+  const langEnBtn = makeEl({ dataset: { langBtn: "en" } });
+  const langZhBtn = makeEl({ dataset: { langBtn: "zh" } });
+  const sentDogBtn = makeEl({ dataset: { attnSentence: "a dog bit the man" } });
+  const bpePresetBtn = makeEl({ dataset: { bpePreset: "transformers" } });
+  bySelectorAll.set("[data-lang-btn]", [langEnBtn, langZhBtn]);
+  bySelectorAll.set("[data-attn-sentence]", [sentDogBtn]);
+  bySelectorAll.set("[data-bpe-preset]", [bpePresetBtn]);
+
+  const store = new Map();
+  const docEl = { dataset: { langMode: "both", theme: "dark", portable: "true" }, scrollHeight: 1000 };
+  const document = {
+    documentElement: docEl,
+    getElementById(id) { return elementsById.get(id) || null; },
+    querySelector() { return null; },
+    querySelectorAll(sel) { return bySelectorAll.get(sel) || []; },
+    addEventListener() {},
+    createElement() { return makeEl(); },
+  };
+  const sandbox = {
+    document,
+    localStorage: {
+      getItem(k) { return store.has(k) ? store.get(k) : null; },
+      setItem(k, v) { store.set(k, String(v)); },
+      removeItem(k) { store.delete(k); },
+    },
+    location: { protocol: "file:", hostname: "" },
+    scrollY: 0,
+    innerHeight: 900,
+    addEventListener(type, fn) {
+      if (!windowListeners.has(type)) windowListeners.set(type, []);
+      windowListeners.get(type).push(fn);
+    },
+    Event: class Event { constructor(type, opts = {}) { this.type = type; this.bubbles = Boolean(opts.bubbles); } },
+    navigator: {},
+    console,
+    Math, Number, String, Boolean, Array, Object, JSON, RegExp, Date, Set, Map,
+  };
+  sandbox.window = sandbox;
+  sandbox.globalThis = sandbox;
+  const ctx = vm.createContext(sandbox);
+  vm.runInContext("window.__W12_CORPORA__ = { virgeon: 'a b c d', america: 'x y z', turkey: 't', bang: 'b' };", ctx);
+  vm.runInContext(coreScript, ctx);
+  vm.runInContext(hwScript, ctx);
+  vm.runInContext(controllerScript, ctx);
+  for (const fn of windowListeners.get("DOMContentLoaded") || []) {
+    fn({ type: "DOMContentLoaded" });
+  }
+
+  sentDogBtn.dispatchEvent({ type: "click" });
+  bpePresetBtn.dispatchEvent({ type: "click" });
+  assert.match(elementsById.get("lab-attn-note").textContent, /Subject "dog"/);
+  assert.match(elementsById.get("lab-bpe-summary").textContent, /12 chars -> 3 subwords/);
+
+  langZhBtn.dispatchEvent({ type: "click" });
+  assert.match(elementsById.get("lab-attn-note").textContent, /动词 "bit" → 主语 "dog"/);
+  assert.match(elementsById.get("lab-bpe-summary").textContent, /12 个字符 → 3 个子词/);
+
+  langEnBtn.dispatchEvent({ type: "click" });
+  assert.match(elementsById.get("lab-attn-note").textContent, /Verb "bit" -> Subject "dog"/);
+  assert.match(elementsById.get("lab-bpe-summary").textContent, /12 chars -> 3 subwords/);
+  assert.equal(bpeInput.value, "transformers");
 });
 
 test("sw.js offline routing redirects nonexistent /portal/ subpaths, serves precached /portal/ pages, and errors on missing assets", async () => {

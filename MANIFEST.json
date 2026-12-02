@@ -12,8 +12,8 @@
     "path": "week12-studio.html",
     "front_page_url": "https://noesis-atelier.github.io/week12-text-studio/",
     "live_url": "https://noesis-atelier.github.io/week12-text-studio/week12-studio.html",
-    "sha256": "c3ea953d67d48aeb1da9a8d0670187328bfb82ae4d3fc1df1bd0c4f59e893eb9",
-    "size_bytes": 291322,
+    "sha256": "7cd5d6e71d4b3bd6a6966800bca5ce2730724c153a271301fe7fd28ba804c0c7",
+    "size_bytes": 340254,
     "layout": "tufte-distill-explorable-manifest",
     "themes": [
       "dark",
@@ -225,75 +225,75 @@
     },
     {
       "id": "diagram-week12-homework-flow",
-      "role": "5-Step Homework Roadmap",
+      "role": "8-Component Homework Roadmap",
       "path": "diagrams/week12-homework-flow.svg",
       "kind": "svg",
-      "sha256": "60a779be9bd0c69d0dca2847a08a0cb9e8e22ac2bf1d38f165502eb9f0a7b675",
-      "size_bytes": 4833
+      "sha256": "46829fe6abe39d5f8bb158f863f8187856aa5b4551efd22130891fc69dd71f18",
+      "size_bytes": 4912
     },
     {
       "id": "anki-fsrs6-deck",
       "role": "32-Card Anki FSRS-6 Spaced-Recall Deck",
       "path": "downloads/week12-modern-llm-cards.apkg",
       "kind": "apkg",
-      "sha256": "3ffa86a5ab308c706b045f33c01627d406d6ba99ca546065e39c58eb11172ddd",
-      "size_bytes": 86234
+      "sha256": "8c59ddd9e98894b7dcb6f305f9d3aa0fc29d998f6e6768cf79cdb58f5c3f181e",
+      "size_bytes": 90330
     },
     {
       "id": "epub3-book",
       "role": "Readest EPUB3 Bilingual Book",
       "path": "downloads/week12-modern-llm-guide.epub",
       "kind": "epub",
-      "sha256": "da6741fa06154b722cc73fed557f9a7340f294bf6fdff04e1af39563928b3778",
-      "size_bytes": 95954
+      "sha256": "0c225c028ede6f1f9f526fa1d890d369892cc5430af50a2ff92d9e140a00aa9d",
+      "size_bytes": 98892
     },
     {
       "id": "typst-handout-pdf",
       "role": "Typst Print & iPad Handout PDF",
       "path": "downloads/week12-modern-llm-handout.pdf",
       "kind": "pdf",
-      "sha256": "e3fca97415973bb826a69b9698398164ea703ec2156086ea452c249ecf203fdf",
-      "size_bytes": 204902
+      "sha256": "f5382d23b0ccff6bb1cd14986c5c4dc4ad31c3b338752612379817b524573a78",
+      "size_bytes": 270677
     },
     {
       "id": "homework-hub",
-      "role": "Standalone 5-Step Homework Hub",
+      "role": "Standalone 8-Component Homework Hub",
       "path": "homework.html",
       "kind": "html",
-      "sha256": "57393a9c95f44681d687e83810124a31afff7aaa5e0dbd6b5a040c99b4dcaccf",
-      "size_bytes": 65508
+      "sha256": "4a5734acb906ef1d997e621505c79457a66b333884f6007d78ad3852456ae3c8",
+      "size_bytes": 65579
     },
     {
       "id": "front-page-index",
       "role": "Promoted Front Page (Identical SSOT Copy)",
       "path": "index.html",
       "kind": "html",
-      "sha256": "c3ea953d67d48aeb1da9a8d0670187328bfb82ae4d3fc1df1bd0c4f59e893eb9",
-      "size_bytes": 291322
+      "sha256": "7cd5d6e71d4b3bd6a6966800bca5ce2730724c153a271301fe7fd28ba804c0c7",
+      "size_bytes": 340254
     },
     {
       "id": "portable-reader",
       "role": "Portable Offline Copy (Identical SSOT Copy)",
       "path": "portable.html",
       "kind": "html",
-      "sha256": "c3ea953d67d48aeb1da9a8d0670187328bfb82ae4d3fc1df1bd0c4f59e893eb9",
-      "size_bytes": 291322
+      "sha256": "7cd5d6e71d4b3bd6a6966800bca5ce2730724c153a271301fe7fd28ba804c0c7",
+      "size_bytes": 340254
     },
     {
       "id": "zensical-portal-home",
       "role": "Multi-Page Zensical Portal Entry (/portal/)",
       "path": "portal/index.md",
       "kind": "md",
-      "sha256": "2d83811a593bfee8ca24f3adac0013c78278de899647abd9686584c9f7c81c8b",
-      "size_bytes": 5463
+      "sha256": "7156f0d49d8d5177f1826d6b329514055d2e52853b411c4e820e6b387857357c",
+      "size_bytes": 5504
     },
     {
       "id": "classic-reader",
       "role": "Classic Single-Page Reading Room",
       "path": "reader.html",
       "kind": "html",
-      "sha256": "5d9c98d318e9b8b41617cded91b8f3c443193994196b7e6a877b09584779036f",
-      "size_bytes": 61113
+      "sha256": "5c3dd95e91a000dacb4e283f34267a6e2ff689e94b038e191f93ed7a8953088d",
+      "size_bytes": 61116
     },
     {
       "id": "interactive-studio",
@@ -308,9 +308,9 @@
       "role": "Single-HTML Tufte + Distill.pub Front Page Manifest",
       "path": "week12-studio.html",
       "kind": "html",
-      "sha256": "c3ea953d67d48aeb1da9a8d0670187328bfb82ae4d3fc1df1bd0c4f59e893eb9",
-      "size_bytes": 291322
+      "sha256": "7cd5d6e71d4b3bd6a6966800bca5ce2730724c153a271301fe7fd28ba804c0c7",
+      "size_bytes": 340254
     }
   ],
-  "manifest_sha256": "df18c977bd0d0fcb2c7d54763ae6bfa33a136e9092f72649efe909967cbdc352"
+  "manifest_sha256": "78c242fcc0b687c4a888a0e9e41f44a6c6c2e6667302f768ab92791f1f4d8480"
 }
