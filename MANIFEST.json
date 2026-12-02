@@ -11,8 +11,8 @@
   "single_html_ssot": {
     "path": "week12-studio.html",
     "live_url": "https://noesis-atelier.github.io/week12-text-studio/week12-studio.html",
-    "sha256": "c422f1c2c4e61b96b8ee2a7ea986174479d33d4f489fdc16606f0035ffeb8f49",
-    "size_bytes": 310638,
+    "sha256": "0a781301719271b07137f759f39188a5b144b0703391c3b9af1a4d28367e3f9c",
+    "size_bytes": 252724,
     "layout": "linear-editorial-manifest",
     "embedded_svgs": 14,
     "embedded_corpora": 4,
@@ -22,8 +22,8 @@
       "II. Main Reading (§1–§5)",
       "III. Modern LLM Foundations",
       "IV. Class Code & ml5.js",
-      "V. Homework Notes & Export",
-      "VI. Sealed File Manifest"
+      "V. Homework Summary & Reflection",
+      "VI. Colophon & Sealed File Manifest"
     ]
   },
   "companion_endpoints": {
@@ -117,15 +117,15 @@
       "role": "§5 Clever Hans Effect (77 -> 53)",
       "path": "diagrams/clever-hans-vs-understanding.svg",
       "kind": "svg",
-      "sha256": "de11f66fd3c02ae77d2f421ff00ad1f52024b99ea42ff68ade922d7be7b1e62f",
-      "size_bytes": 27827
+      "sha256": "a850384bd104941ca58d1d09bcb299babb2266406c6af0747e4112b83f4f39b0",
+      "size_bytes": 5455
     },
     {
       "id": "diagram-encoder-vs-decoder",
       "role": "Encoder (BERT) vs. Decoder (GPT / Claude / Gemini)",
       "path": "diagrams/encoder-vs-decoder.svg",
       "kind": "svg",
-      "sha256": "c3e5ff6d22343865ebbe3db385d4746e462149d7c5e2197adddaf9a5d0f122fb",
+      "sha256": "e09092743606cbb9787030612d2185d9f46ffca282e2351046ccfeaf1234a40a",
       "size_bytes": 3070
     },
     {
@@ -133,16 +133,16 @@
       "role": "Modern LLM 5-Stage Pipeline",
       "path": "diagrams/llm-foundation-pipeline.svg",
       "kind": "svg",
-      "sha256": "5a57babafdb5b37e2257c2184c3dab07d8beb16ed1c8ac167ce3dbeb9f591684",
-      "size_bytes": 5393
+      "sha256": "b0c507db6c6cd20f9bb3193a2166746f48d95ec3f9c11cb15341a6e908164e73",
+      "size_bytes": 5384
     },
     {
       "id": "diagram-llm-tokenization-geometry",
       "role": "BPE Subwords & Semantic Vector Geometry",
       "path": "diagrams/llm-tokenization-geometry.svg",
       "kind": "svg",
-      "sha256": "ee4f642bd8d446d59503d2320163e4876f6e0c538bdc2a1f40ee3f9f3f5f5f12",
-      "size_bytes": 6187
+      "sha256": "2552b407c8b3c8a34c9a1bd9bfe0135cb6dbfa263dce8629d708f83a6bd55c6e",
+      "size_bytes": 6185
     },
     {
       "id": "diagram-llm-training-alignment",
@@ -157,32 +157,32 @@
       "role": "p5.js 2.x + ml5.js 1.x Async Image Classifier Flow",
       "path": "diagrams/p5-async-and-ml5-pipeline.svg",
       "kind": "svg",
-      "sha256": "f644e29e0434aade3710d7f5a3e87ee9605dffb8c2497e4e6f76ef8206fe7394",
-      "size_bytes": 20804
+      "sha256": "b2ed45a60c7a9cfb525796b99155ebdb7f4d6695615562b8b6e7acb421f8788b",
+      "size_bytes": 4211
     },
     {
       "id": "diagram-reading-manifest-map",
       "role": "4-Stage Reading Workflow",
       "path": "diagrams/reading-manifest-map.svg",
       "kind": "svg",
-      "sha256": "7976343040718434720d22c654f48c25a7b794fd06e92a935b393edba04f10b9",
-      "size_bytes": 5437
+      "sha256": "55269316fddafbff9ce0ff64b18655cb4c8293969ba8bc174d9a1fed1530579e",
+      "size_bytes": 5438
     },
     {
       "id": "diagram-scramble-to-attention",
       "role": "Evolution: Word Scramble -> Markov -> Self-Attention",
       "path": "diagrams/scramble-to-attention.svg",
       "kind": "svg",
-      "sha256": "a132dd43799a9db53266ad16f7a8b53592daf0513e58a0418b9502c17cd89c43",
-      "size_bytes": 25389
+      "sha256": "d4b11d9d0afb9bc092fc49cd96184828db6e965c245308f7a794c5e2c9b68a70",
+      "size_bytes": 6376
     },
     {
       "id": "diagram-sec1-glue-leap-chart",
       "role": "§1 GLUE Benchmark Jump (69 -> 80.5 -> 87+)",
       "path": "diagrams/sec1-glue-leap-chart.svg",
       "kind": "svg",
-      "sha256": "3d0eda8be82e63f1ba55a7d385268aecb10a2967c90e565082722f124f939062",
-      "size_bytes": 6379
+      "sha256": "ac80df5ff516cc0d82fca7258d4d57b050d4855e9736df9a856d3a271668ea6c",
+      "size_bytes": 6371
     },
     {
       "id": "diagram-sec2-word-order-syntax",
@@ -197,7 +197,7 @@
       "role": "§3 Treelike Attention + Both-Ways Masking",
       "path": "diagrams/sec3-bert-treelike-mask.svg",
       "kind": "svg",
-      "sha256": "b0ea6f38d3d1a39b2bf227300a6020856dca730b991777cf82915a90af564a57",
+      "sha256": "b15789831b65cafb970eed050c9b3c0825eaf1ffcb7846538ce93582c5f70683",
       "size_bytes": 6578
     },
     {
@@ -205,8 +205,8 @@
       "role": "§4 Pie-Baking Recipe vs. Science Check",
       "path": "diagrams/sec4-recipe-vs-science.svg",
       "kind": "svg",
-      "sha256": "7a50ea346b71256b0b7bdb21e0e9b4821737b99e87b087c9fb9f3d4c9d0e253e",
-      "size_bytes": 5234
+      "sha256": "9ecf256afe8c2344ea0b3581018ff166ec2c60a372a8d8ddc41eabed3d8fca43",
+      "size_bytes": 5230
     },
     {
       "id": "diagram-week12-big-idea",
@@ -221,7 +221,7 @@
       "role": "5-Step Homework Roadmap",
       "path": "diagrams/week12-homework-flow.svg",
       "kind": "svg",
-      "sha256": "75523c1edcd8dccac52818862e8bcb3d5a9140388282d80f34e803abb4d1188f",
+      "sha256": "60a779be9bd0c69d0dca2847a08a0cb9e8e22ac2bf1d38f165502eb9f0a7b675",
       "size_bytes": 4833
     },
     {
@@ -269,8 +269,8 @@
       "role": "Portable Reader Copy",
       "path": "portable.html",
       "kind": "html",
-      "sha256": "e582abfca699cb036b7398d79422ed564381daeac72e0bcfa99d29dabb466fce",
-      "size_bytes": 271420
+      "sha256": "9d1b972236e8e92604cd279f8b292dde6a48eb81a4744024917f939351840d7e",
+      "size_bytes": 194120
     },
     {
       "id": "zensical-portal-home",
@@ -293,9 +293,9 @@
       "role": "Single-HTML Editorial Manifest Source of Truth",
       "path": "week12-studio.html",
       "kind": "html",
-      "sha256": "c422f1c2c4e61b96b8ee2a7ea986174479d33d4f489fdc16606f0035ffeb8f49",
-      "size_bytes": 310638
+      "sha256": "0a781301719271b07137f759f39188a5b144b0703391c3b9af1a4d28367e3f9c",
+      "size_bytes": 252724
     }
   ],
-  "manifest_sha256": "78c2dc1da73c0debf2fd5ed2dbf78bcfb0bb9a55525d20edca27634b0704be54"
+  "manifest_sha256": "b0728101d774ee61903041b4a58f9ccf533daf22cb2eb27b96b281757976863c"
 }

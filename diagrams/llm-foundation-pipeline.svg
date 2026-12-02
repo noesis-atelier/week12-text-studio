@@ -1,54 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 230" role="img" aria-label="Modern LLM Foundation Pipeline: Tokenize BPE, Embeddings, Self-Attention, Pretraining, Post-Training SFT and RLHF">
-  <rect x="0" y="0" width="880" height="230" rx="10" fill="#111214" stroke="#262b33" stroke-width="1.5"/>
-  <text x="24" y="30" fill="#a8abb2" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="0.8">MODERN LLM FOUNDATION PIPELINE · 五步从文本到大语言模型</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 230" role="img" aria-label="Modern LLM Foundation Pipeline: Tokenize BPE, Embeddings, Self-Attention, Pretraining, Post-Training SFT and RLHF">
+  <rect x="0" y="0" width="900" height="230" rx="10" fill="#111214" stroke="#262b33" stroke-width="1.5"/>
+  <text x="20" y="30" fill="#a8abb2" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="0.8">MODERN LLM FOUNDATION PIPELINE · 五步从文本到大语言模型</text>
 
   <!-- 1. Tokenize (BPE) -->
-  <rect x="24" y="48" width="152" height="134" rx="8" fill="#15171a" stroke="#d9a45b" stroke-width="1.5"/>
+  <rect x="20" y="48" width="160" height="134" rx="8" fill="#15171a" stroke="#d9a45b" stroke-width="1.5"/>
   <text x="100" y="74" text-anchor="middle" fill="#d9a45b" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">1. Tokenize (BPE)</text>
-  <rect x="36" y="88" width="128" height="26" rx="4" fill="#191c21" stroke="#353c47"/>
-  <text x="100" y="105" text-anchor="middle" fill="#eceae4" font-family="ui-monospace, Menlo, monospace" font-size="11.5">["str","aw","berry"]</text>
+  <rect x="28" y="88" width="144" height="26" rx="4" fill="#191c21" stroke="#353c47"/>
+  <text x="100" y="105" text-anchor="middle" fill="#eceae4" font-family="ui-monospace, Menlo, monospace" font-size="10.5">['str','aw','berry']</text>
   <text x="100" y="136" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="12">Subword Token IDs</text>
   <text x="100" y="160" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="11">分词：把词拆成高频子词</text>
 
-  <path d="M180 115 H190 M186 110 L190 115 L186 120" fill="none" stroke="#787d87" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M183 115 H192 M188 110 L192 115 L188 120" fill="none" stroke="#787d87" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 
   <!-- 2. Embeddings -->
-  <rect x="194" y="48" width="152" height="134" rx="8" fill="#15171a" stroke="#7aa7d9" stroke-width="1.5"/>
-  <text x="270" y="74" text-anchor="middle" fill="#7aa7d9" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">2. Embeddings</text>
-  <rect x="206" y="88" width="128" height="26" rx="4" fill="#191c21" stroke="#353c47"/>
-  <text x="270" y="105" text-anchor="middle" fill="#eceae4" font-family="ui-monospace, Menlo, monospace" font-size="11.5">ID → [0.18, -0.42…]</text>
-  <text x="270" y="136" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="12">Meaning in Space</text>
-  <text x="270" y="160" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="11">词向量：语义坐标地图</text>
+  <rect x="195" y="48" width="160" height="134" rx="8" fill="#15171a" stroke="#7aa7d9" stroke-width="1.5"/>
+  <text x="275" y="74" text-anchor="middle" fill="#7aa7d9" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">2. Embeddings</text>
+  <rect x="203" y="88" width="144" height="26" rx="4" fill="#191c21" stroke="#353c47"/>
+  <text x="275" y="105" text-anchor="middle" fill="#eceae4" font-family="ui-monospace, Menlo, monospace" font-size="10.5">ID → [0.18, -0.42]</text>
+  <text x="275" y="136" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="12">Meaning in Space</text>
+  <text x="275" y="160" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="11">词向量：语义坐标地图</text>
 
-  <path d="M350 115 H360 M356 110 L360 115 L356 120" fill="none" stroke="#787d87" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M358 115 H367 M363 110 L367 115 L363 120" fill="none" stroke="#787d87" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 
   <!-- 3. Self-Attention -->
-  <rect x="364" y="48" width="152" height="134" rx="8" fill="#162420" stroke="#5fb8a6" stroke-width="1.6"/>
-  <text x="440" y="74" text-anchor="middle" fill="#5fb8a6" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">3. Self-Attention</text>
-  <rect x="376" y="88" width="128" height="26" rx="4" fill="#15171a" stroke="#5fb8a6"/>
-  <text x="440" y="105" text-anchor="middle" fill="#5fb8a6" font-family="ui-monospace, Menlo, monospace" font-size="11.5">Q · Kᵀ / √d → V</text>
-  <text x="440" y="136" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="12">Who Did What Links</text>
-  <text x="440" y="160" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="11">自注意力：上下文动态关联</text>
+  <rect x="370" y="48" width="160" height="134" rx="8" fill="#162420" stroke="#5fb8a6" stroke-width="1.6"/>
+  <text x="450" y="74" text-anchor="middle" fill="#5fb8a6" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">3. Self-Attention</text>
+  <rect x="378" y="88" width="144" height="26" rx="4" fill="#15171a" stroke="#5fb8a6"/>
+  <text x="450" y="105" text-anchor="middle" fill="#5fb8a6" font-family="ui-monospace, Menlo, monospace" font-size="10.5">Q · Kᵀ / √d → V</text>
+  <text x="450" y="136" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="12">Who Did What Links</text>
+  <text x="450" y="160" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="11">自注意力：上下文动态关联</text>
 
-  <path d="M520 115 H530 M526 110 L530 115 L526 120" fill="none" stroke="#787d87" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M533 115 H542 M538 110 L542 115 L538 120" fill="none" stroke="#787d87" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 
   <!-- 4. Pretraining -->
-  <rect x="534" y="48" width="152" height="134" rx="8" fill="#171f29" stroke="#7aa7d9" stroke-width="1.5"/>
-  <text x="610" y="74" text-anchor="middle" fill="#7aa7d9" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">4. Pretraining</text>
-  <rect x="546" y="88" width="128" height="26" rx="4" fill="#15171a" stroke="#353c47"/>
-  <text x="610" y="105" text-anchor="middle" fill="#eceae4" font-family="ui-monospace, Menlo, monospace" font-size="11.5">Next / [MASK] Token</text>
-  <text x="610" y="136" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="12">Trillions of Tokens</text>
-  <text x="610" y="160" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="11">预训练：海量文本自监督</text>
+  <rect x="545" y="48" width="160" height="134" rx="8" fill="#171f29" stroke="#7aa7d9" stroke-width="1.5"/>
+  <text x="625" y="74" text-anchor="middle" fill="#7aa7d9" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">4. Pretraining</text>
+  <rect x="553" y="88" width="144" height="26" rx="4" fill="#15171a" stroke="#353c47"/>
+  <text x="625" y="105" text-anchor="middle" fill="#eceae4" font-family="ui-monospace, Menlo, monospace" font-size="10.5">Next / [MASK]</text>
+  <text x="625" y="136" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="12">Trillions of Tokens</text>
+  <text x="625" y="160" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="11">预训练：海量文本自监督</text>
 
-  <path d="M690 115 H700 M696 110 L700 115 L696 120" fill="none" stroke="#787d87" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M708 115 H717 M713 110 L717 115 L713 120" fill="none" stroke="#787d87" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 
   <!-- 5. Post-Training -->
-  <rect x="704" y="48" width="152" height="134" rx="8" fill="#162420" stroke="#5fb8a6" stroke-width="1.6"/>
-  <text x="780" y="74" text-anchor="middle" fill="#5fb8a6" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">5. Post-Training</text>
-  <rect x="716" y="88" width="128" height="26" rx="4" fill="#15171a" stroke="#5fb8a6"/>
-  <text x="780" y="105" text-anchor="middle" fill="#eceae4" font-family="ui-monospace, Menlo, monospace" font-size="11.5">SFT + RLHF</text>
-  <text x="780" y="136" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="12">Helpful Assistant</text>
-  <text x="780" y="160" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="11">后训练：指令微调与对齐</text>
+  <rect x="720" y="48" width="160" height="134" rx="8" fill="#162420" stroke="#5fb8a6" stroke-width="1.6"/>
+  <text x="800" y="74" text-anchor="middle" fill="#5fb8a6" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">5. Post-Training</text>
+  <rect x="728" y="88" width="144" height="26" rx="4" fill="#15171a" stroke="#5fb8a6"/>
+  <text x="800" y="105" text-anchor="middle" fill="#eceae4" font-family="ui-monospace, Menlo, monospace" font-size="10.5">SFT + RLHF</text>
+  <text x="800" y="136" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="12">Helpful Assistant</text>
+  <text x="800" y="160" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="11">后训练：指令微调与对齐</text>
 
-  <text x="440" y="210" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="12">From raw text to modern LLMs: statistical prediction first, instruction alignment second.</text>
+  <text x="450" y="210" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="12">From raw text to modern LLMs: statistical prediction first, instruction alignment second.</text>
 </svg>

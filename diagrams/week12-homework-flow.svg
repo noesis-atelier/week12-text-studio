@@ -58,7 +58,7 @@
     <circle cx="778" cy="52" r="16" fill="#162420" stroke="#5fb8a6" stroke-width="1.4"/>
     <path d="M772 52 H784 M779 47 L784 52 L779 57" fill="none" stroke="#5fb8a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="778" y="92" text-anchor="middle" fill="#5fb8a6" font-size="14" font-weight="700">5. Post Blog</text>
-    <text x="778" y="112" text-anchor="middle" fill="#eceae4" font-size="12">1-Click Export +</text>
+    <text x="778" y="112" text-anchor="middle" fill="#eceae4" font-size="12">Markdown Draft +</text>
     <text x="778" y="128" text-anchor="middle" fill="#a8abb2" font-size="12">Wiki Link · 3m</text>
   </g>
 </svg>

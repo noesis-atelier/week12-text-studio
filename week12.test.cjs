@@ -114,6 +114,9 @@ test("Web App Manifest, dark SVGs, and CSS design tokens are valid", () => {
     for (const lightHex of ["#f5f1e8", "#f2f0fa", "#e8f3ea", "#fbf2e9"]) {
       assert.equal(svg.includes(lightHex), false, `${svgName} contains light pastel ${lightHex}`);
     }
+    assert.equal(svg.includes("#1E1E2E"), false, `${svgName} must not contain legacy #1E1E2E background`);
+    assert.equal(svg.includes("data-d2-version"), false, `${svgName} must not contain legacy data-d2-version`);
+    assert.equal(svg.includes("@font-face"), false, `${svgName} must not embed @font-face WOFF blobs`);
   }
 
   for (const cssFile of ["reader.css", "studio.css"]) {
@@ -147,7 +150,7 @@ test("homework.html and homework-app.js embed §1-§5 Reading Helper, sync, and 
   const hwHtml = fs.readFileSync(path.join(ROOT_DIR, "homework.html"), "utf8");
   const swText = fs.readFileSync(path.join(ROOT_DIR, "sw.js"), "utf8");
 
-  assert.ok(swText.includes("week12-text-studio-v7"), "sw.js must bump cache to v7");
+  assert.ok(swText.includes("week12-text-studio-v8"), "sw.js must bump cache to v8");
   assert.ok(swText.includes("./week12-studio.html") && swText.includes("./MANIFEST.json"), "sw.js must precache week12-studio.html & MANIFEST.json");
   assert.ok(
     swText.indexOf("fetch(event.request)") < swText.indexOf("caches.match(event.request)"),
@@ -351,4 +354,66 @@ test("Single-HTML SSOT (week12-studio.html) and sealed MANIFEST.json match SHA-2
   assert.ok(ssotHtml.includes("formatWeek12BlogPost"));
   const embeddedSvgCount = (ssotHtml.match(/<img[^>]+src="data:image\/svg\+xml;base64,/g) || []).length;
   assert.equal(embeddedSvgCount, 14, `Expected 14 base64-inlined SVGs in week12-studio.html, found ${embeddedSvgCount}`);
+
+  // Verify zero legacy D2 / #1E1E2E in decoded embedded SVGs
+  const svgMatches = [...ssotHtml.matchAll(/src="data:image\/svg\+xml;base64,([^"]+)"/g)];
+  for (const m of svgMatches) {
+    const decoded = Buffer.from(m[1], "base64").toString("utf8");
+    assert.equal(decoded.includes("#1E1E2E"), false, "Embedded SVG must not contain #1E1E2E");
+    assert.equal(decoded.includes("data-d2-version"), false, "Embedded SVG must not contain data-d2-version");
+    assert.equal(decoded.includes("@font-face"), false, "Embedded SVG must not contain @font-face");
+  }
+
+  // Verify Part II main reading prose has ZERO inline .term-chip / .pick-strip buttons
+  const part2Start = ssotHtml.indexOf('id="part-2-main-reading"');
+  const part3Start = ssotHtml.indexOf('id="part-3-modern-llms"');
+  assert.ok(part2Start !== -1 && part3Start > part2Start);
+  const part2Slice = ssotHtml.slice(part2Start, part3Start);
+  assert.equal(part2Slice.includes("term-chip"), false, "Part II reading must not contain .term-chip buttons");
+  assert.equal(part2Slice.includes("pick-strip"), false, "Part II reading must not contain .pick-strip action bars");
+  assert.equal(/<button\b/i.test(part2Slice), false, "Part II reading must contain zero inline <button> controls");
+
+  // Verify ALL Homework-Mimi-04 resource links are present
+  for (const urlFrag of [
+    "ITPNYU/ICM-2026-Media/blob/master/weeks/05_text.md",
+    "developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String",
+    "regex101.com/substitution",
+    "editor.p5js.org/icm4.0/sketches/Bx95ZWp2z",
+    "editor.p5js.org/icm4.0/sketches/cgHx2OeKd",
+    "drive.google.com/drive/folders/11CFgDQy2kaVU-VzTbNnmZjMqIVT1Im-m",
+    "editor.p5js.org/icm4.0/sketches/-mE9aOLiU",
+    "editor.p5js.org/icm4.0/sketches/gqA1THrae",
+    "quantamagazine.org/machines-beat-humans-on-a-reading-test-but-do-they-understand-20191017/",
+    "docs.google.com/document/d/1WF1rGVh9t6jCggUFQTteHmirTyC9Mp_6ZT8v11VmlbI",
+    "medium.com/@b.terryjack/deep-learning-the-transformer-9ae5e9c5a190",
+    "youtube.com/watch?v=kwcillcWOg0",
+    "editor.p5js.org/ml5/collections/pUzWMkdmE",
+    "github.com/ml5js/ml5-next-gen/blob/main/documentation.md",
+    "docs.google.com/document/d/16xsTwD2CBUP5Te9x__YleCrIHl8PmCXa",
+    "github.com/ITPNYU/ICM-2026-Media/wiki/Homework-Mimi-04",
+  ]) {
+    assert.ok(ssotHtml.includes(urlFrag), `week12-studio.html missing Homework-Mimi-04 link: ${urlFrag}`);
+  }
+
+  // Verify bilingual .zh-note coverage across Parts I-VI and collapsed <details> drawers
+  const partMarkers = [
+    "part-1-before-reading",
+    "sec-1",
+    "sec-2",
+    "sec-3",
+    "sec-4",
+    "sec-5",
+    "part-3-modern-llms",
+    "part-4-code-and-ml5",
+    "part-5-homework-notes",
+    "part-6-manifest",
+  ];
+  for (let i = 0; i < partMarkers.length; i++) {
+    const start = ssotHtml.indexOf(`id="${partMarkers[i]}"`);
+    const end = i + 1 < partMarkers.length ? ssotHtml.indexOf(`id="${partMarkers[i + 1]}"`) : ssotHtml.length;
+    const chunk = ssotHtml.slice(start, end);
+    assert.ok(chunk.includes("zh-note"), `Missing bilingual .zh-note in #${partMarkers[i]}`);
+  }
+  assert.ok(ssotHtml.includes('<details class="appendix-drawer">'), "Part V interactive exporter must be inside closed <details class=\"appendix-drawer\">");
+  assert.equal((ssotHtml.match(/<details class="appendix-lab">/g) || []).length, 4, "Expected 4 closed <details class=\"appendix-lab\"> micro-labs");
 });

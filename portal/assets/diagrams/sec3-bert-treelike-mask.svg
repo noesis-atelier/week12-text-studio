@@ -30,19 +30,19 @@
 
     <!-- Word chips -->
     <rect x="38" y="134" width="42" height="28" rx="6" fill="#191c21" stroke="#262b33"/>
-    <text x="59" y="153" text-anchor="middle" fill="#787d87" font-size="12">The</text>
+    <text x="59" y="153" text-anchor="middle" fill="#a8abb2" font-size="12">The</text>
 
     <rect x="88" y="134" width="54" height="28" rx="6" fill="#162420" stroke="#5fb8a6" stroke-width="1.4"/>
     <text x="115" y="153" text-anchor="middle" fill="#eceae4" font-size="13" font-weight="700">dog</text>
 
     <rect x="150" y="134" width="60" height="28" rx="6" fill="#191c21" stroke="#262b33"/>
-    <text x="180" y="153" text-anchor="middle" fill="#787d87" font-size="12">loudly</text>
+    <text x="180" y="153" text-anchor="middle" fill="#a8abb2" font-size="12">loudly</text>
 
     <rect x="218" y="134" width="62" height="28" rx="6" fill="#162420" stroke="#5fb8a6" stroke-width="1.6"/>
     <text x="249" y="153" text-anchor="middle" fill="#5fb8a6" font-size="13" font-weight="700">bites</text>
 
     <rect x="288" y="134" width="42" height="28" rx="6" fill="#191c21" stroke="#262b33"/>
-    <text x="309" y="153" text-anchor="middle" fill="#787d87" font-size="12">the</text>
+    <text x="309" y="153" text-anchor="middle" fill="#a8abb2" font-size="12">the</text>
 
     <rect x="338" y="134" width="68" height="28" rx="6" fill="#162420" stroke="#5fb8a6" stroke-width="1.4"/>
     <text x="372" y="153" text-anchor="middle" fill="#eceae4" font-size="13" font-weight="700">man</text>
