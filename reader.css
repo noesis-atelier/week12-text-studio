@@ -1223,3 +1223,177 @@ body.focus-mode .stat-strip {
     overflow-x: auto;
   }
 }
+
+/* Week 12 Automated Homework Progress Hub (.hw-*) */
+.hw-progress-shell {
+  background: var(--surface-well);
+  border: 1px solid var(--rule-hair);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+
+.hw-progress-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.hw-progress-track {
+  height: 8px;
+  background: var(--surface-ground);
+  border: 1px solid var(--rule-hair);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.hw-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent-understand);
+  transition: width 180ms ease;
+}
+
+.hw-step-card {
+  background: var(--surface-well);
+  border: 1px solid var(--rule-hair);
+  border-radius: 8px;
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  min-width: 0;
+}
+
+.hw-step-card.is-done {
+  border-color: rgba(95, 184, 166, 0.45);
+}
+
+.hw-step-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.hw-step-head h2 {
+  margin: 0;
+  font-size: 1.18rem;
+}
+
+.hw-step-badge {
+  font: 600 11px/1.2 var(--mono);
+  letter-spacing: 0.05em;
+  color: var(--ink-secondary);
+  background: var(--surface-elevated);
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.hw-step-badge.is-done {
+  color: var(--accent-on);
+  background: var(--accent-understand);
+  border-color: var(--accent-understand);
+}
+
+.hw-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+
+.hw-chip {
+  appearance: none;
+  background: var(--surface-ground);
+  color: var(--ink-secondary);
+  border: 1px solid var(--rule-hair);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.hw-chip:hover {
+  color: var(--ink-primary);
+  border-color: var(--rule-strong);
+}
+
+.hw-chip[aria-pressed="true"] {
+  background: var(--tint-note);
+  border-color: var(--accent-note);
+  color: var(--ink-primary);
+}
+
+.hw-check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+.hw-check-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-understand);
+}
+
+.hw-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.hw-swatch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  background: var(--surface-ground);
+  border: 1px solid var(--rule-hair);
+  border-radius: 999px;
+  font: 12px/1.2 var(--mono);
+  color: var(--ink-primary);
+}
+
+.hw-swatch-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--rule-strong);
+  display: inline-block;
+}
+
+.hw-wiki-box {
+  background: var(--surface-ground);
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font: 13px/1.5 var(--mono);
+  color: var(--accent-understand);
+  overflow-x: auto;
+  margin: 10px 0 12px;
+}
+
+.progress-pill.is-complete {
+  background: var(--tint-understand);
+  border-color: var(--accent-understand);
+  color: var(--accent-understand);
+}
+
+@media (max-width: 720px) {
+  .hw-step-card {
+    padding: 16px 14px;
+  }
+
+  .hw-chip {
+    min-height: 44px;
+  }
+}

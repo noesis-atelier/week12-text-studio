@@ -1,7 +1,9 @@
-const CACHE_NAME = "week12-text-studio-v1";
+const CACHE_NAME = "week12-text-studio-v2";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
+  "./homework.html",
+  "./homework-app.js",
   "./studio.html",
   "./portable.html",
   "./reader.css",
@@ -15,6 +17,7 @@ const PRECACHE_URLS = [
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png",
   "./diagrams/week12-big-idea.svg",
+  "./diagrams/week12-homework-flow.svg",
   "./diagrams/reading-manifest-map.svg",
   "./diagrams/scramble-to-attention.svg",
   "./diagrams/clever-hans-vs-understanding.svg",

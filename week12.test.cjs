@@ -8,6 +8,7 @@ const test = require("node:test");
 const ROOT_DIR = __dirname;
 const textCore = require(path.join(ROOT_DIR, "text-core.js"));
 const readerApp = require(path.join(ROOT_DIR, "reader-app.js"));
+const homeworkApp = require(path.join(ROOT_DIR, "homework-app.js"));
 const { buildAll } = require(path.join(ROOT_DIR, "scripts", "build.cjs"));
 
 test("build.cjs emits dist/ and standalone offline portable.html", () => {
@@ -16,6 +17,8 @@ test("build.cjs emits dist/ and standalone offline portable.html", () => {
   for (const rel of [
     "portable.html",
     "dist/index.html",
+    "dist/homework.html",
+    "dist/homework-app.js",
     "dist/studio.html",
     "dist/portable.html",
     "dist/manifest.webmanifest",
@@ -71,6 +74,7 @@ test("Web App Manifest, dark SVGs, and CSS design tokens are valid", () => {
 
   for (const svgName of [
     "week12-big-idea.svg",
+    "week12-homework-flow.svg",
     "reading-manifest-map.svg",
     "scramble-to-attention.svg",
     "clever-hans-vs-understanding.svg",
@@ -107,4 +111,34 @@ test("text-core.js and reader-app.js helpers behave deterministically", () => {
   assert.equal(grouped.length, 2);
   assert.equal(grouped[0].sectionId, "sec-3");
   assert.equal(grouped[1].sectionId, "sec-5");
+});
+
+test("homework.html and homework-app.js automate 5-step progress and blog/wiki export", () => {
+  const hwHtml = fs.readFileSync(path.join(ROOT_DIR, "homework.html"), "utf8");
+  assert.ok(hwHtml.includes("week12-homework-flow.svg"));
+  assert.ok(hwHtml.includes('id="fig-hw-scramble"') && hwHtml.includes('id="fig-hw-ml5"'));
+  assert.equal(
+    /<(?:script|link)\b[^>]*(?:src|href)=["']https?:\/\//i.test(hwHtml),
+    false,
+    "homework.html must not load external HTTP/HTTPS scripts or stylesheets"
+  );
+
+  const empty = homeworkApp.computeHomeworkProgress({});
+  assert.equal(empty.doneCount, 0);
+  assert.equal(empty.percent, 0);
+
+  const filled = homeworkApp.computeHomeworkProgress(homeworkApp.DEFAULT_STARTER_DRAFT);
+  assert.equal(filled.doneCount, 5);
+  assert.equal(filled.percent, 100);
+
+  const blog = homeworkApp.formatWeek12BlogPost(homeworkApp.DEFAULT_STARTER_DRAFT);
+  assert.ok(blog.includes("## 1. Before Reading: Improving Random Word Scramble"));
+  assert.ok(blog.includes("## 5. Wiki Submission Line"));
+
+  const wiki = homeworkApp.formatWikiLink({
+    studentName: "Alex",
+    postTitle: "Week 12 Reflection",
+    blogUrl: "https://example.org/w12",
+  });
+  assert.equal(wiki, "Alex -- [Week 12 Reflection](https://example.org/w12)");
 });

@@ -84,6 +84,8 @@ function buildAll() {
 
   for (const fileName of [
     "index.html",
+    "homework.html",
+    "homework-app.js",
     "studio.html",
     "portable.html",
     "reader.css",

@@ -1237,6 +1237,180 @@ body.focus-mode .stat-strip {
   }
 }
 
+/* Week 12 Automated Homework Progress Hub (.hw-*) */
+.hw-progress-shell {
+  background: var(--surface-well);
+  border: 1px solid var(--rule-hair);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+
+.hw-progress-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.hw-progress-track {
+  height: 8px;
+  background: var(--surface-ground);
+  border: 1px solid var(--rule-hair);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.hw-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent-understand);
+  transition: width 180ms ease;
+}
+
+.hw-step-card {
+  background: var(--surface-well);
+  border: 1px solid var(--rule-hair);
+  border-radius: 8px;
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  min-width: 0;
+}
+
+.hw-step-card.is-done {
+  border-color: rgba(95, 184, 166, 0.45);
+}
+
+.hw-step-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.hw-step-head h2 {
+  margin: 0;
+  font-size: 1.18rem;
+}
+
+.hw-step-badge {
+  font: 600 11px/1.2 var(--mono);
+  letter-spacing: 0.05em;
+  color: var(--ink-secondary);
+  background: var(--surface-elevated);
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.hw-step-badge.is-done {
+  color: var(--accent-on);
+  background: var(--accent-understand);
+  border-color: var(--accent-understand);
+}
+
+.hw-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+
+.hw-chip {
+  appearance: none;
+  background: var(--surface-ground);
+  color: var(--ink-secondary);
+  border: 1px solid var(--rule-hair);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.hw-chip:hover {
+  color: var(--ink-primary);
+  border-color: var(--rule-strong);
+}
+
+.hw-chip[aria-pressed="true"] {
+  background: var(--tint-note);
+  border-color: var(--accent-note);
+  color: var(--ink-primary);
+}
+
+.hw-check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+.hw-check-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-understand);
+}
+
+.hw-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.hw-swatch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  background: var(--surface-ground);
+  border: 1px solid var(--rule-hair);
+  border-radius: 999px;
+  font: 12px/1.2 var(--mono);
+  color: var(--ink-primary);
+}
+
+.hw-swatch-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--rule-strong);
+  display: inline-block;
+}
+
+.hw-wiki-box {
+  background: var(--surface-ground);
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font: 13px/1.5 var(--mono);
+  color: var(--accent-understand);
+  overflow-x: auto;
+  margin: 10px 0 12px;
+}
+
+.progress-pill.is-complete {
+  background: var(--tint-understand);
+  border-color: var(--accent-understand);
+  color: var(--accent-understand);
+}
+
+@media (max-width: 720px) {
+  .hw-step-card {
+    padding: 16px 14px;
+  }
+
+  .hw-chip {
+    min-height: 44px;
+  }
+}
+
   </style>
   <script>window.__PORTABLE_CORPORA__ = {"turkey":"Albuquerque is a turkey,\nAnd he's feathered and he's fine.\nAnd he wobbles, and he gobbles,\nAnd he's absolutely mine.\n\nHe's the best pet that you can get,\nBetter than a dog or cat.\nAlbuquerque, he's my turkey,\nAnd I'm awfully glad of that.\n\nAlbuquerque, he's my turkey,\nHe's so cozy in his bed,\nBecause for our Thanksgiving dinner,\nWe had scrambled eggs instead.","america":"O beautiful for spacious skies,\nFor amber waves of grain,\nFor purple mountain majesties\nAbove the fruited plain!\nAmerica! America!\nGod shed His grace on thee\nAnd crown thy good with brotherhood\nFrom sea to shining sea!\n\nO beautiful for pilgrim feet,\nWhose stern, impassioned stress\nA thoroughfare for freedom beat\nAcross the wilderness!\nAmerica! America!\nGod mend thine every flaw,\nConfirm thy soul in self-control,\nThy liberty in law!\n\nO beautiful for heroes proved\nIn liberating strife,\nWho more than self their country loved\nAnd mercy more than life!\nAmerica! America!\nMay God thy gold refine,\nTill all success be nobleness,\nAnd every gain divine!\n\nO beautiful for patriot dream\nThat sees beyond the years\nThine alabaster cities gleam\nUndimmed by human tears!\nAmerica! America!\nGod shed His grace on thee\nAnd crown thy good with brotherhood\nFrom sea to shining sea!","virgeon":"I finally made it through med school\nSomehow I made it through\nI'm just an intern\nI still make a mistake or two\nI was last in my class\nBarely passed at the institute\nNow I'm trying to avoid, yah I'm trying to avoid\nA malpractice suit\nHey, like a surgeon\nCuttin' for the very first time\nLike a surgeon\nOrgan transplants are my line\nBetter give me all your gause nurse\nThis patient's fading fast\nComplications have set in\nDon't know how long he'll last\nLet me see, that I.V.\nHere we go time to operate\nI'll pull his indsides out, pull his insides out\nAnd see what he ate\nLike a surgeon, hey\nCuttin' for the very first time\nLike a surgeon\nHere's a waiver for you to sign\nWoe, woe, woe\nIt's a fact I'm a quack\nThe disgrace of the A.M.A.\n'Cause my patients die, yah my patients die\nBefore they can pay\nLike a surgeon, hey\nCuttin' for the very first time\nLike a surgeon\nGot your kidneys on my mind\nLike a surgeon, ooh like a surgeon\nWhen I reach inside\nWith my scalpel, and my forceps, and re-tractors\nOh oh, oh oh, woe, oh\nOoh baby, yeah\nI can hear your heartbeat\nFor the very last time\nI made it through the wilderness\nSomehow I made it through\nDidn't know how lost I was\nUntil I found you\nI was beat\nIncomplete\nI'd been had, I was sad and blue\nBut you made me feel\nYeah, you made me feel\nShiny and new\nHoo, like a virgin\nTouched for the very first time\nLike a virgin\nWhen your heart beats\nNext to mine\nGonna give you all my love, boy\nMy fear is fading fast\nBeen saving it all for you\n'Cause only love can last\nYou're so fine\nAnd you're mine\nMake me strong, yeah you make me bold\nOh your love thawed out\nYeah, your love thawed out\nWhat was scared and cold\nLike a virgin, hey\nTouched for the very first time\nLike a virgin\nWith your heartbeat\nNext to mine\nWhoa\nWhoa, ah\nWhoa\nYou're so fine\nAnd you're mine\nI'll be yours\n'Til the end of time\n'Cause you made me feel\nYeah, you made me feel\nI've nothing to hide\nLike a virgin, hey\nTouched for the very first time\nLike a virgin\nWith your heartbeat\nNext to mine\nLike a virgin, ooh ooh\nLike a virgin\nFeels so good inside\nWhen you hold me\nAnd your heart beats\nAnd you love me\nOh oh, ooh whoa\nOh oh oh whoa\nWhoa oh ho, ho\nOoh baby\nYeah\nCan't you hear my heart beat\nFor the very first time?","bang":"The horizon problem becomes apparent when researchers examine the uniformity and consistency of cosmic microwave background radiation. CMB radiation is the thermal radiation left over from our universe's formation when it was about 380,000 years old. This radiation occurred shortly after the Big Bang, when visible light could first move freely without obstruction.\n\nThe apparent consistency of CMB – which reflects temperature variations at a scale of one part in 100,000 – indicates that the furthest reaches of outer space were once in thermal equilibrium. In other words, the universe's most distant parts were once the same temperature, suggesting that heat was evenly distributed in all directions.\n\nHowever, these regions are far apart. Considering our universe's age and the speed of light (approximately 186,000 miles per second), it should be physically impossible that these regions could have ever been close enough to interact and equilibrate directly since the inception of the Big Bang. To put it more simply, the horizon problem raises a compelling question of how the universe's distant parts could somehow end up with such similar temperatures and characteristics."};</script>
   <script>
@@ -2741,6 +2915,7 @@ body.focus-mode .stat-strip {
           <button type="button" id="toggle-guides-btn" class="ctrl-btn" aria-pressed="true">Guides</button>
           <button type="button" id="toggle-focus-btn" class="ctrl-btn" aria-pressed="false">Focus</button>
         </div>
+        <a class="nav-quiet" href="./homework.html">Homework</a>
         <a class="nav-quiet" href="./studio.html">Studio</a>
         <a class="nav-quiet" href="https://github.com/noesis-atelier/week12-text-studio" target="_blank" rel="noopener noreferrer">Repo</a>
       </div>
@@ -2838,6 +3013,7 @@ body.focus-mode .stat-strip {
         <span class="quick-manifest-label">Everything In One Place</span>
         <div class="quick-manifest-links">
           <button type="button" class="quick-manifest-item is-active" data-jump-view="read">Reading Room</button>
+          <a class="quick-manifest-item" href="./homework.html">Homework Progress Hub</a>
           <span class="quick-manifest-item is-active">Offline Portable HTML</span>
           <a class="quick-manifest-item" href="./studio.html">Interactive p5/ml5 Studio</a>
           <a class="quick-manifest-item" href="https://github.com/noesis-atelier/week12-text-studio" target="_blank" rel="noopener noreferrer">GitHub Repo</a>

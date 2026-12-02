@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#111214">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Week 12 Progress">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <title>Week 12 Progress &amp; Submission Hub — Homework-Mimi-04</title>
+  <link rel="stylesheet" href="./reader.css">
+  <script defer src="./homework-app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#hw-main">Skip to Week 12 Progress Hub</a>
+
+  <header class="reader-topbar">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <span class="week-badge">WEEK 12 · PROGRESS</span>
+        <span>Homework-Mimi-04 Hub</span>
+      </div>
+
+      <nav class="view-tabs" aria-label="Step quick links">
+        <a class="view-tab" href="#step-1" style="text-decoration:none;">1. Theory</a>
+        <a class="view-tab" href="#step-2" style="text-decoration:none;">2. Read</a>
+        <a class="view-tab" href="#step-3" style="text-decoration:none;">3. ml5</a>
+        <a class="view-tab" href="#step-4" style="text-decoration:none;">4. Project</a>
+        <a class="view-tab" href="#step-5" style="text-decoration:none;">5. Post</a>
+      </nav>
+
+      <div class="reader-controls">
+        <a class="nav-quiet" href="./">Reading Room</a>
+        <a class="nav-quiet" href="./studio.html">Studio</a>
+        <a class="nav-quiet" href="./portable.html">Portable HTML</a>
+        <a class="nav-quiet" href="https://github.com/noesis-atelier/week12-text-studio" target="_blank" rel="noopener noreferrer">Repo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="hw-main" class="workspace-shell">
+    <section class="overview-hero">
+      <span class="eyebrow">NYU ITP ICM · Homework-Mimi-04 · Concise 5-Step Automation</span>
+      <h1>Complete Week 12 in One Calm Flow</h1>
+      <p class="lead">
+        Follow the 5 visual steps below, tap starters to draft answers in plain English, and export your ready-to-post blog entry and GitHub Wiki line in one click.
+      </p>
+
+      <div class="btn-row">
+        <button type="button" id="hw-autofill-btn" class="btn btn-primary">Auto-Fill Concise Starter Draft</button>
+        <a class="btn" href="#step-5">Jump to Export &amp; Submit &rarr;</a>
+        <button type="button" id="hw-reset-btn" class="btn">Reset Draft</button>
+      </div>
+    </section>
+
+    <figure class="concept-figure">
+      <img src="./diagrams/week12-homework-flow.svg" alt="5-Step Week 12 Homework Roadmap: Theory, Read and 1+/1?, ml5 Video, Worksheet and Project Seeds, Post Blog">
+      <figcaption>
+        <strong>5-Step Roadmap (~40 min):</strong> Everything required on the class wiki — nothing extra, nothing scattered.
+      </figcaption>
+    </figure>
+
+    <div class="hw-progress-shell" aria-live="polite">
+      <div class="hw-progress-top">
+        <strong>Live Homework Completion</strong>
+        <span id="hw-overall-pill" class="progress-pill">0 / 5 done · 0%</span>
+      </div>
+      <div class="hw-progress-track">
+        <div id="hw-progress-fill" class="hw-progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- STEP 1 -->
+    <article id="step-1" class="hw-step-card">
+      <div class="hw-step-head">
+        <h2>Step 1 · Before Reading: Improve Random Word Scramble (~5 min)</h2>
+        <span class="hw-step-badge" data-step-badge="1">To Do</span>
+      </div>
+      <p class="muted" style="margin-top:0;">
+        Inspect <a href="https://editor.p5js.org/icm4.0/sketches/cgHx2OeKd" target="_blank" rel="noopener noreferrer">Random Word Scramble (<code>cgHx2OeKd</code>) &#8599;</a> or test it live in the <a href="./studio.html">Interactive Studio</a>. Write a 2–3 sentence hypothesis on why random bag-of-words output fails and how you would make sequences sound more natural ("sensical").
+      </p>
+
+      <figure id="fig-hw-scramble" class="editorial-figure">
+        <svg viewBox="0 0 640 168" role="img" aria-label="Progression from Word Jar to Markov Chain to 2-Word Window to Attention Web">
+          <rect x="0" y="0" width="640" height="168" rx="6" fill="#111214"/>
+          <text x="24" y="24" fill="#a8abb2" font-family="ui-monospace, Menlo, monospace" font-size="11.5" letter-spacing="0.7">HOW TO MAKE SCRAMBLED TEXT SENSICAL</text>
+
+          <rect x="24" y="42" width="132" height="96" rx="6" fill="#15171a" stroke="#d9a45b" stroke-dasharray="4 3"/>
+          <text x="90" y="68" text-anchor="middle" fill="#d9a45b" font-family="system-ui, sans-serif" font-size="13" font-weight="700">1. Word Jar</text>
+          <text x="90" y="92" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="12">0 memory</text>
+          <text x="90" y="114" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="11">random gibberish</text>
+
+          <path d="M162 90 H178 M173 85 L178 90 L173 95" fill="none" stroke="#787d87" stroke-width="1.8"/>
+
+          <rect x="182" y="42" width="134" height="96" rx="6" fill="#171f29" stroke="#7aa7d9"/>
+          <text x="249" y="68" text-anchor="middle" fill="#7aa7d9" font-family="system-ui, sans-serif" font-size="13" font-weight="700">2. Markov Chain</text>
+          <text x="249" y="92" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="12">1-word pairs</text>
+          <text x="249" y="114" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="11">local phrasing works</text>
+
+          <path d="M322 90 H338 M333 85 L338 90 L333 95" fill="none" stroke="#787d87" stroke-width="1.8"/>
+
+          <rect x="342" y="42" width="134" height="96" rx="6" fill="#15171a" stroke="#7aa7d9"/>
+          <text x="409" y="68" text-anchor="middle" fill="#7aa7d9" font-family="system-ui, sans-serif" font-size="13" font-weight="700">3. 2-Word Window</text>
+          <text x="409" y="92" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="12">+ punctuation</text>
+          <text x="409" y="114" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="11">clean clauses</text>
+
+          <path d="M482 90 H498 M493 85 L498 90 L493 95" fill="none" stroke="#787d87" stroke-width="1.8"/>
+
+          <rect x="502" y="42" width="114" height="96" rx="6" fill="#162420" stroke="#5fb8a6" stroke-width="1.6"/>
+          <text x="559" y="68" text-anchor="middle" fill="#5fb8a6" font-family="system-ui, sans-serif" font-size="13" font-weight="700">4. Attention</text>
+          <text x="559" y="92" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="12">full sentence</text>
+          <text x="559" y="114" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="11">who did what</text>
+
+          <text x="320" y="156" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="11.5">Click a starter pill below or write your own hypothesis in your own words.</text>
+        </svg>
+        <figcaption>Visual hint: No code edit is required here — just explain how remembering previous words fixes random drawing.</figcaption>
+      </figure>
+
+      <div class="hw-chip-row" aria-label="Theory starters">
+        <button type="button" class="hw-chip" data-theory-id="markov-1">Use 1-Word Markov Pairs</button>
+        <button type="button" class="hw-chip" data-theory-id="window-2">2-Word Context + Punctuation</button>
+        <button type="button" class="hw-chip" data-theory-id="syntax-role">Track Subject/Verb Roles</button>
+      </div>
+
+      <label for="hw-theory-input"><strong>My Scramble Improvement Hypothesis:</strong></label>
+      <textarea id="hw-theory-input" rows="3" style="margin-top:6px;" placeholder="Explain how to move from random bag-of-words picks to coherent word sequences..."></textarea>
+    </article>
+
+    <!-- STEP 2 -->
+    <article id="step-2" class="hw-step-card">
+      <div class="hw-step-head">
+        <h2>Step 2 · Read Quanta &amp; Pick 1 ✓ / 1 ? (Don't Repeat Classmates · ~15 min)</h2>
+        <span class="hw-step-badge" data-step-badge="2">To Do</span>
+      </div>
+      <p class="muted" style="margin-top:0;">
+        Review the visual guide in the <a href="./">Reading Room</a> or read the <a href="https://docs.google.com/document/d/1WF1rGVh9t6jCggUFQTteHmirTyC9Mp_6ZT8v11VmlbI/edit?usp=sharing" target="_blank" rel="noopener noreferrer">NYU Shared Class Google Doc &#8599;</a>. Pick a section below where classmates haven't highlighted yet, paste your <strong>1✓ Understand</strong> + <strong>1? Question</strong> as Google Doc comments, and write your answer to <em>"What does it mean to understand something?"</em>
+      </p>
+
+      <div class="hw-chip-row" aria-label="Pick non-duplicate section highlights">
+        <button type="button" class="hw-chip" data-highlight-sec="sec-1" aria-pressed="false">§1 GLUE Leap</button>
+        <button type="button" class="hw-chip" data-highlight-sec="sec-2" aria-pressed="false">§2 Word Order</button>
+        <button type="button" class="hw-chip" data-highlight-sec="sec-3" aria-pressed="false">§3 BERT Recipe</button>
+        <button type="button" class="hw-chip" data-highlight-sec="sec-4" aria-pressed="false">§4 Recipe vs. Science</button>
+        <button type="button" class="hw-chip" data-highlight-sec="sec-5" aria-pressed="true">§5 Clever Hans</button>
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-box">
+          <label for="hw-understand-input">✓ 1 Thing I Understand (to highlight &amp; comment)</label>
+          <textarea id="hw-understand-input" rows="3" placeholder="Pick an idea you clearly grasp from a section nobody claimed yet..."></textarea>
+        </div>
+
+        <div class="note-box">
+          <label for="hw-question-input">? 1 Thing I Don't Understand / Question</label>
+          <textarea id="hw-question-input" rows="3" placeholder="Ask one specific question on a passage you want discussed in class..."></textarea>
+        </div>
+      </div>
+
+      <div class="hw-chip-row" aria-label="Understanding reflection starters" style="margin-top:14px;">
+        <button type="button" class="hw-chip" data-understanding-id="causal-test">Angle: Resists Cue Scrubbing</button>
+        <button type="button" class="hw-chip" data-understanding-id="generalize">Angle: Generalizes Beyond One Test</button>
+        <button type="button" class="hw-chip" data-understanding-id="grounding">Angle: Connects Form to Meaning</button>
+      </div>
+
+      <label for="hw-meaning-input"><strong>What does it mean to understand something?</strong></label>
+      <textarea id="hw-meaning-input" rows="3" style="margin-top:6px;" placeholder="Contrast genuine comprehension against Clever Hans surface shortcuts..."></textarea>
+
+      <label class="hw-check-row">
+        <input type="checkbox" id="hw-gdoc-check">
+        <span>I highlighted <strong>1 ✓</strong> and <strong>1 ?</strong> inside the shared NYU Google Doc without repeating classmates.</span>
+      </label>
+    </article>
+
+    <!-- STEP 3 -->
+    <article id="step-3" class="hw-step-card">
+      <div class="hw-step-head">
+        <h2>Step 3 · Watch Teachable Machine: Image Classification (~10 min)</h2>
+        <span class="hw-step-badge" data-step-badge="3">To Do</span>
+      </div>
+      <p class="muted" style="margin-top:0;">
+        Watch Coding Train's <a href="https://www.youtube.com/watch?v=kwcillcWOg0" target="_blank" rel="noopener noreferrer">Teachable Machine: Image Classification &#8599;</a> (and optionally skim <a href="https://editor.p5js.org/ml5/collections/pUzWMkdmE" target="_blank" rel="noopener noreferrer">ml5 Examples &#8599;</a>). All you need is the 3-step `ml5.imageClassifier` pattern below.
+      </p>
+
+      <figure id="fig-hw-ml5" class="editorial-figure">
+        <svg viewBox="0 0 640 156" role="img" aria-label="Teachable Machine 3-step ml5.js workflow: Train and export model.json, await ml5.imageClassifier, classifyStart video stream">
+          <rect x="0" y="0" width="640" height="156" rx="6" fill="#111214"/>
+          <text x="24" y="24" fill="#a8abb2" font-family="ui-monospace, Menlo, monospace" font-size="11.5" letter-spacing="0.7">CODING TRAIN ML5.JS 1.X PATTERN (3 STEPS)</text>
+
+          <rect x="24" y="42" width="180" height="94" rx="6" fill="#15171a" stroke="#7aa7d9"/>
+          <text x="114" y="67" text-anchor="middle" fill="#7aa7d9" font-family="system-ui, sans-serif" font-size="13" font-weight="700">1. Train Classes</text>
+          <text x="114" y="91" text-anchor="middle" fill="#eceae4" font-family="ui-monospace, Menlo, monospace" font-size="12">model.json URL</text>
+          <text x="114" y="114" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="11">Teachable Machine</text>
+
+          <path d="M210 89 H226 M221 84 L226 89 L221 94" fill="none" stroke="#787d87" stroke-width="1.8"/>
+
+          <rect x="230" y="42" width="180" height="94" rx="6" fill="#162420" stroke="#5fb8a6"/>
+          <text x="320" y="67" text-anchor="middle" fill="#5fb8a6" font-family="system-ui, sans-serif" font-size="13" font-weight="700">2. Async Setup</text>
+          <text x="320" y="91" text-anchor="middle" fill="#eceae4" font-family="ui-monospace, Menlo, monospace" font-size="11.5">ml5.imageClassifier()</text>
+          <text x="320" y="114" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="11">loaded once via await</text>
+
+          <path d="M416 89 H432 M427 84 L432 89 L427 94" fill="none" stroke="#787d87" stroke-width="1.8"/>
+
+          <rect x="436" y="42" width="180" height="94" rx="6" fill="#241d15" stroke="#d9a45b"/>
+          <text x="526" y="67" text-anchor="middle" fill="#d9a45b" font-family="system-ui, sans-serif" font-size="13" font-weight="700">3. Stream Labels</text>
+          <text x="526" y="91" text-anchor="middle" fill="#eceae4" font-family="ui-monospace, Menlo, monospace" font-size="11.5">classifyStart(video)</text>
+          <text x="526" y="114" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="11">results[0].label</text>
+        </svg>
+        <figcaption>You can test this workflow offline right inside Tab 4 of the <a href="./studio.html">Interactive Studio</a>.</figcaption>
+      </figure>
+
+      <label for="hw-ml5-input"><strong>Quick Video / Code Takeaway:</strong></label>
+      <textarea id="hw-ml5-input" rows="2" style="margin-top:6px;" placeholder="How Teachable Machine connects a trained model.json to p5.js + ml5.js..."></textarea>
+
+      <label class="hw-check-row">
+        <input type="checkbox" id="hw-ml5-check">
+        <span>Watched the Coding Train <code>ml5.imageClassifier</code> video.</span>
+      </label>
+    </article>
+
+    <!-- STEP 4 -->
+    <article id="step-4" class="hw-step-card">
+      <div class="hw-step-head">
+        <h2>Step 4 · NYU Worksheet &amp; Final Project Seeds (~10 min)</h2>
+        <span class="hw-step-badge" data-step-badge="4">To Do</span>
+      </div>
+      <p class="muted" style="margin-top:0;">
+        Open <a href="https://docs.google.com/document/d/16xsTwD2CBUP5Te9x__YleCrIHl8PmCXa/edit?usp=sharing&amp;ouid=109387785994057335338&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">Complete this Worksheet (NYU Doc) &#8599;</a>, then gather early source ingredients for your Final Project below.
+      </p>
+
+      <label for="hw-worksheet-input"><strong>Worksheet Notes &amp; String Method Takeaways:</strong></label>
+      <textarea id="hw-worksheet-input" rows="2" style="margin-top:6px;" placeholder="Key string/regex ideas (splitTokens, replace, word_count, word_chain) or worksheet notes..."></textarea>
+
+      <div class="hw-chip-row" aria-label="Add existing studio code seeds" style="margin-top:14px;">
+        <button type="button" class="hw-chip" data-code-seed="week9-pixel-studio (RGBA grids)">+ Week 9 Pixel Studio</button>
+        <button type="button" class="hw-chip" data-code-seed="week10-sound-studio (p5.sound + FFT)">+ Week 10 Sound Studio</button>
+        <button type="button" class="hw-chip" data-code-seed="week11-sound-lab (Markov composition)">+ Week 11 Sound Lab</button>
+        <button type="button" class="hw-chip" data-code-seed="cgHx2OeKd + gqA1THrae + ml5.imageClassifier">+ Week 12 Text &amp; ml5</button>
+      </div>
+
+      <div class="project-grid">
+        <label>Questions <input id="hw-fp-questions" type="text" placeholder="Core question to explore"></label>
+        <label>Code Samples <input id="hw-fp-code" type="text" placeholder="Sketches or libraries to remix"></label>
+        <label>Images <input id="hw-fp-images" type="text" placeholder="Visual references or datasets"></label>
+        <label>Sounds <input id="hw-fp-sounds" type="text" placeholder="Audio textures or p5.sound"></label>
+        <label>Colors <input id="hw-fp-colors" type="text" placeholder="#111214, #5fb8a6, #d9a45b"></label>
+        <label>Text <input id="hw-fp-text" type="text" placeholder="Corpora, poems, transcripts"></label>
+      </div>
+      <div id="hw-color-swatches" class="hw-swatches" aria-label="Color palette preview"></div>
+
+      <label class="hw-check-row">
+        <input type="checkbox" id="hw-worksheet-check">
+        <span>Finished the NYU Worksheet copy &amp; started gathering Final Project materials.</span>
+      </label>
+    </article>
+
+    <!-- STEP 5 -->
+    <article id="step-5" class="hw-step-card">
+      <div class="hw-step-head">
+        <h2>Step 5 · Export Blog Post &amp; Submit Wiki Link (~3 min)</h2>
+        <span class="hw-step-badge" data-step-badge="5">To Do</span>
+      </div>
+      <p class="muted" style="margin-top:0;">
+        Enter your name + blog post link once below, copy your complete assembled post into Google Docs / Notion / Blog, and paste the generated Wiki line into <a href="https://github.com/ITPNYU/ICM-2026-Media/wiki/Homework-Mimi-04" target="_blank" rel="noopener noreferrer">Homework-Mimi-04 Wiki &#8599;</a>.
+      </p>
+
+      <div class="project-grid" style="margin-bottom:14px;">
+        <label>Your Name (for Wiki list) <input id="hw-student-name" type="text" placeholder="Your Name"></label>
+        <label>Blog Post Title <input id="hw-post-title" type="text" placeholder="Week 12: Text Deconstruction, Understanding & ml5.js"></label>
+        <label style="grid-column:1 / -1;">Published Blog / Google Doc / Notion URL <input id="hw-blog-url" type="url" placeholder="https://docs.google.com/... or https://app.notion.com/..."></label>
+      </div>
+
+      <strong style="font-size:0.88rem;">Exact Line to Paste Under "Homework Links" on GitHub Wiki:</strong>
+      <div id="hw-wiki-preview" class="hw-wiki-box">Your Name -- [Week 12](https://link-to-your-blog-post)</div>
+
+      <label for="hw-blog-preview"><strong>Ready-to-Paste Complete Blog Post (Auto-Assembled):</strong></label>
+      <textarea id="hw-blog-preview" rows="12" readonly style="margin-top:6px;"></textarea>
+
+      <div class="btn-row" style="margin-top:14px;">
+        <button type="button" id="hw-copy-blog-btn" class="btn btn-primary">Copy Complete Blog Post</button>
+        <button type="button" id="hw-copy-wiki-btn" class="btn">Copy Wiki Line</button>
+        <button type="button" id="hw-download-md-btn" class="btn">Download .md</button>
+        <button type="button" id="hw-share-btn" class="btn">Share Notes</button>
+        <span id="hw-action-status" class="export-status" aria-live="polite"></span>
+      </div>
+
+      <label class="hw-check-row">
+        <input type="checkbox" id="hw-wiki-check">
+        <span>Added my link to the <a href="https://github.com/ITPNYU/ICM-2026-Media/wiki/Homework-Mimi-04" target="_blank" rel="noopener noreferrer">Homework-Mimi-04 Wiki</a>.</span>
+      </label>
+    </article>
+  </main>
+
+  <nav class="mobile-bottom-nav" aria-label="Homework step navigation">
+    <a class="mobile-tab-btn" style="text-decoration:none;display:flex;align-items:center;justify-content:center;" href="#step-1">1. Theory</a>
+    <a class="mobile-tab-btn" style="text-decoration:none;display:flex;align-items:center;justify-content:center;" href="#step-2">2. Read</a>
+    <a class="mobile-tab-btn" style="text-decoration:none;display:flex;align-items:center;justify-content:center;" href="#step-4">4. Project</a>
+    <a class="mobile-tab-btn" style="text-decoration:none;display:flex;align-items:center;justify-content:center;" href="#step-5">5. Post</a>
+  </nav>
+</body>
+</html>
