@@ -113,15 +113,56 @@ test("text-core.js and reader-app.js helpers behave deterministically", () => {
   assert.equal(grouped[1].sectionId, "sec-5");
 });
 
-test("homework.html and homework-app.js automate 5-step progress and blog/wiki export", () => {
+test("homework.html and homework-app.js embed §1-§5 Reading Helper, sync, and network-first sw.js", () => {
   const hwHtml = fs.readFileSync(path.join(ROOT_DIR, "homework.html"), "utf8");
+  const swText = fs.readFileSync(path.join(ROOT_DIR, "sw.js"), "utf8");
+
+  assert.ok(swText.includes("week12-text-studio-v3"), "sw.js must bump cache to v3");
+  assert.ok(
+    swText.indexOf("fetch(event.request)") < swText.indexOf("caches.match(event.request)"),
+    "sw.js must use network-first fetch before falling back to cache"
+  );
+
   assert.ok(hwHtml.includes("week12-homework-flow.svg"));
-  assert.ok(hwHtml.includes('id="fig-hw-scramble"') && hwHtml.includes('id="fig-hw-ml5"'));
+  assert.ok(hwHtml.includes('id="hw-reading-helper"'));
+  assert.ok(hwHtml.includes('id="fig-hw-scramble"') && hwHtml.includes('id="fig-hw-ml5"') && hwHtml.includes('id="fig-hw-project-seeds"'));
+  for (const figId of [
+    "hw-fig-glue-leap",
+    "hw-fig-word-order",
+    "hw-fig-treelike-bert",
+    "hw-fig-recipe-vs-science",
+    "hw-fig-clever-hans-drop",
+  ]) {
+    assert.ok(hwHtml.includes(`id="${figId}"`), `Missing inline helper SVG ${figId} in homework.html`);
+  }
+  assert.equal((hwHtml.match(/data-helper-panel=/g) || []).length, 5, "Expected 5 inline Reading Helper panels");
+  assert.equal((hwHtml.match(/class="recall-check"/g) || []).length, 5, "Expected 5 inline recall checks in homework.html");
+  assert.ok(hwHtml.includes('data-term="glue"') && hwHtml.includes('data-term="superglue"'));
   assert.equal(
     /<(?:script|link)\b[^>]*(?:src|href)=["']https?:\/\//i.test(hwHtml),
     false,
     "homework.html must not load external HTTP/HTTPS scripts or stylesheets"
   );
+
+  assert.equal(homeworkApp.HELPER_SECTIONS.length, 5);
+  assert.ok(homeworkApp.GLOSSARY_TERMS.glue && homeworkApp.GLOSSARY_TERMS.superglue);
+
+  const synced = homeworkApp.mergeReaderToHomework(
+    {},
+    {
+      theory: "Use 2-word transitions.",
+      understandNote: "Word order matters.",
+      unclearNote: "How do benchmarks avoid Clever Hans?",
+      understandingAnswer: "Model generalizes without cue shortcuts.",
+      fpColors: "#111214, #5fb8a6",
+      activeSectionId: "sec-3",
+    }
+  );
+  assert.equal(synced.theory, "Use 2-word transitions.");
+  assert.equal(synced.understandHighlight, "Word order matters.");
+  assert.equal(synced.questionHighlight, "How do benchmarks avoid Clever Hans?");
+  assert.equal(synced.fpColors, "#111214, #5fb8a6");
+  assert.equal(synced.activeHighlightSection, "sec-3");
 
   const empty = homeworkApp.computeHomeworkProgress({});
   assert.equal(empty.doneCount, 0);

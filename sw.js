@@ -1,4 +1,4 @@
-const CACHE_NAME = "week12-text-studio-v2";
+const CACHE_NAME = "week12-text-studio-v3";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -54,17 +54,22 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request)
-        .then((response) => {
-          if (response && response.ok && response.type === "basic") {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+    fetch(event.request)
+      .then((response) => {
+        if (response && response.ok && response.type === "basic") {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => undefined);
+        }
+        return response;
+      })
+      .catch(() =>
+        caches.match(event.request).then((cached) => {
+          if (cached) return cached;
+          if (event.request.mode === "navigate") {
+            return caches.match("./homework.html").then((hit) => hit || caches.match("./index.html"));
           }
-          return response;
+          return undefined;
         })
-        .catch(() => caches.match("./index.html"));
-    })
+      )
   );
 });

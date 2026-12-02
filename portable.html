@@ -1401,13 +1401,172 @@ body.focus-mode .stat-strip {
   color: var(--accent-understand);
 }
 
+.hw-topbar-inner {
+  gap: 8px;
+}
+
+@media (min-width: 960px) {
+  .hw-topbar-inner {
+    flex-wrap: nowrap;
+  }
+
+  .hw-topbar-inner .topbar-brand,
+  .hw-topbar-inner .view-tabs,
+  .hw-topbar-inner .reader-controls {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  .hw-topbar-inner .view-tab {
+    padding: 5px 9px;
+    font-size: 0.82rem;
+  }
+
+  .hw-topbar-inner .nav-quiet {
+    padding: 4px 8px;
+    font-size: 0.8rem;
+  }
+}
+
+.overview-hero.hw-hero {
+  padding: 10px 0 12px;
+  margin-bottom: 12px;
+}
+
+.overview-hero.hw-hero .lead {
+  margin-bottom: 12px;
+}
+
+.hw-roadmap-figure {
+  margin: 12px 0 14px;
+  padding: 12px 14px;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+
+.hw-reader-helper {
+  background: var(--surface-ground);
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 14px 0 18px;
+  min-width: 0;
+}
+
+.hw-helper-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.hw-helper-label {
+  font: 600 11px/1.3 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-understand);
+}
+
+.hw-helper-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hw-helper-panel h3 {
+  margin: 4px 0 10px;
+  font-size: 1.08rem;
+}
+
+.hw-passage-list {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.hw-passage-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--surface-well);
+  border: 1px solid var(--rule-hair);
+  border-radius: 6px;
+  padding: 11px 13px;
+}
+
+.hw-passage-text {
+  margin: 0;
+  flex: 1 1 320px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--ink-primary);
+}
+
+.hw-passage-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.hw-pick-btn {
+  appearance: none;
+  background: var(--surface-elevated);
+  color: var(--ink-secondary);
+  border: 1px solid var(--rule-strong);
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.hw-pick-btn[data-pick-kind="understand"]:hover {
+  color: var(--accent-understand);
+  border-color: var(--accent-understand);
+}
+
+.hw-pick-btn[data-pick-kind="question"]:hover {
+  color: var(--accent-question);
+  border-color: var(--accent-question);
+}
+
+.hw-helper-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 12px 0;
+}
+
 @media (max-width: 720px) {
   .hw-step-card {
     padding: 16px 14px;
   }
 
-  .hw-chip {
+  .hw-chip,
+  .hw-pick-btn {
     min-height: 44px;
+  }
+
+  .hw-reader-helper {
+    padding: 13px 12px;
+  }
+
+  .hw-passage-picks {
+    width: 100%;
+  }
+
+  .hw-pick-btn {
+    flex: 1 1 auto;
   }
 }
 
@@ -2082,13 +2241,34 @@ body.focus-mode .stat-strip {
           localStorage.getItem(STORAGE_KEY) ||
           localStorage.getItem(PREV_STORAGE_KEY) ||
           localStorage.getItem(LEGACY_STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === "object") {
-          Object.assign(state, parsed);
-          if (!SECTIONS.some((s) => s.id === state.activeSectionId)) state.activeSectionId = "sec-1";
-          if (!["overview", "read", "explore", "notes"].includes(state.activeView)) state.activeView = "overview";
-          if (!["single", "full"].includes(state.sectionMode)) state.sectionMode = "single";
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            Object.assign(state, parsed);
+            if (!SECTIONS.some((s) => s.id === state.activeSectionId)) state.activeSectionId = "sec-1";
+            if (!["overview", "read", "explore", "notes"].includes(state.activeView)) state.activeView = "overview";
+            if (!["single", "full"].includes(state.sectionMode)) state.sectionMode = "single";
+          }
+        }
+        const hwRaw = localStorage.getItem("week12-text-studio:homework:v1");
+        if (hwRaw) {
+          const hw = JSON.parse(hwRaw);
+          if (hw && typeof hw === "object") {
+            const fillIfEmpty = (targetField, val) => {
+              if (!String(state[targetField] || "").trim() && String(val || "").trim()) {
+                state[targetField] = String(val).trim();
+              }
+            };
+            fillIfEmpty("theory", hw.theory);
+            fillIfEmpty("understandNote", hw.understandHighlight);
+            fillIfEmpty("unclearNote", hw.questionHighlight);
+            fillIfEmpty("understandingAnswer", hw.meaningAnswer);
+            fillIfEmpty("fpQuestions", hw.fpQuestions);
+            fillIfEmpty("fpImages", hw.fpImages);
+            fillIfEmpty("fpSounds", hw.fpSounds);
+            fillIfEmpty("fpColors", hw.fpColors);
+            fillIfEmpty("fpText", hw.fpText);
+          }
         }
       } catch (_err) {
         // Keep clean defaults if storage is restricted.
@@ -2849,6 +3029,18 @@ body.focus-mode .stat-strip {
 
     window.addEventListener("DOMContentLoaded", () => {
       loadState();
+      const rawHash = (window.location.hash || "").replace(/^#/, "").trim();
+      let initialView = state.activeView || "overview";
+      let initialSection = null;
+      if (rawHash === "read") {
+        initialView = "read";
+      } else if (/^read-(sec-[1-5])$/.test(rawHash)) {
+        initialView = "read";
+        initialSection = /^read-(sec-[1-5])$/.exec(rawHash)[1];
+        state.sectionMode = "single";
+      } else if (rawHash === "explore" || rawHash === "notes" || rawHash === "overview") {
+        initialView = rawHash;
+      }
       applyPreferences();
       wireGlossaryChips();
       wireControls();
@@ -2857,7 +3049,7 @@ body.focus-mode .stat-strip {
       renderOrderDemo();
       renderSketchWalkthrough();
       renderComparison();
-      setActiveView(state.activeView || "overview");
+      setActiveView(initialView, initialSection);
       loadCorpora();
       if (
         !document.documentElement.dataset.portable &&
@@ -2866,7 +3058,10 @@ body.focus-mode .stat-strip {
           window.location.hostname === "127.0.0.1" ||
           window.location.hostname === "localhost")
       ) {
-        navigator.serviceWorker.register("./sw.js").catch(() => undefined);
+        navigator.serviceWorker
+          .register("./sw.js")
+          .then((reg) => (reg && reg.update ? reg.update() : undefined))
+          .catch(() => undefined);
       }
     });
   }
@@ -2915,7 +3110,7 @@ body.focus-mode .stat-strip {
           <button type="button" id="toggle-guides-btn" class="ctrl-btn" aria-pressed="true">Guides</button>
           <button type="button" id="toggle-focus-btn" class="ctrl-btn" aria-pressed="false">Focus</button>
         </div>
-        <a class="nav-quiet" href="./homework.html">Homework</a>
+        <a class="nav-quiet" href="https://noesis-atelier.github.io/week12-text-studio/homework.html">Homework</a>
         <a class="nav-quiet" href="./studio.html">Studio</a>
         <a class="nav-quiet" href="https://github.com/noesis-atelier/week12-text-studio" target="_blank" rel="noopener noreferrer">Repo</a>
       </div>
@@ -2933,6 +3128,7 @@ body.focus-mode .stat-strip {
         </p>
         <div class="btn-row">
           <button type="button" id="start-reading-btn" class="btn btn-primary" data-jump-view="read">Begin Section 1: Introduction &rarr;</button>
+          <a class="btn" href="https://noesis-atelier.github.io/week12-text-studio/homework.html">5-Step Progress Hub &rarr;</a>
           <a class="btn" href="https://www.quantamagazine.org/machines-beat-humans-on-a-reading-test-but-do-they-understand-20191017/" target="_blank" rel="noopener noreferrer">Read Original Quanta Essay &#8599;</a>
           <span class="week-badge">OFFLINE PORTABLE EDITION</span>
         </div>
@@ -3013,7 +3209,7 @@ body.focus-mode .stat-strip {
         <span class="quick-manifest-label">Everything In One Place</span>
         <div class="quick-manifest-links">
           <button type="button" class="quick-manifest-item is-active" data-jump-view="read">Reading Room</button>
-          <a class="quick-manifest-item" href="./homework.html">Homework Progress Hub</a>
+          <a class="quick-manifest-item" href="https://noesis-atelier.github.io/week12-text-studio/homework.html">Homework Progress Hub</a>
           <span class="quick-manifest-item is-active">Offline Portable HTML</span>
           <a class="quick-manifest-item" href="./studio.html">Interactive p5/ml5 Studio</a>
           <a class="quick-manifest-item" href="https://github.com/noesis-atelier/week12-text-studio" target="_blank" rel="noopener noreferrer">GitHub Repo</a>

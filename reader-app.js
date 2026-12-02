@@ -385,13 +385,34 @@
           localStorage.getItem(STORAGE_KEY) ||
           localStorage.getItem(PREV_STORAGE_KEY) ||
           localStorage.getItem(LEGACY_STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === "object") {
-          Object.assign(state, parsed);
-          if (!SECTIONS.some((s) => s.id === state.activeSectionId)) state.activeSectionId = "sec-1";
-          if (!["overview", "read", "explore", "notes"].includes(state.activeView)) state.activeView = "overview";
-          if (!["single", "full"].includes(state.sectionMode)) state.sectionMode = "single";
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            Object.assign(state, parsed);
+            if (!SECTIONS.some((s) => s.id === state.activeSectionId)) state.activeSectionId = "sec-1";
+            if (!["overview", "read", "explore", "notes"].includes(state.activeView)) state.activeView = "overview";
+            if (!["single", "full"].includes(state.sectionMode)) state.sectionMode = "single";
+          }
+        }
+        const hwRaw = localStorage.getItem("week12-text-studio:homework:v1");
+        if (hwRaw) {
+          const hw = JSON.parse(hwRaw);
+          if (hw && typeof hw === "object") {
+            const fillIfEmpty = (targetField, val) => {
+              if (!String(state[targetField] || "").trim() && String(val || "").trim()) {
+                state[targetField] = String(val).trim();
+              }
+            };
+            fillIfEmpty("theory", hw.theory);
+            fillIfEmpty("understandNote", hw.understandHighlight);
+            fillIfEmpty("unclearNote", hw.questionHighlight);
+            fillIfEmpty("understandingAnswer", hw.meaningAnswer);
+            fillIfEmpty("fpQuestions", hw.fpQuestions);
+            fillIfEmpty("fpImages", hw.fpImages);
+            fillIfEmpty("fpSounds", hw.fpSounds);
+            fillIfEmpty("fpColors", hw.fpColors);
+            fillIfEmpty("fpText", hw.fpText);
+          }
         }
       } catch (_err) {
         // Keep clean defaults if storage is restricted.
@@ -1152,6 +1173,18 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       loadState();
+      const rawHash = (window.location.hash || "").replace(/^#/, "").trim();
+      let initialView = state.activeView || "overview";
+      let initialSection = null;
+      if (rawHash === "read") {
+        initialView = "read";
+      } else if (/^read-(sec-[1-5])$/.test(rawHash)) {
+        initialView = "read";
+        initialSection = /^read-(sec-[1-5])$/.exec(rawHash)[1];
+        state.sectionMode = "single";
+      } else if (rawHash === "explore" || rawHash === "notes" || rawHash === "overview") {
+        initialView = rawHash;
+      }
       applyPreferences();
       wireGlossaryChips();
       wireControls();
@@ -1160,7 +1193,7 @@
       renderOrderDemo();
       renderSketchWalkthrough();
       renderComparison();
-      setActiveView(state.activeView || "overview");
+      setActiveView(initialView, initialSection);
       loadCorpora();
       if (
         !document.documentElement.dataset.portable &&
@@ -1169,7 +1202,10 @@
           window.location.hostname === "127.0.0.1" ||
           window.location.hostname === "localhost")
       ) {
-        navigator.serviceWorker.register("./sw.js").catch(() => undefined);
+        navigator.serviceWorker
+          .register("./sw.js")
+          .then((reg) => (reg && reg.update ? reg.update() : undefined))
+          .catch(() => undefined);
       }
     });
   }

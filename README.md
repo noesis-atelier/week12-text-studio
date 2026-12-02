@@ -4,7 +4,7 @@ All-dark, mobile-friendly English Reading Room, visual concept maps, and interac
 
 ## Direct Live Links (Mac, iPad & iPhone)
 
-- **[Open Week 12 Automated Homework Progress Hub (5-Step Guided Flow + Blog Export)](https://noesis-atelier.github.io/week12-text-studio/homework.html)** — Concise illustrated progress tracker, scramble theory & `1✓ / 1?` starters, `ml5.js` summary, project seed collector, and 1-click Wiki/blog formatter
+- **[Open Week 12 Automated Homework Progress Hub + Built-In §1–§5 Reading Helper](https://noesis-atelier.github.io/week12-text-studio/homework.html)** — Concise 5-step illustrated progress tracker with the full `§1`–`§5` Reading Helper (diagrams, glossary chips, 1-click `✓`/`?` pickers, recall checks) + 1-click blog/Wiki exporter
 - **[Open Week 12 Reading Room (Live HTTPS — Mobile & Desktop)](https://noesis-atelier.github.io/week12-text-studio/)** — 5-second visual overview, clean section-by-section companion (`§1`–`§5`) with tap-to-mark notes, interactive code walkthrough, and Obsidian/Markdown export
 - **[Open Interactive p5.js + ml5.js Studio](https://noesis-atelier.github.io/week12-text-studio/studio.html)** — Live tokenizer word cloud, seeded Markov chain visualizer, self-attention heatmap, and `ml5.imageClassifier` sandbox
 - **[Download / Open Single-File Offline Copy (`portable.html`)](https://noesis-atelier.github.io/week12-text-studio/portable.html)** — Self-contained dark HTML file with illustrations and corpora baked inside

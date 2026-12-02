@@ -19,10 +19,10 @@
   <a class="skip-link" href="#hw-main">Skip to Week 12 Progress Hub</a>
 
   <header class="reader-topbar">
-    <div class="topbar-inner">
+    <div class="topbar-inner hw-topbar-inner">
       <div class="topbar-brand">
-        <span class="week-badge">WEEK 12 · PROGRESS</span>
-        <span>Homework-Mimi-04 Hub</span>
+        <span class="week-badge">WEEK 12</span>
+        <span>Homework Hub</span>
       </div>
 
       <nav class="view-tabs" aria-label="Step quick links">
@@ -34,30 +34,31 @@
       </nav>
 
       <div class="reader-controls">
-        <a class="nav-quiet" href="./">Reading Room</a>
+        <a class="nav-quiet" href="./#read">Reading Room</a>
         <a class="nav-quiet" href="./studio.html">Studio</a>
-        <a class="nav-quiet" href="./portable.html">Portable HTML</a>
+        <a class="nav-quiet" href="./portable.html">Portable</a>
         <a class="nav-quiet" href="https://github.com/noesis-atelier/week12-text-studio" target="_blank" rel="noopener noreferrer">Repo</a>
       </div>
     </div>
   </header>
 
   <main id="hw-main" class="workspace-shell">
-    <section class="overview-hero">
+    <section class="overview-hero hw-hero">
       <span class="eyebrow">NYU ITP ICM · Homework-Mimi-04 · Concise 5-Step Automation</span>
       <h1>Complete Week 12 in One Calm Flow</h1>
       <p class="lead">
-        Follow the 5 visual steps below, tap starters to draft answers in plain English, and export your ready-to-post blog entry and GitHub Wiki line in one click.
+        Follow the 5 visual steps below with the built-in <strong>§1–§5 Illustrated Reading Helper</strong>, pick your 1✓ / 1? highlights, and export your blog post &amp; GitHub Wiki line in one click.
       </p>
 
       <div class="btn-row">
         <button type="button" id="hw-autofill-btn" class="btn btn-primary">Auto-Fill Concise Starter Draft</button>
-        <a class="btn" href="#step-5">Jump to Export &amp; Submit &rarr;</a>
-        <button type="button" id="hw-reset-btn" class="btn">Reset Draft</button>
+        <a class="btn" href="#hw-reading-helper">Jump to Reading Helper (§1–§5) &darr;</a>
+        <a class="btn" href="#step-5">Export &amp; Submit &rarr;</a>
+        <button type="button" id="hw-reset-btn" class="btn">Reset</button>
       </div>
     </section>
 
-    <figure class="concept-figure">
+    <figure class="concept-figure hw-roadmap-figure">
       <img src="./diagrams/week12-homework-flow.svg" alt="5-Step Week 12 Homework Roadmap: Theory, Read and 1+/1?, ml5 Video, Worksheet and Project Seeds, Post Blog">
       <figcaption>
         <strong>5-Step Roadmap (~40 min):</strong> Everything required on the class wiki — nothing extra, nothing scattered.
@@ -133,30 +134,450 @@
     <!-- STEP 2 -->
     <article id="step-2" class="hw-step-card">
       <div class="hw-step-head">
-        <h2>Step 2 · Read Quanta &amp; Pick 1 ✓ / 1 ? (Don't Repeat Classmates · ~15 min)</h2>
+        <h2>Step 2 · Illustrated Reading Helper (§1–§5) &amp; 1 ✓ / 1 ? Highlights (~15 min)</h2>
         <span class="hw-step-badge" data-step-badge="2">To Do</span>
       </div>
       <p class="muted" style="margin-top:0;">
-        Review the visual guide in the <a href="./">Reading Room</a> or read the <a href="https://docs.google.com/document/d/1WF1rGVh9t6jCggUFQTteHmirTyC9Mp_6ZT8v11VmlbI/edit?usp=sharing" target="_blank" rel="noopener noreferrer">NYU Shared Class Google Doc &#8599;</a>. Pick a section below where classmates haven't highlighted yet, paste your <strong>1✓ Understand</strong> + <strong>1? Question</strong> as Google Doc comments, and write your answer to <em>"What does it mean to understand something?"</em>
+        Read the <strong>5 illustrated sections</strong> right here alongside the <a href="https://www.quantamagazine.org/machines-beat-humans-on-a-reading-test-but-do-they-understand-20191017/" target="_blank" rel="noopener noreferrer">Original Quanta Essay &#8599;</a> or the <a href="https://docs.google.com/document/d/1WF1rGVh9t6jCggUFQTteHmirTyC9Mp_6ZT8v11VmlbI/edit?usp=sharing" target="_blank" rel="noopener noreferrer">NYU Shared Class Google Doc &#8599;</a> (or switch to the <a href="./#read">Full Reading Room</a>). Pick any point or curated pair for your <strong>1✓ Understand</strong> + <strong>1? Question</strong> without repeating classmates.
       </p>
 
-      <div class="hw-chip-row" aria-label="Pick non-duplicate section highlights">
-        <button type="button" class="hw-chip" data-highlight-sec="sec-1" aria-pressed="false">§1 GLUE Leap</button>
-        <button type="button" class="hw-chip" data-highlight-sec="sec-2" aria-pressed="false">§2 Word Order</button>
-        <button type="button" class="hw-chip" data-highlight-sec="sec-3" aria-pressed="false">§3 BERT Recipe</button>
-        <button type="button" class="hw-chip" data-highlight-sec="sec-4" aria-pressed="false">§4 Recipe vs. Science</button>
-        <button type="button" class="hw-chip" data-highlight-sec="sec-5" aria-pressed="true">§5 Clever Hans</button>
-      </div>
+      <section id="hw-reading-helper" class="hw-reader-helper" aria-label="Illustrated Reading Helper (§1–§5)">
+        <div class="hw-helper-head">
+          <span class="hw-helper-label">ILLUSTRATED READING HELPER (§1–§5)</span>
+          <div class="hw-helper-nav">
+            <span id="hw-helper-progress" class="progress-pill">Section 1 of 5 · Introduction</span>
+            <button type="button" id="hw-helper-prev" class="btn btn-sm" disabled>&larr; Prev</button>
+            <button type="button" id="hw-helper-next" class="btn btn-sm">Next &rarr;</button>
+          </div>
+        </div>
+
+        <div class="hw-chip-row" role="group" aria-label="Reading Helper sections (§1 to §5)">
+          <button type="button" class="hw-chip" data-helper-sec-btn="sec-1" aria-pressed="true">§1 GLUE Leap</button>
+          <button type="button" class="hw-chip" data-helper-sec-btn="sec-2" aria-pressed="false">§2 Word Order</button>
+          <button type="button" class="hw-chip" data-helper-sec-btn="sec-3" aria-pressed="false">§3 BERT Recipe</button>
+          <button type="button" class="hw-chip" data-helper-sec-btn="sec-4" aria-pressed="false">§4 Recipe vs. Science</button>
+          <button type="button" class="hw-chip" data-helper-sec-btn="sec-5" aria-pressed="false">§5 Clever Hans</button>
+        </div>
+
+        <!-- PANEL §1 -->
+        <div class="hw-helper-panel" data-helper-panel="sec-1">
+          <h3>§1 · Introduction</h3>
+          <div class="section-guide">
+            <strong>Section 1 Focus:</strong> Sam Bowman created <strong>GLUE</strong> expecting computers to fail. Early neural networks scored a D+ (<code>69</code>), yet within six months <strong>BERT</strong> jumped past humans (<code>80.5+</code>) — raising the central question: comprehension or test gaming?
+          </div>
+          <div class="glossary-chips" data-section-glossary="hw-sec-1">
+            <button type="button" class="term-chip" data-term="glue" aria-expanded="false">GLUE</button>
+            <button type="button" class="term-chip" data-term="bert" aria-expanded="false">BERT</button>
+            <button type="button" class="term-chip" data-term="clever-hans" aria-expanded="false">Clever Hans</button>
+          </div>
+          <div class="term-definition-box" data-glossary-output="hw-sec-1" hidden></div>
+
+          <figure id="hw-fig-glue-leap" class="editorial-figure">
+            <svg viewBox="0 0 640 216" role="img" aria-label="GLUE Benchmark jump chart from 69 to 80.5 to surpassing humans">
+              <rect x="0" y="0" width="640" height="216" rx="6" fill="#111214"/>
+              <text x="24" y="24" fill="#a8abb2" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="0.8">§1 · GLUE BENCHMARK JUMP (SCORE OUT OF 100)</text>
+              <line x1="36" y1="66" x2="604" y2="66" stroke="#5fb8a6" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <text x="40" y="58" fill="#5fb8a6" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Human Level (~87)</text>
+              <line x1="36" y1="164" x2="604" y2="164" stroke="#262b33" stroke-width="2"/>
+              <rect x="136" y="112" width="88" height="52" rx="4" fill="#241d15" stroke="#d9a45b" stroke-width="2"/>
+              <text x="180" y="104" text-anchor="middle" fill="#d9a45b" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">69.0 (D+)</text>
+              <text x="180" y="182" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="12">Apr 2018 · Pre-BERT</text>
+              <path d="M236 134 H268 M262 129 L268 134 L262 139" fill="none" stroke="#7aa7d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="276" y="96" width="88" height="68" rx="4" fill="#171f29" stroke="#7aa7d9" stroke-width="2"/>
+              <text x="320" y="88" text-anchor="middle" fill="#7aa7d9" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">80.5 (B-)</text>
+              <text x="320" y="182" text-anchor="middle" fill="#7aa7d9" font-family="system-ui, sans-serif" font-size="12">Oct 2018 · BERT</text>
+              <path d="M376 134 H408 M402 129 L408 134 L402 139" fill="none" stroke="#5fb8a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="416" y="58" width="88" height="106" rx="4" fill="#162420" stroke="#5fb8a6" stroke-width="2"/>
+              <text x="460" y="50" text-anchor="middle" fill="#5fb8a6" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">87+ (Human+)</text>
+              <text x="460" y="182" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="12">2019 · Clever Hans?</text>
+              <text x="320" y="204" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="12">6-month leap past humans — genuine reading or test shortcuts?</text>
+            </svg>
+            <figcaption>Figure 1: Within six months of GLUE launching as an AI failure test, BERT-based models jumped past human baselines.</figcaption>
+          </figure>
+
+          <div class="hw-passage-list">
+            <div class="hw-passage-item">
+              <p class="hw-passage-text">In 2018, NYU linguist Sam Bowman and collaborators built GLUE (General Language Understanding Evaluation) — nine English inference tasks designed to test whether software truly grasps what sentences imply rather than matching surface keywords.</p>
+              <div class="hw-passage-picks">
+                <button type="button" class="hw-pick-btn" data-pick-kind="understand" data-pick-sec="sec-1">✓ Understand</button>
+                <button type="button" class="hw-pick-btn" data-pick-kind="question" data-pick-sec="sec-1">? Question</button>
+              </div>
+            </div>
+            <div class="hw-passage-item">
+              <p class="hw-passage-text">At launch, top neural systems scored at most 69 / 100 (a D+ grade), confirming researchers' suspicion that statistical patterns were far from genuine human reading comprehension.</p>
+              <div class="hw-passage-picks">
+                <button type="button" class="hw-pick-btn" data-pick-kind="understand" data-pick-sec="sec-1">✓ Understand</button>
+                <button type="button" class="hw-pick-btn" data-pick-kind="question" data-pick-sec="sec-1">? Question</button>
+              </div>
+            </div>
+            <div class="hw-passage-item">
+              <p class="hw-passage-text">Six months later, Google released BERT, jumping GLUE scores to 80.5 (B-). Soon after human baselines were added in 2019, multiple BERT variants overtook human scores on the leaderboard.</p>
+              <div class="hw-passage-picks">
+                <button type="button" class="hw-pick-btn" data-pick-kind="understand" data-pick-sec="sec-1">✓ Understand</button>
+                <button type="button" class="hw-pick-btn" data-pick-kind="question" data-pick-sec="sec-1">? Question</button>
+              </div>
+            </div>
+            <div class="hw-passage-item">
+              <p class="hw-passage-text">That sudden leap forced an urgent scientific question: are these models genuinely reading English, or acting like Clever Hans — the 20th-century horse that appeared to do math while secretly reading subtle human cues?</p>
+              <div class="hw-passage-picks">
+                <button type="button" class="hw-pick-btn" data-pick-kind="understand" data-pick-sec="sec-1">✓ Understand</button>
+                <button type="button" class="hw-pick-btn" data-pick-kind="question" data-pick-sec="sec-1">? Question</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hw-helper-actions">
+            <button type="button" class="btn btn-sm" data-load-sec-pair="sec-1">Load §1 Curated 1✓ &amp; 1? Pair</button>
+            <a class="nav-quiet" href="./#read-sec-1">Open §1 in Full Reading Room &rarr;</a>
+          </div>
+
+          <details class="recall-check">
+            <summary>Check before moving on (§1): Why did BERT beating human scores on GLUE worry researchers?</summary>
+            <p>A benchmark was meant to measure human-like reading comprehension, yet models surged past human baselines within months — raising the Clever Hans concern that neural networks might be exploiting subtle test patterns rather than genuinely understanding language.</p>
+          </details>
+        </div>
+
+        <!-- PANEL §2 -->
+        <div class="hw-helper-panel" data-helper-panel="sec-2" hidden>
+          <h3>§2 · Writing Their Own Rules</h3>
+          <div class="section-guide">
+            <strong>Section 2 Focus:</strong> Early dictionaries (<em>word embeddings</em>) couldn't tell <em>"a man bit the dog"</em> apart from <em>"a dog bit the man"</em>. Pretrained language models solved this by predicting missing/next words across billions of sentences to induce syntax on their own before fine-tuning.
+          </div>
+          <div class="glossary-chips" data-section-glossary="hw-sec-2">
+            <button type="button" class="term-chip" data-term="chinese-room" aria-expanded="false">Chinese Room</button>
+            <button type="button" class="term-chip" data-term="embeddings" aria-expanded="false">Word Embeddings</button>
+            <button type="button" class="term-chip" data-term="pretraining" aria-expanded="false">Pretraining &amp; Fine-Tuning</button>
+          </div>
+          <div class="term-definition-box" data-glossary-output="hw-sec-2" hidden></div>
+
+          <figure id="hw-fig-word-order" class="editorial-figure">
+            <svg viewBox="0 0 640 206" role="img" aria-label="Word embeddings collapse word order while syntax separates a man bit the dog from a dog bit the man">
+              <rect x="0" y="0" width="640" height="206" rx="6" fill="#111214"/>
+              <text x="24" y="26" fill="#a8abb2" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="0.8">§2 · TAL LINZEN'S WORD-ORDER TEST</text>
+              <rect x="24" y="42" width="276" height="148" rx="6" fill="#15171a" stroke="#d9a45b" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <text x="40" y="64" fill="#d9a45b" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Mixed Bag of Words</text>
+              <rect x="44" y="78" width="38" height="26" rx="5" fill="#191c21" stroke="#353c47"/>
+              <text x="63" y="95" text-anchor="middle" fill="#eceae4" font-family="ui-monospace, Menlo, monospace" font-size="12">a</text>
+              <rect x="106" y="74" width="48" height="26" rx="5" fill="#191c21" stroke="#353c47"/>
+              <text x="130" y="91" text-anchor="middle" fill="#eceae4" font-family="ui-monospace, Menlo, monospace" font-size="12">bit</text>
+              <rect x="184" y="82" width="54" height="26" rx="5" fill="#191c21" stroke="#353c47"/>
+              <text x="211" y="99" text-anchor="middle" fill="#eceae4" font-family="ui-monospace, Menlo, monospace" font-size="12">dog</text>
+              <rect x="64" y="114" width="56" height="26" rx="5" fill="#191c21" stroke="#353c47"/>
+              <text x="92" y="131" text-anchor="middle" fill="#eceae4" font-family="ui-monospace, Menlo, monospace" font-size="12">man</text>
+              <rect x="154" y="116" width="52" height="26" rx="5" fill="#191c21" stroke="#353c47"/>
+              <text x="180" y="133" text-anchor="middle" fill="#eceae4" font-family="ui-monospace, Menlo, monospace" font-size="12">the</text>
+              <text x="162" y="172" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Same bag → ???</text>
+              <rect x="316" y="42" width="300" height="148" rx="6" fill="#15171a" stroke="#5fb8a6" stroke-width="1.5"/>
+              <text x="332" y="64" fill="#5fb8a6" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Syntax Tracks Who Did What</text>
+              <text x="362" y="82" text-anchor="middle" fill="#5fb8a6" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">WHO</text>
+              <text x="560" y="82" text-anchor="middle" fill="#7aa7d9" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">TO WHOM</text>
+              <rect x="332" y="92" width="60" height="26" rx="5" fill="#162420" stroke="#5fb8a6"/>
+              <text x="362" y="109" text-anchor="middle" fill="#eceae4" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600">man</text>
+              <path d="M400 105 H512 M506 100 L512 105 L506 110" fill="none" stroke="#a8abb2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="456" y="100" text-anchor="middle" fill="#a8abb2" font-family="ui-monospace, Menlo, monospace" font-size="12">bit</text>
+              <rect x="524" y="92" width="72" height="26" rx="5" fill="#171f29" stroke="#7aa7d9"/>
+              <text x="560" y="109" text-anchor="middle" fill="#eceae4" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600">dog</text>
+              <rect x="332" y="132" width="60" height="26" rx="5" fill="#162420" stroke="#5fb8a6"/>
+              <text x="362" y="149" text-anchor="middle" fill="#eceae4" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600">dog</text>
+              <path d="M400 145 H512 M506 140 L512 145 L506 150" fill="none" stroke="#a8abb2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="456" y="140" text-anchor="middle" fill="#a8abb2" font-family="ui-monospace, Menlo, monospace" font-size="12">bit</text>
+              <rect x="524" y="132" width="72" height="26" rx="5" fill="#171f29" stroke="#7aa7d9"/>
+              <text x="560" y="149" text-anchor="middle" fill="#eceae4" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600">man</text>
+              <text x="466" y="178" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="12">Word order flips the meaning</text>
+            </svg>
+            <figcaption>Figure 2: Vocabulary-only embeddings miss who acted on whom; next-word pretraining induces syntactic word order before fine-tuning.</figcaption>
+          </figure>
+
+          <div class="hw-passage-list">
+            <div class="hw-passage-item">
+              <p class="hw-passage-text">The Chinese Room argument asks whether following flawless lookup rules counts as understanding. In practice, natural English is far too messy and open-ended to hand-write a complete rulebook in advance.</p>
+              <div class="hw-passage-picks">
+                <button type="button" class="hw-pick-btn" data-pick-kind="understand" data-pick-sec="sec-2">✓ Understand</button>
+                <button type="button" class="hw-pick-btn" data-pick-kind="question" data-pick-sec="sec-2">? Question</button>
+              </div>
+            </div>
+            <div class="hw-passage-item">
+              <p class="hw-passage-text">Pre-2018 word embeddings acted like numeric word dictionaries: helpful for similarity, yet blind to grammar order. As Tal Linzen warned, a bag-of-words system treats "a man bit the dog" and "a dog bit the man" as identical.</p>
+              <div class="hw-passage-picks">
+                <button type="button" class="hw-pick-btn" data-pick-kind="understand" data-pick-sec="sec-2">✓ Understand</button>
+                <button type="button" class="hw-pick-btn" data-pick-kind="question" data-pick-sec="sec-2">? Question</button>
+              </div>
+            </div>
+            <div class="hw-passage-item">
+              <p class="hw-passage-text">Language-model pretraining fixes that blindness by having neural networks read billions of real sentences and predict missing or upcoming words — forcing them to induce syntax rules on their own.</p>
+              <div class="hw-passage-picks">
+                <button type="button" class="hw-pick-btn" data-pick-kind="understand" data-pick-sec="sec-2">✓ Understand</button>
+                <button type="button" class="hw-pick-btn" data-pick-kind="question" data-pick-sec="sec-2">? Question</button>
+              </div>
+            </div>
+            <div class="hw-passage-item">
+              <p class="hw-passage-text">Once pretrained (as in OpenAI's GPT reaching 72.8 on GLUE in June 2018), teams fine-tune that general foundation onto specialized tasks with far higher accuracy than starting cold.</p>
+              <div class="hw-passage-picks">
+                <button type="button" class="hw-pick-btn" data-pick-kind="understand" data-pick-sec="sec-2">✓ Understand</button>
+                <button type="button" class="hw-pick-btn" data-pick-kind="question" data-pick-sec="sec-2">? Question</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hw-helper-actions">
+            <button type="button" class="btn btn-sm" data-load-sec-pair="sec-2">Load §2 Curated 1✓ &amp; 1? Pair</button>
+            <a class="nav-quiet" href="./#read-sec-2">Open §2 in Full Reading Room &rarr;</a>
+          </div>
+
+          <details class="recall-check">
+            <summary>Check before moving on (§2): Why did word embeddings confuse "a man bit the dog" and "a dog bit the man"?</summary>
+            <p>Word embeddings act like a single-word dictionary without sentence-level syntax — both sentences share the exact same bag of words, so without sequence and role modeling the representation cannot distinguish subject from object.</p>
+          </details>
+        </div>
+
+        <!-- PANEL §3 -->
+        <div class="hw-helper-panel" data-helper-panel="sec-3" hidden>
+          <h3>§3 · A Powerful Recipe</h3>
+          <div class="section-guide">
+            <strong>Section 3 Focus:</strong> Omer Levy summarizes BERT's recipe in three ingredients: (1) deep pretraining, (2) Jakob Uszkoreit's non-sequential <strong>Transformer attention</strong> (linking words across a sentence like overlaid syntax trees), and (3) <strong>bidirectional masked-language modeling</strong>.
+          </div>
+          <div class="glossary-chips" data-section-glossary="hw-sec-3">
+            <button type="button" class="term-chip" data-term="transformer" aria-expanded="false">Transformer</button>
+            <button type="button" class="term-chip" data-term="treelike" aria-expanded="false">Treelike Attention</button>
+            <button type="button" class="term-chip" data-term="masked-lm" aria-expanded="false">Masked LM</button>
+          </div>
+          <div class="term-definition-box" data-glossary-output="hw-sec-3" hidden></div>
+
+          <figure id="hw-fig-treelike-bert" class="editorial-figure">
+            <svg viewBox="0 0 640 214" role="img" aria-label="Treelike Transformer attention and bidirectional Masked Language Modeling">
+              <rect x="0" y="0" width="640" height="214" rx="6" fill="#111214"/>
+              <text x="24" y="26" fill="#a8abb2" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="0.8">§3 · TREELIKE ATTENTION + BOTH-WAYS MASKING</text>
+              <path d="M196 86 C 196 48, 316 48, 316 86" fill="none" stroke="#5fb8a6" stroke-width="2.2"/>
+              <path d="M316 86 C 316 44, 498 44, 498 86" fill="none" stroke="#7aa7d9" stroke-width="2.2"/>
+              <text x="256" y="48" text-anchor="middle" fill="#5fb8a6" font-family="system-ui, sans-serif" font-size="12" font-weight="600">subject</text>
+              <text x="407" y="44" text-anchor="middle" fill="#7aa7d9" font-family="system-ui, sans-serif" font-size="12" font-weight="600">object</text>
+              <rect x="92" y="86" width="44" height="28" rx="5" fill="#15171a" stroke="#262b33"/>
+              <text x="114" y="105" text-anchor="middle" fill="#a8abb2" font-family="ui-monospace, Menlo, monospace" font-size="13">a</text>
+              <rect x="160" y="86" width="72" height="28" rx="5" fill="#15171a" stroke="#5fb8a6"/>
+              <text x="196" y="105" text-anchor="middle" fill="#eceae4" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600">dog</text>
+              <rect x="272" y="86" width="88" height="28" rx="5" fill="#162420" stroke="#5fb8a6" stroke-width="1.8"/>
+              <text x="316" y="105" text-anchor="middle" fill="#5fb8a6" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700">bites</text>
+              <rect x="388" y="86" width="56" height="28" rx="5" fill="#15171a" stroke="#262b33"/>
+              <text x="416" y="105" text-anchor="middle" fill="#a8abb2" font-family="ui-monospace, Menlo, monospace" font-size="13">the</text>
+              <rect x="462" y="86" width="72" height="28" rx="5" fill="#171f29" stroke="#7aa7d9"/>
+              <text x="498" y="105" text-anchor="middle" fill="#eceae4" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600">man</text>
+              <line x1="24" y1="130" x2="616" y2="130" stroke="#262b33"/>
+              <text x="24" y="150" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="12">Mad-Libs Blank (reads left and right at once):</text>
+              <text x="170" y="183" text-anchor="end" fill="#eceae4" font-family="ui-monospace, Menlo, monospace" font-size="13">George Bush was</text>
+              <path d="M180 178 H230 M224 173 L230 178 L224 183" fill="none" stroke="#7aa7d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="238" y="162" width="112" height="32" rx="6" fill="#162420" stroke="#5fb8a6" stroke-width="2"/>
+              <text x="294" y="183" text-anchor="middle" fill="#5fb8a6" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700">[ born ]</text>
+              <path d="M408 178 H358 M364 173 L358 178 L364 183" fill="none" stroke="#7aa7d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="418" y="183" text-anchor="start" fill="#eceae4" font-family="ui-monospace, Menlo, monospace" font-size="13">in Connecticut in 1946</text>
+            </svg>
+            <figcaption>Figure 3: Transformers weigh direct grammatical links across words in parallel, while masked prediction reads left and right simultaneously.</figcaption>
+          </figure>
+
+          <div class="hw-passage-list">
+            <div class="hw-passage-item">
+              <p class="hw-passage-text">Rather than one fixed task model, BERT is a repeatable pretraining recipe — a reusable foundation (like a prebaked pie crust) that researchers download and fine-tune onto many tasks.</p>
+              <div class="hw-passage-picks">
+                <button type="button" class="hw-pick-btn" data-pick-kind="understand" data-pick-sec="sec-3">✓ Understand</button>
+                <button type="button" class="hw-pick-btn" data-pick-kind="question" data-pick-sec="sec-3">? Question</button>
+              </div>
+            </div>
+            <div class="hw-passage-item">
+              <p class="hw-passage-text">Omer Levy notes BERT combined three existing ideas at scale: deep language-model pretraining, Transformer self-attention, and bidirectional masking.</p>
+              <div class="hw-passage-picks">
+                <button type="button" class="hw-pick-btn" data-pick-kind="understand" data-pick-sec="sec-3">✓ Understand</button>
+                <button type="button" class="hw-pick-btn" data-pick-kind="question" data-pick-sec="sec-3">? Question</button>
+              </div>
+            </div>
+            <div class="hw-passage-item">
+              <p class="hw-passage-text">Jakob Uszkoreit's Transformer dropped strictly left-to-right reading: parallel attention layers form treelike links tying verbs directly to distant subjects and objects while ignoring filler words.</p>
+              <div class="hw-passage-picks">
+                <button type="button" class="hw-pick-btn" data-pick-kind="understand" data-pick-sec="sec-3">✓ Understand</button>
+                <button type="button" class="hw-pick-btn" data-pick-kind="question" data-pick-sec="sec-3">? Question</button>
+              </div>
+            </div>
+            <div class="hw-passage-item">
+              <p class="hw-passage-text">Masked-language modeling hides middle words in a Mad-Libs exercise so the network reads both left-to-right and right-to-left context before predicting the missing word.</p>
+              <div class="hw-passage-picks">
+                <button type="button" class="hw-pick-btn" data-pick-kind="understand" data-pick-sec="sec-3">✓ Understand</button>
+                <button type="button" class="hw-pick-btn" data-pick-kind="question" data-pick-sec="sec-3">? Question</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hw-helper-actions">
+            <button type="button" class="btn btn-sm" data-load-sec-pair="sec-3">Load §3 Curated 1✓ &amp; 1? Pair</button>
+            <a class="nav-quiet" href="./#read-sec-3">Open §3 in Full Reading Room &rarr;</a>
+          </div>
+
+          <details class="recall-check">
+            <summary>Check before moving on (§3): How does Transformer attention represent sentence structure differently from sequential reading?</summary>
+            <p>Instead of reading strictly word-by-word from left to right, attention weights let every word connect directly to syntactically related words anywhere in the sentence — forming overlapping treelike subject-verb-object links in parallel.</p>
+          </details>
+        </div>
+
+        <!-- PANEL §4 -->
+        <div class="hw-helper-panel" data-helper-panel="sec-4" hidden>
+          <h3>§4 · Refining the Recipe</h3>
+          <div class="section-guide">
+            <strong>Section 4 Focus:</strong> Labs rapidly tuned BERT into <strong>RoBERTa</strong> and <strong>ALBERT</strong> to trade top GLUE rankings. Yet Tal Linzen warns that polishing leaderboard scores misses the deeper scientific puzzle: are models understanding language or exploiting dataset tricks?
+          </div>
+          <div class="glossary-chips" data-section-glossary="hw-sec-4">
+            <button type="button" class="term-chip" data-term="roberta" aria-expanded="false">RoBERTa / ALBERT</button>
+            <button type="button" class="term-chip" data-term="linzen" aria-expanded="false">Scientific Puzzle</button>
+          </div>
+          <div class="term-definition-box" data-glossary-output="hw-sec-4" hidden></div>
+
+          <figure id="hw-fig-recipe-vs-science" class="editorial-figure">
+            <svg viewBox="0 0 640 198" role="img" aria-label="Leaderboard recipe optimization vs scientific diagnosis of language understanding">
+              <rect x="0" y="0" width="640" height="198" rx="6" fill="#111214"/>
+              <text x="24" y="26" fill="#a8abb2" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="0.8">§4 · PIE-BAKING RECIPE VS. SCIENCE CHECK</text>
+              <rect x="24" y="42" width="286" height="138" rx="6" fill="#15171a" stroke="#7aa7d9" stroke-width="1.5"/>
+              <circle cx="48" cy="64" r="9" fill="none" stroke="#7aa7d9" stroke-width="1.8"/>
+              <path d="M48 64 L48 55 M48 64 L56 68" stroke="#7aa7d9" stroke-width="1.6" stroke-linecap="round"/>
+              <text x="68" y="69" fill="#7aa7d9" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Pie-Baking Recipe</text>
+              <rect x="40" y="88" width="112" height="28" rx="5" fill="#191c21" stroke="#353c47"/>
+              <text x="96" y="106" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="12">+ More Data</text>
+              <rect x="162" y="88" width="132" height="28" rx="5" fill="#191c21" stroke="#353c47"/>
+              <text x="228" y="106" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="12">+ More Compute</text>
+              <rect x="40" y="130" width="254" height="34" rx="5" fill="#171f29" stroke="#7aa7d9"/>
+              <text x="167" y="152" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="13" font-weight="700">→ #1 Leaderboard (RoBERTa)</text>
+              <rect x="330" y="42" width="286" height="138" rx="6" fill="#15171a" stroke="#d9a45b" stroke-width="1.5"/>
+              <circle cx="353" cy="63" r="7" fill="none" stroke="#d9a45b" stroke-width="1.8"/>
+              <line x1="358" y1="68" x2="364" y2="74" stroke="#d9a45b" stroke-width="1.8" stroke-linecap="round"/>
+              <text x="374" y="69" fill="#d9a45b" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Science Check</text>
+              <rect x="346" y="88" width="254" height="28" rx="5" fill="#241d15" stroke="#d9a45b"/>
+              <text x="473" y="106" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="12">Shortcut Test? (Right reasons?)</text>
+              <rect x="346" y="130" width="254" height="34" rx="5" fill="#191c21" stroke="#353c47"/>
+              <text x="473" y="152" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="13" font-weight="700">→ Real Understanding?</text>
+            </svg>
+            <figcaption>Figure 4: Refining training recipes moves leaderboard numbers, but only adversarial diagnostics tell us what the model actually learned.</figcaption>
+          </figure>
+
+          <div class="hw-passage-list">
+            <div class="hw-passage-item">
+              <p class="hw-passage-text">During 2019, research groups traded the #1 spot on GLUE week by week with tuned BERT successors like RoBERTa (larger datasets, longer training, harder masking) and ALBERT.</p>
+              <div class="hw-passage-picks">
+                <button type="button" class="hw-pick-btn" data-pick-kind="understand" data-pick-sec="sec-4">✓ Understand</button>
+                <button type="button" class="hw-pick-btn" data-pick-kind="question" data-pick-sec="sec-4">? Question</button>
+              </div>
+            </div>
+            <div class="hw-passage-item">
+              <p class="hw-passage-text">Linguist Tal Linzen points out that tweaking hyperparameters is like refining a pie-baking technique: higher leaderboard scores don't automatically explain the underlying science of language.</p>
+              <div class="hw-passage-picks">
+                <button type="button" class="hw-pick-btn" data-pick-kind="understand" data-pick-sec="sec-4">✓ Understand</button>
+                <button type="button" class="hw-pick-btn" data-pick-kind="question" data-pick-sec="sec-4">? Question</button>
+              </div>
+            </div>
+            <div class="hw-passage-item">
+              <p class="hw-passage-text">The deeper scientific puzzle is distinguishing real linguistic competence from clever statistical tricks tied to benchmark phrasing — asking whether a model gets answers right for the right reasons.</p>
+              <div class="hw-passage-picks">
+                <button type="button" class="hw-pick-btn" data-pick-kind="understand" data-pick-sec="sec-4">✓ Understand</button>
+                <button type="button" class="hw-pick-btn" data-pick-kind="question" data-pick-sec="sec-4">? Question</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hw-helper-actions">
+            <button type="button" class="btn btn-sm" data-load-sec-pair="sec-4">Load §4 Curated 1✓ &amp; 1? Pair</button>
+            <a class="nav-quiet" href="./#read-sec-4">Open §4 in Full Reading Room &rarr;</a>
+          </div>
+
+          <details class="recall-check">
+            <summary>Check before moving on (§4): What distinction does Tal Linzen draw between leaderboard engineering and the scientific puzzle?</summary>
+            <p>Tweaking data size or training schedules raises benchmark scores, like perfecting a pie recipe, whereas the scientific question is diagnosing whether high scores come from genuine linguistic competence or dataset-specific tricks.</p>
+          </details>
+        </div>
+
+        <!-- PANEL §5 -->
+        <div class="hw-helper-panel" data-helper-panel="sec-5" hidden>
+          <h3>§5 · Clever but Not Smart</h3>
+          <div class="section-guide">
+            <strong>Section 5 Focus:</strong> Scrubbing accidental word cues like <code>"not"</code> dropped BERT from <code>77</code> to <code>53</code> (near random guessing). Probing datasets like <strong>HANS</strong>, Yejin Choi's <strong>adversarial filtering</strong>, and <strong>SuperGLUE</strong> show fine-tuned models excel at specific task datasets rather than general open-world understanding.
+          </div>
+          <div class="glossary-chips" data-section-glossary="hw-sec-5">
+            <button type="button" class="term-chip" data-term="spurious" aria-expanded="false">Spurious Cues</button>
+            <button type="button" class="term-chip" data-term="hans" aria-expanded="false">HANS</button>
+            <button type="button" class="term-chip" data-term="adv-filter" aria-expanded="false">Adversarial Filtering</button>
+            <button type="button" class="term-chip" data-term="superglue" aria-expanded="false">SuperGLUE</button>
+          </div>
+          <div class="term-definition-box" data-glossary-output="hw-sec-5" hidden></div>
+
+          <figure id="hw-fig-clever-hans-drop" class="editorial-figure">
+            <svg viewBox="0 0 640 208" role="img" aria-label="BERT argument reasoning score drops from 77 to 53 when the word not cue is removed">
+              <rect x="0" y="0" width="640" height="208" rx="6" fill="#111214"/>
+              <text x="24" y="26" fill="#a8abb2" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="0.8">§5 · REMOVING THE "NOT" CUE DROPS BERT TO COIN-FLIP</text>
+              <line x1="356" y1="44" x2="356" y2="152" stroke="#787d87" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <text x="356" y="168" text-anchor="middle" fill="#a8abb2" font-family="ui-monospace, Menlo, monospace" font-size="12">50% Coin Flip</text>
+              <text x="24" y="67" fill="#eceae4" font-family="system-ui, sans-serif" font-size="13">Untrained Human</text>
+              <rect x="196" y="52" width="256" height="22" rx="4" fill="#5fb8a6"/>
+              <text x="462" y="68" fill="#5fb8a6" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700">80</text>
+              <text x="24" y="101" fill="#eceae4" font-family="system-ui, sans-serif" font-size="13">BERT + "not" cue</text>
+              <rect x="196" y="86" width="246" height="22" rx="4" fill="#7aa7d9"/>
+              <text x="452" y="102" fill="#7aa7d9" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700">77</text>
+              <text x="24" y="135" fill="#eceae4" font-family="system-ui, sans-serif" font-size="13">BERT cues removed</text>
+              <rect x="196" y="120" width="170" height="22" rx="4" fill="#d9a45b"/>
+              <text x="376" y="136" fill="#d9a45b" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700">53</text>
+              <path d="M476 97 H490 V131 H404 M410 126 L404 131 L410 136" fill="none" stroke="#d9a45b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="500" y="88" width="112" height="54" rx="6" fill="#241d15" stroke="#d9a45b" stroke-width="1.5"/>
+              <text x="556" y="112" text-anchor="middle" fill="#d9a45b" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700">-24 pts</text>
+              <text x="556" y="131" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="11">cues scrubbed</text>
+              <text x="24" y="194" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="12">Matching the word "not" alone worked 61% of the time — a Clever Hans shortcut.</text>
+            </svg>
+            <figcaption>Figure 5: Removing accidental wording cues dropped BERT from 77 down to 53 (nearly indistinguishable from flipping a coin).</figcaption>
+          </figure>
+
+          <div class="hw-passage-list">
+            <div class="hw-passage-item">
+              <p class="hw-passage-text">In the argument reasoning comprehension benchmark, untrained humans scored 80 and BERT scored 77 — until researchers checked what it learned: picking warrants containing the accidental cue word "not" yielded 61% accuracy alone.</p>
+              <div class="hw-passage-picks">
+                <button type="button" class="hw-pick-btn" data-pick-kind="understand" data-pick-sec="sec-5">✓ Understand</button>
+                <button type="button" class="hw-pick-btn" data-pick-kind="question" data-pick-sec="sec-5">? Question</button>
+              </div>
+            </div>
+            <div class="hw-passage-item">
+              <p class="hw-passage-text">Once those accidental wording cues were scrubbed from the dataset, BERT collapsed from 77 down to 53 (essentially coin-flip guessing), echoing the Clever Hans horse effect.</p>
+              <div class="hw-passage-picks">
+                <button type="button" class="hw-pick-btn" data-pick-kind="understand" data-pick-sec="sec-5">✓ Understand</button>
+                <button type="button" class="hw-pick-btn" data-pick-kind="question" data-pick-sec="sec-5">? Question</button>
+              </div>
+            </div>
+            <div class="hw-passage-item">
+              <p class="hw-passage-text">Diagnostic suites like Linzen's HANS and Yejin Choi's adversarial filtering expose this gap: scrubbing predictable surface patterns drops neural accuracy sharply while human comprehension stays steady.</p>
+              <div class="hw-passage-picks">
+                <button type="button" class="hw-pick-btn" data-pick-kind="understand" data-pick-sec="sec-5">✓ Understand</button>
+                <button type="button" class="hw-pick-btn" data-pick-kind="question" data-pick-sec="sec-5">? Question</button>
+              </div>
+            </div>
+            <div class="hw-passage-item">
+              <p class="hw-passage-text">As Anna Rogers and Sam Bowman note, fine-tuned benchmarks capture narrow task distributions rather than open-world understanding — prompting SuperGLUE and the key class question: what does it mean to understand?</p>
+              <div class="hw-passage-picks">
+                <button type="button" class="hw-pick-btn" data-pick-kind="understand" data-pick-sec="sec-5">✓ Understand</button>
+                <button type="button" class="hw-pick-btn" data-pick-kind="question" data-pick-sec="sec-5">? Question</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hw-helper-actions">
+            <button type="button" class="btn btn-sm" data-load-sec-pair="sec-5">Load §5 Curated 1✓ &amp; 1? Pair</button>
+            <a class="nav-quiet" href="./#read-sec-5">Open §5 in Full Reading Room &rarr;</a>
+          </div>
+
+          <details class="recall-check">
+            <summary>Check before finishing (§5): What did removing "not" prove in the argument reasoning task?</summary>
+            <p>When accidental cue words like "not" were scrubbed from the dataset, BERT's score collapsed from 77 to 53 (random chance), showing the model leaned heavily on surface phrasing shortcuts rather than reasoning through implicit warrants.</p>
+          </details>
+        </div>
+      </section>
 
       <div class="notes-grid">
         <div class="note-box">
           <label for="hw-understand-input">✓ 1 Thing I Understand (to highlight &amp; comment)</label>
-          <textarea id="hw-understand-input" rows="3" placeholder="Pick an idea you clearly grasp from a section nobody claimed yet..."></textarea>
+          <textarea id="hw-understand-input" rows="3" placeholder="Pick a point above or type an idea you grasp from a section nobody claimed yet..."></textarea>
         </div>
 
         <div class="note-box">
           <label for="hw-question-input">? 1 Thing I Don't Understand / Question</label>
-          <textarea id="hw-question-input" rows="3" placeholder="Ask one specific question on a passage you want discussed in class..."></textarea>
+          <textarea id="hw-question-input" rows="3" placeholder="Pick a point above or ask one specific question for class discussion..."></textarea>
         </div>
       </div>
 
@@ -230,6 +651,38 @@
       <p class="muted" style="margin-top:0;">
         Open <a href="https://docs.google.com/document/d/16xsTwD2CBUP5Te9x__YleCrIHl8PmCXa/edit?usp=sharing&amp;ouid=109387785994057335338&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">Complete this Worksheet (NYU Doc) &#8599;</a>, then gather early source ingredients for your Final Project below.
       </p>
+
+      <figure id="fig-hw-project-seeds" class="editorial-figure">
+        <svg viewBox="0 0 640 124" role="img" aria-label="Six Final Project ingredients flowing into the Final Project Seed Board">
+          <rect x="0" y="0" width="640" height="124" rx="6" fill="#111214"/>
+          <text x="24" y="24" fill="#a8abb2" font-family="ui-monospace, Menlo, monospace" font-size="11.5" letter-spacing="0.7">FINAL PROJECT SEED BOARD (6 SOURCE INGREDIENTS)</text>
+
+          <rect x="24" y="38" width="128" height="32" rx="5" fill="#15171a" stroke="#5fb8a6"/>
+          <text x="88" y="58" text-anchor="middle" fill="#5fb8a6" font-family="system-ui, sans-serif" font-size="12" font-weight="600">1. Questions</text>
+
+          <rect x="162" y="38" width="128" height="32" rx="5" fill="#15171a" stroke="#7aa7d9"/>
+          <text x="226" y="58" text-anchor="middle" fill="#7aa7d9" font-family="system-ui, sans-serif" font-size="12" font-weight="600">2. Code Samples</text>
+
+          <rect x="300" y="38" width="128" height="32" rx="5" fill="#15171a" stroke="#d9a45b"/>
+          <text x="364" y="58" text-anchor="middle" fill="#d9a45b" font-family="system-ui, sans-serif" font-size="12" font-weight="600">3. Images</text>
+
+          <rect x="24" y="78" width="128" height="32" rx="5" fill="#15171a" stroke="#d9a45b"/>
+          <text x="88" y="98" text-anchor="middle" fill="#d9a45b" font-family="system-ui, sans-serif" font-size="12" font-weight="600">4. Sounds</text>
+
+          <rect x="162" y="78" width="128" height="32" rx="5" fill="#15171a" stroke="#5fb8a6"/>
+          <text x="226" y="98" text-anchor="middle" fill="#5fb8a6" font-family="system-ui, sans-serif" font-size="12" font-weight="600">5. Colors</text>
+
+          <rect x="300" y="78" width="128" height="32" rx="5" fill="#15171a" stroke="#7aa7d9"/>
+          <text x="364" y="98" text-anchor="middle" fill="#7aa7d9" font-family="system-ui, sans-serif" font-size="12" font-weight="600">6. Text Corpora</text>
+
+          <path d="M438 74 H462 M456 69 L462 74 L456 79" fill="none" stroke="#5fb8a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <rect x="470" y="38" width="146" height="72" rx="6" fill="#162420" stroke="#5fb8a6" stroke-width="1.6"/>
+          <text x="543" y="68" text-anchor="middle" fill="#5fb8a6" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Final Project</text>
+          <text x="543" y="89" text-anchor="middle" fill="#eceae4" font-family="system-ui, sans-serif" font-size="11.5">Seed Board Ready</text>
+        </svg>
+        <figcaption>Collect at least 3 starter ingredients plus your worksheet takeaway to mark Step 4 complete.</figcaption>
+      </figure>
 
       <label for="hw-worksheet-input"><strong>Worksheet Notes &amp; String Method Takeaways:</strong></label>
       <textarea id="hw-worksheet-input" rows="2" style="margin-top:6px;" placeholder="Key string/regex ideas (splitTokens, replace, word_count, word_chain) or worksheet notes..."></textarea>

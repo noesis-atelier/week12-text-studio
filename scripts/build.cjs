@@ -57,6 +57,10 @@ function buildPortableHtml() {
     '<a class="quick-manifest-item" href="./portable.html">Offline Portable HTML</a>',
     '<span class="quick-manifest-item is-active">Offline Portable HTML</span>'
   );
+  html = html.replaceAll(
+    'href="./homework.html"',
+    'href="https://noesis-atelier.github.io/week12-text-studio/homework.html"'
+  );
   html = html.replace('<a href="./portable.html">Portable Offline Copy</a> ·\n', "");
 
   return html;

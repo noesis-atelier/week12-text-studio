@@ -10,6 +10,36 @@
   "use strict";
 
   const STORAGE_KEY = "week12-text-studio:homework:v1";
+  const READER_STORAGE_KEYS = [
+    "week12-text-studio:reader:v1",
+    "study-harness:week12-reader:v3",
+  ];
+
+  const HELPER_SECTIONS = [
+    { id: "sec-1", number: 1, title: "Introduction", label: "§1 GLUE Leap" },
+    { id: "sec-2", number: 2, title: "Writing Their Own Rules", label: "§2 Word Order" },
+    { id: "sec-3", number: 3, title: "A Powerful Recipe", label: "§3 BERT Recipe" },
+    { id: "sec-4", number: 4, title: "Refining the Recipe", label: "§4 Recipe vs. Science" },
+    { id: "sec-5", number: 5, title: "Clever but Not Smart", label: "§5 Clever Hans" },
+  ];
+
+  const GLOSSARY_TERMS = {
+    glue: "GLUE (General Language Understanding Evaluation): 9-task English reading-comprehension test created by Sam Bowman (NYU) in 2018.",
+    bert: "BERT (Bidirectional Encoder Representations from Transformers): Google's 2018 pretraining recipe that pushed GLUE from 69 to 80.5.",
+    "clever-hans": "Clever Hans: Early 20th-century horse that seemed able to do arithmetic by reading subtle involuntary cues from trainers.",
+    "chinese-room": "Chinese Room: John Searle's thought experiment contrasting syntactic symbol rule-following with genuine semantic understanding.",
+    embeddings: "Word Embeddings: Numeric word dictionaries that encode word similarity but stay blind to sentence-level word order.",
+    pretraining: "Pretraining & Fine-Tuning: Inducing general syntax rules via next-word or masked-word prediction before adapting to one specific task.",
+    transformer: "Transformer: Jakob Uszkoreit's 2017 architecture processing all words in a sentence simultaneously via attention weights.",
+    treelike: "Treelike Attention: Linking verb (bites) directly to subject (dog) and object (man) across a sentence regardless of distance.",
+    "masked-lm": "Masked Language Modeling: Mad-Libs style training where hidden middle words are predicted using both left and right context.",
+    roberta: "RoBERTa & ALBERT: Refined BERT recipes (more data, dropped next-sentence prediction, shared parameters) competing on GLUE.",
+    linzen: "Tal Linzen's Critique: Distinguishes leaderboard tuning from scientific testing of whether neural nets know language or dataset tricks.",
+    spurious: "Spurious Cues: Accidental surface clues in datasets (e.g., matching warrants containing 'not' for 61% accuracy) exploited as shortcuts.",
+    hans: "HANS (Heuristic Analysis for NLI Systems): Diagnostic benchmark designed by Linzen's group to expose surface-heuristic shortcuts.",
+    "adv-filter": "Adversarial Filtering (Yejin Choi): Scrubbing predictable surface patterns from training sets so human accuracy stays high while BERT drops.",
+    superglue: "SuperGLUE: Harder follow-up comprehension suite built by Bowman's team after BERT surpassed human baselines on GLUE.",
+  };
 
   const STARTER_THEORIES = [
     {
@@ -128,7 +158,7 @@
       postTitle: "Week 12: Text Deconstruction, Understanding & ml5.js",
       blogUrl: "",
       theory: "",
-      activeHighlightSection: "sec-5",
+      activeHighlightSection: "sec-1",
       understandHighlight: "",
       questionHighlight: "",
       meaningAnswer: "",
@@ -145,6 +175,38 @@
       fpText: "",
       wikiPosted: false,
     };
+  }
+
+  function mergeReaderToHomework(hwState, readerState) {
+    const base = Object.assign(emptyState(), hwState || {});
+    if (!readerState || typeof readerState !== "object") return base;
+
+    const highlights = readerState.highlights && typeof readerState.highlights === "object"
+      ? Object.values(readerState.highlights)
+      : [];
+    const firstUnderstand = highlights.find((h) => h && h.kind === "understand" && h.text);
+    const firstQuestion = highlights.find((h) => h && h.kind === "unclear" && h.text);
+
+    const fillIfBlank = (field, candidate) => {
+      if (!String(base[field] || "").trim() && String(candidate || "").trim()) {
+        base[field] = String(candidate).trim();
+      }
+    };
+
+    fillIfBlank("theory", readerState.theory);
+    fillIfBlank("understandHighlight", readerState.understandNote || firstUnderstand?.text);
+    fillIfBlank("questionHighlight", readerState.unclearNote || firstQuestion?.text);
+    fillIfBlank("meaningAnswer", readerState.understandingAnswer);
+    fillIfBlank("fpQuestions", readerState.fpQuestions);
+    fillIfBlank("fpImages", readerState.fpImages);
+    fillIfBlank("fpSounds", readerState.fpSounds);
+    fillIfBlank("fpColors", readerState.fpColors);
+    fillIfBlank("fpText", readerState.fpText);
+
+    if ((!hwState || !hwState.activeHighlightSection) && HELPER_SECTIONS.some((s) => s.id === readerState.activeSectionId)) {
+      base.activeHighlightSection = readerState.activeSectionId;
+    }
+    return base;
   }
 
   function hasText(val) {
@@ -248,8 +310,18 @@
     function loadState() {
       try {
         const raw = window.localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          state = Object.assign(emptyState(), JSON.parse(raw));
+        const initial = raw ? Object.assign(emptyState(), JSON.parse(raw)) : null;
+        state = initial || emptyState();
+        for (const rKey of READER_STORAGE_KEYS) {
+          const rRaw = window.localStorage.getItem(rKey);
+          if (rRaw) {
+            const parsedReader = JSON.parse(rRaw);
+            state = mergeReaderToHomework(initial, parsedReader);
+            break;
+          }
+        }
+        if (!HELPER_SECTIONS.some((s) => s.id === state.activeHighlightSection)) {
+          state.activeHighlightSection = "sec-1";
         }
       } catch (_err) {
         state = emptyState();
@@ -259,6 +331,29 @@
     function saveState() {
       try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        let targetReaderKey = READER_STORAGE_KEYS[0];
+        for (const rKey of READER_STORAGE_KEYS) {
+          if (window.localStorage.getItem(rKey)) {
+            targetReaderKey = rKey;
+            break;
+          }
+        }
+        const existingRaw = window.localStorage.getItem(targetReaderKey);
+        const existing = existingRaw ? JSON.parse(existingRaw) : {};
+        const nextReader = Object.assign({}, existing && typeof existing === "object" ? existing : {});
+        if (String(state.theory || "").trim()) nextReader.theory = state.theory;
+        if (String(state.understandHighlight || "").trim()) nextReader.understandNote = state.understandHighlight;
+        if (String(state.questionHighlight || "").trim()) nextReader.unclearNote = state.questionHighlight;
+        if (String(state.meaningAnswer || "").trim()) nextReader.understandingAnswer = state.meaningAnswer;
+        if (String(state.fpQuestions || "").trim()) nextReader.fpQuestions = state.fpQuestions;
+        if (String(state.fpImages || "").trim()) nextReader.fpImages = state.fpImages;
+        if (String(state.fpSounds || "").trim()) nextReader.fpSounds = state.fpSounds;
+        if (String(state.fpColors || "").trim()) nextReader.fpColors = state.fpColors;
+        if (String(state.fpText || "").trim()) nextReader.fpText = state.fpText;
+        if (HELPER_SECTIONS.some((s) => s.id === state.activeHighlightSection)) {
+          nextReader.activeSectionId = state.activeHighlightSection;
+        }
+        window.localStorage.setItem(targetReaderKey, JSON.stringify(nextReader));
       } catch (_err) {
         // Safe no-op in private mode.
       }
@@ -286,6 +381,31 @@
       ["hw-wiki-check", "wikiPosted", "checked"],
     ];
 
+    function renderHelperSection() {
+      const activeId = HELPER_SECTIONS.some((s) => s.id === state.activeHighlightSection)
+        ? state.activeHighlightSection
+        : "sec-1";
+      const idx = HELPER_SECTIONS.findIndex((s) => s.id === activeId);
+      const sec = HELPER_SECTIONS[idx >= 0 ? idx : 0];
+
+      document.querySelectorAll("[data-helper-sec-btn]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.helperSecBtn === sec.id));
+      });
+      document.querySelectorAll("[data-helper-panel]").forEach((panel) => {
+        panel.hidden = panel.dataset.helperPanel !== sec.id;
+      });
+
+      const prog = document.getElementById("hw-helper-progress");
+      if (prog) {
+        prog.textContent = `Section ${sec.number} of ${HELPER_SECTIONS.length} · ${sec.title}`;
+      }
+
+      const prevBtn = document.getElementById("hw-helper-prev");
+      const nextBtn = document.getElementById("hw-helper-next");
+      if (prevBtn) prevBtn.disabled = idx <= 0;
+      if (nextBtn) nextBtn.disabled = idx >= HELPER_SECTIONS.length - 1;
+    }
+
     function syncInputsFromState() {
       for (const [elId, field, prop] of FIELD_BINDINGS) {
         const el = document.getElementById(elId);
@@ -296,9 +416,7 @@
           el.value = state[field] || "";
         }
       }
-      document.querySelectorAll("[data-highlight-sec]").forEach((btn) => {
-        btn.setAttribute("aria-pressed", String(btn.dataset.highlightSec === state.activeHighlightSection));
-      });
+      renderHelperSection();
     }
 
     function renderColorSwatches() {
@@ -395,9 +513,37 @@
         });
       });
 
-      document.querySelectorAll("[data-highlight-sec]").forEach((btn) => {
+      document.querySelectorAll("[data-helper-sec-btn]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const picked = SECTION_HIGHLIGHT_OPTIONS.find((item) => item.id === btn.dataset.highlightSec);
+          const secId = btn.dataset.helperSecBtn;
+          if (!HELPER_SECTIONS.some((s) => s.id === secId)) return;
+          state.activeHighlightSection = secId;
+          saveState();
+          renderHelperSection();
+        });
+      });
+
+      document.getElementById("hw-helper-prev")?.addEventListener("click", () => {
+        const idx = HELPER_SECTIONS.findIndex((s) => s.id === state.activeHighlightSection);
+        if (idx > 0) {
+          state.activeHighlightSection = HELPER_SECTIONS[idx - 1].id;
+          saveState();
+          renderHelperSection();
+        }
+      });
+
+      document.getElementById("hw-helper-next")?.addEventListener("click", () => {
+        const idx = HELPER_SECTIONS.findIndex((s) => s.id === state.activeHighlightSection);
+        if (idx >= 0 && idx < HELPER_SECTIONS.length - 1) {
+          state.activeHighlightSection = HELPER_SECTIONS[idx + 1].id;
+          saveState();
+          renderHelperSection();
+        }
+      });
+
+      document.querySelectorAll("[data-load-sec-pair]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const picked = SECTION_HIGHLIGHT_OPTIONS.find((item) => item.id === btn.dataset.loadSecPair);
           if (!picked) return;
           state.activeHighlightSection = picked.id;
           state.understandHighlight = picked.understand;
@@ -406,6 +552,47 @@
           syncInputsFromState();
           renderDashboard();
           flashStatus(`Loaded ${picked.label} pair — check the shared doc before pasting so you don't repeat a classmate.`);
+        });
+      });
+
+      document.querySelectorAll("[data-pick-kind]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".hw-passage-item");
+          const rawText = item?.querySelector(".hw-passage-text")?.textContent?.trim() || "";
+          if (!rawText) return;
+          const secId = btn.dataset.pickSec || state.activeHighlightSection;
+          const sec = HELPER_SECTIONS.find((s) => s.id === secId) || HELPER_SECTIONS[0];
+          if (btn.dataset.pickKind === "understand") {
+            state.understandHighlight = rawText;
+            flashStatus(`Picked ✓ Understand from §${sec.number}.`);
+          } else {
+            state.questionHighlight = `Question on §${sec.number}: ${rawText}`;
+            flashStatus(`Picked ? Question anchor from §${sec.number} — refine your specific question below.`);
+          }
+          saveState();
+          syncInputsFromState();
+          renderDashboard();
+        });
+      });
+
+      document.querySelectorAll(".glossary-chips").forEach((group) => {
+        const secId = group.dataset.sectionGlossary;
+        const box = document.querySelector(`[data-glossary-output="${secId}"]`);
+        if (!box) return;
+        group.querySelectorAll(".term-chip").forEach((chip) => {
+          chip.addEventListener("click", () => {
+            const term = chip.dataset.term;
+            const wasExpanded = chip.getAttribute("aria-expanded") === "true";
+            group.querySelectorAll(".term-chip").forEach((c) => c.setAttribute("aria-expanded", "false"));
+            if (wasExpanded) {
+              box.hidden = true;
+              box.textContent = "";
+              return;
+            }
+            chip.setAttribute("aria-expanded", "true");
+            box.textContent = GLOSSARY_TERMS[term] || "";
+            box.hidden = false;
+          });
         });
       });
 
@@ -496,16 +683,31 @@
       syncInputsFromState();
       wireUi();
       renderDashboard();
+      if (
+        !document.documentElement.dataset.portable &&
+        "serviceWorker" in navigator &&
+        (window.location.protocol === "https:" ||
+          window.location.hostname === "127.0.0.1" ||
+          window.location.hostname === "localhost")
+      ) {
+        navigator.serviceWorker
+          .register("./sw.js")
+          .then((reg) => (reg && reg.update ? reg.update() : undefined))
+          .catch(() => undefined);
+      }
     });
   }
 
   return {
+    HELPER_SECTIONS,
+    GLOSSARY_TERMS,
     STARTER_THEORIES,
     SECTION_HIGHLIGHT_OPTIONS,
     UNDERSTANDING_STARTERS,
     CODE_SEED_OPTIONS,
     DEFAULT_STARTER_DRAFT,
     computeHomeworkProgress,
+    mergeReaderToHomework,
     formatWikiLink,
     formatWeek12BlogPost,
   };
