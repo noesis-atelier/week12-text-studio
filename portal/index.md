@@ -8,7 +8,8 @@ title: Start Here · Week 12 Studio
 
 ![Week 12 at a Glance](./assets/diagrams/week12-big-idea.svg)
 
-[Open Single-HTML Studio (SSOT) →](./week12-studio.html){ .md-button .md-button--primary }
+[Open Tufte + Distill Front Page (/) →](https://noesis-atelier.github.io/week12-text-studio/){ .md-button .md-button--primary }
+[Open Single-HTML Copy (`week12-studio.html`)](./week12-studio.html){ .md-button }
 [View Clean Manifest (`MANIFEST.json`)](./MANIFEST.json){ .md-button }
 [Begin §1 Guided Reading →](reading/sec1-glue-leap.md){ .md-button }
 [Open Tab 5 · Modern LLM Lab →](studio.html){ .md-button }

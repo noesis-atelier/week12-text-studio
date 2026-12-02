@@ -2,7 +2,7 @@
 site_name = "Week 12 · Modern LLM & Reading Studio"
 site_description = "Bilingual (EN + 中文) SOTA Zensical learning portal, Readest EPUB3 guide, and Modern LLM Foundations for NYU ITP ICM Week 12 (Homework-Mimi-04)."
 docs_dir = "portal"
-site_dir = "dist"
+site_dir = "dist/portal"
 extra_css = ["stylesheets/editorial-dark.css"]
 extra_javascript = ["javascripts/pwa-register.js"]
 

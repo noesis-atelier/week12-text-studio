@@ -92,14 +92,23 @@ function buildAll() {
   const portableHtml = buildPortableHtml();
   fs.writeFileSync(path.join(ROOT_DIR, "portable.html"), portableHtml, "utf8");
 
-  // Preserve Zensical-generated dist/ files (dist/index.html, reading/, llm-foundations/, etc.)
+  // Preserve Zensical-generated dist/portal/ files cleanly without calling rmSync on DIST_DIR.
   fs.mkdirSync(DIST_DIR, { recursive: true });
+  const portalDist = path.join(DIST_DIR, "portal");
 
-  // Always expose the classic single-page interactive reader at dist/reader.html without overwriting Zensical's dist/index.html.
-  fs.copyFileSync(path.join(ROOT_DIR, "index.html"), path.join(DIST_DIR, "reader.html"));
+  // Promote week12-studio.html as the front page (dist/index.html) AND dist/week12-studio.html.
+  const ssotPath = path.join(ROOT_DIR, "week12-studio.html");
+  if (fs.existsSync(ssotPath)) {
+    fs.copyFileSync(ssotPath, path.join(DIST_DIR, "index.html"));
+    fs.copyFileSync(ssotPath, path.join(DIST_DIR, "week12-studio.html"));
+  }
+  const readerSrc = path.join(ROOT_DIR, "index.html");
+  fs.copyFileSync(readerSrc, path.join(DIST_DIR, "reader.html"));
+  if (fs.existsSync(portalDist)) {
+    fs.copyFileSync(readerSrc, path.join(portalDist, "reader.html"));
+  }
 
   for (const fileName of [
-    "week12-studio.html",
     "MANIFEST.json",
     "homework.html",
     "homework-app.js",
@@ -117,6 +126,9 @@ function buildAll() {
     const srcFile = path.join(ROOT_DIR, fileName);
     if (fs.existsSync(srcFile)) {
       fs.copyFileSync(srcFile, path.join(DIST_DIR, fileName));
+      if (fs.existsSync(portalDist)) {
+        fs.copyFileSync(srcFile, path.join(portalDist, fileName));
+      }
     }
   }
 
@@ -124,6 +136,9 @@ function buildAll() {
     const srcDir = path.join(ROOT_DIR, dirName);
     if (fs.existsSync(srcDir)) {
       copyTree(srcDir, path.join(DIST_DIR, dirName));
+      if (fs.existsSync(portalDist)) {
+        copyTree(srcDir, path.join(portalDist, dirName));
+      }
     }
   }
 

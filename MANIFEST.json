@@ -3,31 +3,38 @@
   "id": "week12-homework-mimi-04",
   "title": "Week 12 · Text Deconstruction, Understanding & Modern LLMs",
   "course": "NYU ITP ICM-2026-Media (Homework-Mimi-04)",
-  "theme": "obsidian-editorial-dark",
+  "theme": "tufte-darkroom-and-warm-paper",
   "languages": [
     "en",
     "zh-Hans"
   ],
   "single_html_ssot": {
     "path": "week12-studio.html",
+    "front_page_url": "https://noesis-atelier.github.io/week12-text-studio/",
     "live_url": "https://noesis-atelier.github.io/week12-text-studio/week12-studio.html",
-    "sha256": "0a781301719271b07137f759f39188a5b144b0703391c3b9af1a4d28367e3f9c",
-    "size_bytes": 252724,
-    "layout": "linear-editorial-manifest",
-    "embedded_svgs": 14,
+    "sha256": "6857f4afb8f8333415bdf75c4fc7f640592b88275d953a807de3f77554de51c7",
+    "size_bytes": 162879,
+    "layout": "tufte-distill-explorable-manifest",
+    "themes": [
+      "dark",
+      "paper"
+    ],
+    "inline_plates": 8,
     "embedded_corpora": 4,
     "offline_zero_external_deps": true,
     "sections": [
-      "I. Before Reading",
+      "0. Opening Spread & Simplified Manifest",
+      "I. Before Reading (Scramble vs. Markov)",
       "II. Main Reading (§1–§5)",
       "III. Modern LLM Foundations",
-      "IV. Class Code & ml5.js",
-      "V. Homework Summary & Reflection",
-      "VI. Colophon & Sealed File Manifest"
+      "IV. Watch, Code & Official Resources",
+      "V. Quiet Homework Sheet & Export",
+      "VI. Colophon & Sealed Artifacts"
     ]
   },
   "companion_endpoints": {
-    "portal_url": "https://noesis-atelier.github.io/week12-text-studio/",
+    "front_page_url": "https://noesis-atelier.github.io/week12-text-studio/",
+    "portal_url": "https://noesis-atelier.github.io/week12-text-studio/portal/",
     "manifest_url": "https://noesis-atelier.github.io/week12-text-studio/MANIFEST.json",
     "homework_url": "https://noesis-atelier.github.io/week12-text-studio/homework.html",
     "studio_url": "https://noesis-atelier.github.io/week12-text-studio/studio.html",
@@ -274,11 +281,11 @@
     },
     {
       "id": "zensical-portal-home",
-      "role": "Multi-Page Zensical Portal Entry",
+      "role": "Multi-Page Zensical Portal Entry (/portal/)",
       "path": "portal/index.md",
       "kind": "md",
-      "sha256": "acca821955094db84ccebb450ef4d8e30f0725340f5270fb333a8271975c162d",
-      "size_bytes": 4915
+      "sha256": "c77c12a4fa7580acf4cbb838bba2f59196a1a0e4760954617601de86cf158958",
+      "size_bytes": 5035
     },
     {
       "id": "interactive-studio",
@@ -290,12 +297,12 @@
     },
     {
       "id": "week12-studio-ssot",
-      "role": "Single-HTML Editorial Manifest Source of Truth",
+      "role": "Single-HTML Tufte + Distill.pub Front Page Manifest",
       "path": "week12-studio.html",
       "kind": "html",
-      "sha256": "0a781301719271b07137f759f39188a5b144b0703391c3b9af1a4d28367e3f9c",
-      "size_bytes": 252724
+      "sha256": "6857f4afb8f8333415bdf75c4fc7f640592b88275d953a807de3f77554de51c7",
+      "size_bytes": 162879
     }
   ],
-  "manifest_sha256": "b0728101d774ee61903041b4a58f9ccf533daf22cb2eb27b96b281757976863c"
+  "manifest_sha256": "1209eddd1eb0104d749f0a5893415b527a7ef074751400ea1ac085a8f476027c"
 }

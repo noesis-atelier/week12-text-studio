@@ -1,4 +1,4 @@
-"""Deterministically compile week12-studio.html (SOTA Illustrated Reading Manifest) and seal MANIFEST.json."""
+"""Deterministically compile week12-studio.html (Tufte + Distill.pub Explorable Reading Manifest) and seal MANIFEST.json."""
 
 from __future__ import annotations
 
@@ -45,25 +45,50 @@ def safe_inline_js(js_source: str) -> str:
 
 def build_css() -> str:
     return """
-:root {
+:root, html[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #111214;
-  --surface: #15171a;
-  --surface-2: #191c21;
-  --hairline: #22262e;
-  --border-strong: #343b46;
-  --ink: #e8e6e0;
-  --ink-muted: #a8abb2;
-  --ink-faint: #8b919c;
+  --bg: #0f1012;
+  --wash: #16181c;
+  --wash-2: #1c1f25;
+  --hairline: rgba(234, 230, 223, 0.13);
+  --hairline-strong: rgba(234, 230, 223, 0.28);
+  --ink: #eae6df;
+  --ink-2: #b4b6ba;
+  --ink-3: #838790;
   --accent: #5fb8a6;
-  --accent-bg: #162420;
+  --accent-bg: rgba(95, 184, 166, 0.11);
+  --amber: #d8a35a;
+  --amber-bg: rgba(216, 163, 90, 0.11);
   --blue: #7aa7d9;
-  --blue-bg: #171f29;
-  --amber: #d9a45b;
-  --amber-bg: #241d15;
-  --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", "Georgia", "Noto Serif SC", serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --blue-bg: rgba(122, 167, 217, 0.11);
+  --link-rule: rgba(234, 230, 223, 0.34);
+  --masthead-bg: rgba(15, 16, 18, 0.90);
+}
+
+html[data-theme="paper"] {
+  color-scheme: light;
+  --bg: #f7f4ec;
+  --wash: #efeae0;
+  --wash-2: #e7e1d4;
+  --hairline: rgba(28, 27, 25, 0.14);
+  --hairline-strong: rgba(28, 27, 25, 0.30);
+  --ink: #1c1b19;
+  --ink-2: #4b4943;
+  --ink-3: #6e6a61;
+  --accent: #1f6e5f;
+  --accent-bg: rgba(31, 110, 95, 0.09);
+  --amber: #9c5c12;
+  --amber-bg: rgba(156, 92, 18, 0.10);
+  --blue: #2c5885;
+  --blue-bg: rgba(44, 88, 133, 0.10);
+  --link-rule: rgba(28, 27, 25, 0.34);
+  --masthead-bg: rgba(247, 244, 236, 0.92);
+}
+
+:root {
+  --font-serif: Charter, "Iowan Old Style", "Palatino Linotype", Georgia, "Songti SC", "Noto Serif SC", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -74,9 +99,10 @@ html {
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.78;
-  -webkit-text-size-adjust: 100%;
+  line-height: 1.72;
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 body {
@@ -87,49 +113,62 @@ body {
   font-feature-settings: "kern" 1, "liga" 1;
 }
 
+/* Restraint Editorial Links — Inherit prose ink with quiet underline */
 a {
-  color: var(--blue);
+  color: inherit;
   text-decoration: underline;
+  text-decoration-color: var(--link-rule);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   overflow-wrap: anywhere;
+  transition: color 0.14s ease, text-decoration-color 0.14s ease;
 }
-a:hover { color: var(--accent); }
+a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
 
 code {
   font-family: var(--font-mono);
-  font-size: 0.85em;
-  background: var(--surface-2);
+  font-size: 0.84em;
+  background: var(--wash);
   border: 1px solid var(--hairline);
-  border-radius: 4px;
+  border-radius: 3px;
   padding: 1px 5px;
-  color: #f0eee8;
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
 
-.metric, .sec-numeral {
+.metric {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
-html[data-lang-mode="en"] .lang-zh { display: none !important; }
-html[data-lang-mode="zh"] .lang-en { display: none !important; }
+/* Language Visibility Rules across Parallel / EN / ZH */
+html[data-lang-mode="en"] .lang-zh,
+html[data-lang-mode="en"] .zh-sidenote,
+html[data-lang-mode="en"] .zh-main-prose { display: none !important; }
+
+html[data-lang-mode="both"] .zh-main-prose { display: none !important; }
+
+html[data-lang-mode="zh"] .en-main-prose { display: none !important; }
+html[data-lang-mode="zh"] .zh-sidenote { display: none !important; }
 
 .skip-link {
   position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden;
 }
 .skip-link:focus {
   position: fixed; left: 16px; top: 12px; width: auto; height: auto; z-index: 999;
-  background: var(--accent); color: #091210; padding: 6px 12px; border-radius: 6px; font-weight: 700;
+  background: var(--accent); color: var(--bg); padding: 6px 12px; border-radius: 5px; font-weight: 700;
 }
 
-/* Whisper-Quiet 44px Masthead + 1px Reading Progress Hairline */
+/* Whisper-Quiet 44px Masthead */
 .masthead {
   position: sticky;
   top: 0;
-  z-index: 40;
+  z-index: 50;
   height: 44px;
-  background: rgba(17, 18, 20, 0.92);
+  background: var(--masthead-bg);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--hairline);
 }
@@ -142,18 +181,72 @@ html[data-lang-mode="zh"] .lang-en { display: none !important; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
 }
 
-.masthead-title {
+.masthead-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.masthead-mark {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 600;
+  font-size: 0.72rem;
+  font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--ink-muted);
+  color: var(--accent);
   white-space: nowrap;
+  text-decoration: none;
+}
+
+.masthead-jumps {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.77rem;
+  color: var(--ink-3);
   overflow: hidden;
-  text-overflow: ellipsis;
+}
+.masthead-jumps a {
+  text-decoration: none;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.masthead-jumps a:hover { color: var(--ink); }
+
+.masthead-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.pill-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--hairline);
+  border-radius: 5px;
+  padding: 1px;
+  background: var(--wash);
+}
+.pill-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.pill-btn:hover { color: var(--ink); }
+.pill-btn[aria-pressed="true"] {
+  background: var(--wash-2);
+  color: var(--ink);
 }
 
 .read-progress-track {
@@ -162,10 +255,8 @@ html[data-lang-mode="zh"] .lang-en { display: none !important; }
   right: 0;
   bottom: -1px;
   height: 1px;
-  background: transparent;
   pointer-events: none;
 }
-
 .read-progress-bar {
   height: 1px;
   width: 0%;
@@ -173,521 +264,495 @@ html[data-lang-mode="zh"] .lang-en { display: none !important; }
   transition: width 0.08s linear;
 }
 
-.lang-switch {
-  display: inline-flex;
-  align-items: center;
-  border: 1px solid var(--hairline);
-  border-radius: 6px;
-  padding: 2px;
-  background: var(--surface);
-  flex-shrink: 0;
-}
-.lang-btn {
-  appearance: none;
-  background: transparent;
-  border: none;
-  color: var(--ink-muted);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 4px;
-  cursor: pointer;
-}
-.lang-btn[aria-pressed="true"] {
-  background: var(--blue-bg);
-  color: var(--blue);
-}
-
-/* Museum-Grade Single Reading Column + Quiet TOC Rail */
-.doc-shell {
+/* True Tufte Publication Container & Asymmetric Margin Grid */
+.pub-container {
   max-width: 1020px;
   margin: 0 auto;
-  padding: 36px 24px 96px;
+  padding: 44px 24px 96px;
+}
+
+.tufte-row {
   display: grid;
-  grid-template-columns: 196px minmax(0, 720px);
-  gap: 52px;
+  grid-template-columns: minmax(0, 620px) 288px;
+  gap: 0 56px;
   align-items: start;
 }
 
-.toc-rail {
-  position: sticky;
-  top: 66px;
-  font-size: 0.79rem;
-  line-height: 1.5;
-  border-right: 1px solid var(--hairline);
-  padding-right: 14px;
+.prose-col {
+  grid-column: 1;
+  min-width: 0;
 }
 
-.toc-label {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  margin: 0 0 10px;
+.margin-col {
+  grid-column: 2;
+  min-width: 0;
+  padding-top: 2px;
 }
 
-.toc-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.toc-list li { margin: 2px 0; }
-.toc-list a {
-  display: block;
-  padding: 4px 8px;
-  border-left: 2px solid transparent;
-  color: var(--ink-faint);
-  text-decoration: none;
-  border-radius: 0 4px 4px 0;
-  transition: color 0.12s ease;
-}
-.toc-list a:hover { color: var(--ink); }
-.toc-list a.is-active {
-  color: var(--accent);
-  border-left-color: var(--accent);
-  font-weight: 600;
-}
-.toc-sub {
-  list-style: none;
-  margin: 2px 0 6px 10px;
-  padding: 0;
-  font-size: 0.75rem;
-}
-
-.mobile-outline {
-  display: none;
-  margin-bottom: 24px;
+.full-plate {
+  grid-column: 1 / -1;
+  margin: 26px 0 28px;
+  padding: 18px 0 14px;
   border-top: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
-  padding: 10px 0;
 }
-.mobile-outline summary {
-  cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-  font-weight: 600;
-}
-.mobile-outline ul {
-  list-style: none;
-  margin: 10px 0 4px;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 6px 12px;
-  font-size: 0.84rem;
-}
-.mobile-outline a { text-decoration: none; color: var(--ink-muted); }
 
-/* Editorial Typography */
-.doc-main { min-width: 0; max-width: 720px; }
-
-.doc-header {
-  padding-bottom: 30px;
-  border-bottom: 1px solid var(--hairline);
-  margin-bottom: 42px;
-}
-.kicker {
+/* Typography Hierarchy */
+.eyebrow {
   display: block;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
+
 h1 {
   margin: 0 0 14px;
   font-family: var(--font-serif);
-  font-size: clamp(1.95rem, 3.6vw, 2.6rem);
-  line-height: 1.15;
+  font-size: clamp(2.05rem, 3.8vw, 2.85rem);
+  line-height: 1.12;
   font-weight: 600;
-  letter-spacing: -0.015em;
-  color: #f2f0ea;
-}
-.subtitle {
-  margin: 0 0 20px;
-  font-size: 1.07rem;
-  color: var(--ink-muted);
-  max-width: 65ch;
-  line-height: 1.72;
-}
-.subtitle.lang-en { font-family: var(--font-serif); }
-
-/* Tufte-Style 4-Stage Top Homework Manifest (No Clunky Tables or Dashboards) */
-.manifest-guide {
-  list-style: none;
-  margin: 22px 0 16px;
-  padding: 0;
-  border-top: 1px solid var(--hairline);
-}
-.manifest-stage {
-  display: grid;
-  grid-template-columns: 168px minmax(0, 1fr);
-  gap: 16px;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--hairline);
-  align-items: baseline;
-}
-.manifest-stage-label {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  letter-spacing: 0.04em;
-  color: var(--accent);
-  text-transform: uppercase;
-  font-weight: 600;
-}
-.manifest-stage-label.is-main { color: var(--amber); }
-.manifest-stage-body {
-  font-size: 0.94rem;
-  color: var(--ink);
-  line-height: 1.65;
-}
-.manifest-stage-links {
-  margin-top: 4px;
-  font-size: 0.84rem;
-  color: var(--ink-muted);
-  line-height: 1.65;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
-.doc-part {
-  padding-bottom: 44px;
-  margin-bottom: 44px;
-  border-bottom: 1px solid var(--hairline);
-  scroll-margin-top: 62px;
-}
-.doc-part:last-of-type { border-bottom: none; margin-bottom: 0; }
-
-.part-tag {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--blue);
-  display: block;
-  margin-bottom: 8px;
-}
-h2 {
-  margin: 0 0 16px;
+.deck {
   font-family: var(--font-serif);
-  font-size: 1.68rem;
+  font-size: 1.15rem;
+  line-height: 1.56;
+  color: var(--ink-2);
+  margin: 0 0 18px;
+  max-width: 60ch;
+}
+
+h2 {
+  margin: 42px 0 14px;
+  padding-top: 22px;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
   line-height: 1.24;
   font-weight: 600;
-  letter-spacing: -0.01em;
-  color: #f2f0ea;
-}
-h3 {
-  margin: 30px 0 12px;
-  font-family: var(--font-serif);
-  font-size: 1.28rem;
-  line-height: 1.32;
-  font-weight: 600;
-  color: #f0eee8;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
 }
 
-/* Long-Form English Essay Prose in Serif; Bilingual Notes in Crisp Sans */
-.doc-main p.lang-en,
-.doc-main li.lang-en {
+h3 {
+  margin: 30px 0 10px;
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.prose-col p {
   font-family: var(--font-serif);
   font-size: 1.07rem;
   line-height: 1.78;
-  max-width: 65ch;
+  letter-spacing: 0.004em;
+  margin: 0 0 16px;
   color: var(--ink);
+  text-wrap: pretty;
 }
-p { margin: 0 0 15px; max-width: 65ch; }
 
-.section-meta {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.05em;
-  color: var(--ink-faint);
-  text-transform: uppercase;
-  margin-bottom: 4px;
+.part-numeral {
   display: block;
-}
-
-.zh-note {
-  border-left: 2px solid var(--blue);
-  padding: 4px 0 4px 16px;
-  margin: 14px 0 22px;
-  color: #cfd7e3;
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  line-height: 1.78;
-  max-width: 65ch;
-}
-.zh-label {
   font-family: var(--font-mono);
   font-size: 0.71rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--blue);
-  display: block;
+  color: var(--ink-3);
   margin-bottom: 4px;
 }
 
-.editorial-note {
-  border-left: 2px solid var(--amber);
-  background: rgba(217, 164, 91, 0.045);
-  padding: 10px 15px;
-  margin: 18px 0;
-  font-size: 0.93rem;
-  line-height: 1.68;
-  color: var(--ink-muted);
-  max-width: 65ch;
+/* Right-Margin Tufte Sidenotes */
+.sidenote {
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  line-height: 1.56;
+  color: var(--ink-2);
+  margin: 0 0 14px;
+  padding-left: 11px;
+  border-left: 1px solid var(--hairline);
 }
-.editorial-note strong { color: var(--amber); }
 
-/* Clean Typographic Key-Terms Glossary (Zero Buttons) */
-.key-terms {
-  margin: 16px 0 20px;
-  padding: 12px 16px;
-  border-top: 1px solid var(--hairline);
-  border-bottom: 1px solid var(--hairline);
-  background: rgba(21, 23, 26, 0.55);
-  max-width: 65ch;
+.sidenote-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  font-weight: 700;
+  margin-right: 4px;
 }
-.key-terms-title {
+
+.zh-sidenote {
+  border-left-color: var(--blue);
+  color: var(--ink-2);
+}
+
+.zh-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--blue);
+  text-transform: uppercase;
+  margin-right: 6px;
+}
+
+.fact-sidenote {
+  border-left-color: var(--amber);
+}
+.fact-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--amber);
+  text-transform: uppercase;
+  margin-right: 6px;
+}
+
+/* Inline Dotted Concept Terms */
+.term-trigger {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: var(--ink);
+  border-bottom: 1px dotted var(--accent);
+  cursor: pointer;
+}
+.term-trigger:hover { color: var(--accent); }
+
+.inline-glossary-note {
+  margin-top: 8px;
+  padding: 7px 10px;
+  background: var(--wash);
+  border-left: 2px solid var(--accent);
+  font-size: 0.81rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* Tap-to-Mark Marginalia */
+.markable-p {
+  position: relative;
+  border-radius: 4px;
+  padding: 4px 7px;
+  margin-left: -7px;
+  margin-right: -7px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.markable-p:hover { background: var(--wash); }
+.markable-p[data-selected="true"] {
+  outline: 1px dashed var(--hairline-strong);
+  background: var(--wash);
+}
+.markable-p[data-mark-kind="understand"] {
+  background: var(--tint-understand);
+  border-left: 2px solid var(--accent);
+  padding-left: 10px;
+}
+.markable-p[data-mark-kind="question"] {
+  background: var(--tint-question);
+  border-left: 2px solid var(--amber);
+  padding-left: 10px;
+}
+
+.mark-floating-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--wash-2);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  font-size: 0.78rem;
+}
+
+.bar-btn {
+  appearance: none;
+  border: 1px solid var(--hairline);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bar-btn:hover { border-color: var(--accent); }
+.bar-btn.is-understand { color: var(--accent); border-color: var(--accent); }
+.bar-btn.is-question { color: var(--amber); border-color: var(--amber); }
+
+/* Simplified Typographic Manifest List */
+.manifest-index {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 8px;
+  font-size: 0.92rem;
+}
+.manifest-index th, .manifest-index td {
+  padding: 10px 10px 10px 0;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: top;
+  text-align: left;
+}
+.manifest-index th {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-faint);
-  margin: 0 0 8px;
-}
-.key-terms dl {
-  margin: 0;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 6px;
-}
-.key-terms-row {
-  font-size: 0.89rem;
-  line-height: 1.58;
-  color: var(--ink-muted);
-}
-.key-terms-row dt {
-  display: inline;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
+  color: var(--ink-3);
   font-weight: 600;
+}
+.manifest-index tr:last-child td { border-bottom: none; }
+.step-num {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--accent);
+  white-space: nowrap;
+  padding-right: 14px;
+}
+
+/* Explorable Plates Styling (Theme-Aware SVG Custom Properties) */
+.plate-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.plate-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--accent);
 }
-.key-terms-row dt::after { content: " — "; color: var(--ink-faint); font-weight: 400; }
-.key-terms-row dd { display: inline; margin: 0; }
-
-.reading-section {
-  padding-top: 32px;
-  margin-top: 32px;
-  border-top: 1px solid var(--hairline);
-  scroll-margin-top: 62px;
+.plate-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
 }
-.reading-section:first-of-type { border-top: none; padding-top: 6px; margin-top: 14px; }
-
-.editorial-figure {
-  margin: 22px 0 24px;
-  padding: 4px 0 0;
+.plate-btn {
+  appearance: none;
+  background: var(--wash);
+  color: var(--ink-2);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 3px 9px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
 }
-.editorial-figure img {
+.plate-btn:hover { border-color: var(--accent); color: var(--ink); }
+.plate-btn[aria-pressed="true"] {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.editorial-plate {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--hairline);
-  border-radius: 6px;
-  background: #111214;
+  overflow: visible;
 }
-.editorial-figure figcaption {
-  margin-top: 9px;
+
+.plate-caption {
+  margin-top: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  line-height: 1.54;
+  color: var(--ink-3);
+}
+.plate-caption strong { color: var(--ink-2); }
+
+/* Explorable Streams / Micro Controls Inside Full Plates */
+.stream-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 10px;
+}
+.stream-panel {
+  border-left: 2px solid var(--hairline-strong);
+  padding-left: 14px;
+}
+.stream-panel.is-accent { border-left-color: var(--accent); }
+.stream-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 6px;
+}
+.stream-words {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--ink);
+  min-height: 54px;
+}
+
+.token-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+.token-unit {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 10px;
+  border-bottom: 2px solid var(--accent);
+  background: var(--wash);
+}
+.token-unit strong {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+.token-unit span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-3);
+}
+
+.scrubber-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin: 8px 0 4px;
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: var(--ink-faint);
-  line-height: 1.55;
+}
+input[type="range"] {
+  accent-color: var(--accent);
+  width: 240px;
+  max-width: 100%;
+  cursor: pointer;
 }
 
-/* Minimal Typographic Tables */
-.table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 16px 0 20px; }
-table { width: 100%; border-collapse: collapse; font-size: 0.89rem; text-align: left; }
-th, td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--hairline); vertical-align: top; }
-th {
-  font-family: var(--font-mono);
-  color: var(--ink-muted);
-  font-weight: 600;
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-tr:last-child td { border-bottom: none; }
-
-/* Serene Bullet / Numbered Lists */
-.editorial-list {
-  margin: 12px 0 18px;
-  padding-left: 20px;
-  max-width: 65ch;
-}
-.editorial-list li {
-  margin-bottom: 8px;
-  line-height: 1.72;
-}
-
-/* Quiet Collapsible Reflection Prompts & Appendix Drawers */
-.recall-check, .appendix-lab, .appendix-drawer {
+/* Collapsible Recall & Homework Sheet Appendix */
+details.editorial-fold {
   margin: 16px 0;
   border-top: 1px dashed var(--hairline);
   border-bottom: 1px dashed var(--hairline);
-  padding: 10px 0;
-  max-width: 65ch;
+  padding: 9px 0;
 }
-.appendix-drawer { max-width: 100%; margin-top: 22px; }
-.recall-check summary, .appendix-lab summary, .appendix-drawer summary {
+details.editorial-fold summary {
   cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: 0.81rem;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--accent);
-  letter-spacing: 0.02em;
 }
-.recall-check p { margin: 9px 0 4px; font-size: 0.92rem; color: var(--ink-muted); }
+details.editorial-fold .fold-body {
+  padding-top: 12px;
+}
 
-.lab-body { padding-top: 14px; }
-.lab-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 10px 0; }
-.lab-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; color: var(--ink-muted); min-width: 130px; }
-
-.glossary-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
-.hw-chip {
-  appearance: none;
-  background: transparent;
-  color: var(--ink-muted);
-  border: 1px solid var(--hairline);
-  border-radius: 5px;
-  padding: 3px 9px;
-  font-size: 0.79rem;
-  font-weight: 500;
+.hw-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+label.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--ink-2);
+}
+input[type="text"], input[type="url"], input[type="number"], select, textarea {
+  width: 100%;
+  background: var(--wash);
+  color: var(--ink);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 4px;
+  padding: 7px 10px;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+}
+textarea { resize: vertical; line-height: 1.55; }
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+.hw-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 8px 0;
+  font-size: 0.86rem;
+  color: var(--ink-2);
   cursor: pointer;
 }
-.hw-chip:hover { color: var(--ink); border-color: var(--accent); }
-.hw-chip[aria-pressed="true"] {
-  background: var(--accent-bg); color: var(--accent); border-color: var(--accent);
-}
-
-select, input[type="text"], input[type="url"], input[type="number"], textarea {
-  width: 100%; background: var(--surface); color: var(--ink); border: 1px solid var(--border-strong);
-  border-radius: 6px; padding: 8px 10px; font-family: inherit; font-size: 0.9rem;
-}
-textarea { line-height: 1.55; resize: vertical; }
-select:focus, input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
-
-.mono-out {
-  font-family: var(--font-mono); font-size: 0.83rem; background: var(--surface);
-  border: 1px solid var(--hairline); border-radius: 6px; padding: 10px 12px; line-height: 1.55; white-space: pre-wrap;
-}
-.token-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
-.token-chip {
-  display: inline-flex; flex-direction: column; align-items: center;
-  border: 1px solid var(--accent); border-radius: 6px; padding: 4px 8px; background: var(--surface);
-}
-.token-chip strong { font-family: var(--font-mono); font-size: 0.88rem; color: var(--accent); }
-.token-chip span { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted); }
-.bar-row { display: grid; grid-template-columns: 150px 1fr 48px; align-items: center; gap: 8px; margin: 7px 0; font-size: 0.84rem; }
-.bar-track { height: 10px; background: var(--surface); border: 1px solid var(--hairline); border-radius: 999px; overflow: hidden; }
-.bar-fill { height: 100%; border-radius: 999px; transition: width 0.15s ease; }
-
-/* Appendix Controls & Part V Exporter */
-.btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
-.btn {
-  appearance: none; display: inline-flex; align-items: center; gap: 6px;
-  background: var(--surface); color: var(--ink); border: 1px solid var(--border-strong);
-  border-radius: 6px; padding: 6px 12px; font-size: 0.84rem; font-weight: 600;
-  cursor: pointer; text-decoration: none;
-}
-.btn:hover { border-color: var(--accent); color: var(--ink); }
-.btn-primary { background: var(--accent); color: #091311; border-color: var(--accent); }
-.btn-primary:hover { background: #72cbb9; border-color: #72cbb9; color: #091311; }
-
-.hw-progress-inline { margin: 12px 0 18px; }
-.hw-progress-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.86rem; margin-bottom: 6px; }
-.progress-pill {
-  font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; padding: 2px 8px;
-  border-radius: 999px; border: 1px solid var(--hairline); color: var(--ink-muted);
-}
-.progress-pill.is-complete { background: var(--accent-bg); color: var(--accent); border-color: var(--accent); }
-.hw-progress-track { height: 6px; background: var(--surface); border-radius: 999px; overflow: hidden; }
-.hw-progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.2s ease; }
-
-.hw-block { padding: 14px 0; border-top: 1px solid var(--hairline); }
-.hw-block.is-done h3 { color: var(--accent); }
-.hw-step-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.hw-check-row input { width: auto; margin-top: 4px; }
 .hw-step-badge {
-  font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-faint);
-  border: 1px solid var(--hairline); border-radius: 999px; padding: 2px 8px; white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  color: var(--ink-3);
 }
 .hw-step-badge.is-done { color: var(--accent); border-color: var(--accent); }
-.notes-grid, .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 10px 0; }
-.note-box label, .project-grid label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--ink-muted); }
-.note-box textarea, .project-grid input { margin-top: 5px; }
-.hw-check-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; font-size: 0.88rem; color: var(--ink-muted); cursor: pointer; }
-.hw-check-row input { width: auto; margin-top: 4px; }
-.hw-swatches { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.hw-swatch-chip {
-  display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px;
-  border: 1px solid var(--hairline); font-family: var(--font-mono); font-size: 0.74rem;
-}
-.hw-swatch-dot { width: 10px; height: 10px; border-radius: 50%; }
+.hw-progress-inline { margin: 10px 0 14px; }
+.hw-progress-top { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 5px; }
+.hw-progress-track { height: 4px; background: var(--wash); border-radius: 999px; overflow: hidden; }
+.hw-progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.2s ease; }
 .hw-wiki-box {
-  font-family: var(--font-mono); font-size: 0.82rem; background: var(--surface); border: 1px solid var(--hairline);
-  border-radius: 6px; padding: 8px 10px; margin: 6px 0 12px; overflow-x: auto; color: var(--accent);
+  font-family: var(--font-mono); font-size: 0.8rem; background: var(--wash);
+  border: 1px solid var(--hairline); padding: 8px 10px; border-radius: 4px; margin: 6px 0 10px; overflow-x: auto;
 }
-.export-status { font-size: 0.84rem; color: var(--accent); }
+.hw-swatches { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.hw-swatch-chip {
+  display: inline-flex; align-items: center; gap: 5px; padding: 2px 7px;
+  border: 1px solid var(--hairline); border-radius: 999px; font-family: var(--font-mono); font-size: 0.72rem;
+}
+.hw-swatch-dot { width: 9px; height: 9px; border-radius: 50%; }
 
-.colophon-note {
-  margin-top: 24px;
-  padding-top: 16px;
+.reading-sec { scroll-margin-top: 58px; }
+.colophon {
+  margin-top: 48px;
+  padding-top: 24px;
   border-top: 1px solid var(--hairline);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--ink-faint);
-  line-height: 1.65;
+  font-size: 0.85rem;
+  color: var(--ink-3);
 }
 
-@media (max-width: 1040px) {
-  .doc-shell { grid-template-columns: 1fr; gap: 0; padding: 24px 18px 72px; }
-  .toc-rail { display: none; }
-  .mobile-outline { display: block; }
-  .doc-main { max-width: 720px; margin: 0 auto; width: 100%; }
-  .manifest-stage { grid-template-columns: 1fr; gap: 4px; }
-  .notes-grid, .project-grid { grid-template-columns: 1fr; }
-  .bar-row { grid-template-columns: 112px 1fr 44px; }
-}
-
-@media (max-width: 520px) {
-  .masthead-inner { padding: 0 12px; gap: 8px; }
-  .masthead-title { font-size: 0.62rem; letter-spacing: 0.03em; }
-  .lang-btn { padding: 2px 6px; font-size: 0.68rem; }
-  .table-wrap table, .editorial-table { font-size: 0.78rem; width: 100%; }
-  .table-wrap th, .table-wrap td,
-  .editorial-table th, .editorial-table td {
-    padding: 0.45rem 0.4rem 0.45rem 0;
-    overflow-wrap: break-word;
-    word-break: normal;
-    hyphens: none;
-  }
-  .table-wrap th:last-child, .table-wrap td:last-child,
-  .editorial-table th:last-child, .editorial-table td:last-child {
-    padding-right: 0;
-  }
-  .table-wrap th, .editorial-table th {
-    font-size: 0.67rem;
-    letter-spacing: 0.02em;
-  }
+@media (max-width: 1020px) {
+  .masthead-inner { padding: 0 14px; gap: 8px; }
+  .masthead-mark { font-size: 0.68rem; letter-spacing: 0.06em; overflow: visible; }
+  .pill-btn { padding: 2px 5px; font-size: 0.65rem; }
+  .pub-container { padding: 26px 16px 84px; }
+  .masthead-jumps { display: none; }
+  .tufte-row { grid-template-columns: 1fr; gap: 0; }
+  .prose-col, .margin-col { grid-column: 1; padding-top: 0 !important; }
+  .margin-col { margin: -4px 0 16px; }
+  .stream-grid, .hw-form-grid { grid-template-columns: 1fr; }
 }
 """.strip()
-
-
-def build_diagram_uris() -> dict[str, str]:
-    return {key: encode_svg_data_uri(ROOT_DIR / rel_path) for key, _c, _s, rel_path in DIAGRAM_FILES}
 
 
 def build_corpora_json() -> str:
@@ -695,765 +760,1051 @@ def build_corpora_json() -> str:
     return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
 
-def build_toc_rail() -> str:
+def build_plate_0_hero() -> str:
     return """
-<aside class="toc-rail" aria-label="Document Outline">
-  <p class="toc-label">Reading Manifest</p>
-  <ul class="toc-list">
-    <li><a href="#top" data-toc-link="top">Homework Manifest</a></li>
-    <li><a href="#part-1-before-reading" data-toc-link="part-1-before-reading">I. Before Reading</a></li>
-    <li>
-      <a href="#part-2-main-reading" data-toc-link="part-2-main-reading">II. Main Reading (§1–§5)</a>
-      <ul class="toc-sub">
-        <li><a href="#sec-1" data-toc-link="sec-1">§1 GLUE Leap</a></li>
-        <li><a href="#sec-2" data-toc-link="sec-2">§2 Word Order</a></li>
-        <li><a href="#sec-3" data-toc-link="sec-3">§3 BERT Recipe</a></li>
-        <li><a href="#sec-4" data-toc-link="sec-4">§4 Recipe vs. Science</a></li>
-        <li><a href="#sec-5" data-toc-link="sec-5">§5 Clever Hans</a></li>
-      </ul>
-    </li>
-    <li><a href="#part-3-modern-llms" data-toc-link="part-3-modern-llms">III. Modern LLM Guide</a></li>
-    <li><a href="#part-4-code-and-ml5" data-toc-link="part-4-code-and-ml5">IV. Code &amp; ml5.js</a></li>
-    <li><a href="#part-5-homework-notes" data-toc-link="part-5-homework-notes">V. Homework &amp; Wiki</a></li>
-    <li><a href="#part-6-manifest" data-toc-link="part-6-manifest">VI. Colophon &amp; Files</a></li>
-  </ul>
-</aside>
+<figure class="full-plate" aria-label="Plate 0: Syntax Order versus Clever Hans Shortcuts">
+  <div class="plate-header">
+    <span class="plate-kicker">Plate 0 · Core Paradox of Week 12</span>
+  </div>
+  <svg class="editorial-plate" viewBox="0 0 920 218" role="img" aria-label="Typographic syntax arcs comparing man bit dog vs dog bit man beside BERT 77 to 53 drop">
+    <!-- Center Subtle Vertical Hairline Divider -->
+    <line x1="468" y1="16" x2="468" y2="198" stroke="var(--hairline)" stroke-width="1"/>
+
+    <!-- LEFT: Syntax Arcs Over Words -->
+    <text x="8" y="24" fill="var(--ink-3)" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="0.9">WORDS ARE IDENTICAL · MEANING FLIPS WITH ORDER</text>
+
+    <!-- Sentence A arcs (Subject -> Verb -> Object) -->
+    <path d="M 106 86 C 106 44, 174 44, 174 86" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+    <path d="M 174 86 C 174 40, 294 40, 294 86" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <text x="140" y="50" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, Menlo, monospace" font-size="10.5">agent</text>
+    <text x="234" y="46" text-anchor="middle" fill="var(--blue)" font-family="ui-monospace, Menlo, monospace" font-size="10.5">target</text>
+
+    <text x="48" y="106" text-anchor="middle" fill="var(--ink-3)" font-family="Charter, Georgia, serif" font-size="19">a</text>
+    <text x="106" y="106" text-anchor="middle" fill="var(--accent)" font-family="Charter, Georgia, serif" font-size="20" font-weight="700">man</text>
+    <text x="174" y="106" text-anchor="middle" fill="var(--ink)" font-family="Charter, Georgia, serif" font-size="20" font-style="italic">bit</text>
+    <text x="234" y="106" text-anchor="middle" fill="var(--ink-3)" font-family="Charter, Georgia, serif" font-size="19">the</text>
+    <text x="294" y="106" text-anchor="middle" fill="var(--blue)" font-family="Charter, Georgia, serif" font-size="20" font-weight="700">dog</text>
+    <text x="342" y="104" fill="var(--ink-2)" font-family="sans-serif" font-size="12">≠</text>
+
+    <!-- Sentence B reversed -->
+    <text x="48" y="154" text-anchor="middle" fill="var(--ink-3)" font-family="Charter, Georgia, serif" font-size="19">a</text>
+    <text x="106" y="154" text-anchor="middle" fill="var(--accent)" font-family="Charter, Georgia, serif" font-size="20" font-weight="700">dog</text>
+    <text x="174" y="154" text-anchor="middle" fill="var(--ink)" font-family="Charter, Georgia, serif" font-size="20" font-style="italic">bit</text>
+    <text x="234" y="154" text-anchor="middle" fill="var(--ink-3)" font-family="Charter, Georgia, serif" font-size="19">the</text>
+    <text x="294" y="154" text-anchor="middle" fill="var(--blue)" font-family="Charter, Georgia, serif" font-size="20" font-weight="700">man</text>
+
+    <path d="M 106 164 C 106 196, 174 196, 174 164" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+    <path d="M 174 164 C 174 200, 294 200, 294 164" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <text x="220" y="210" text-anchor="middle" fill="var(--ink-3)" font-family="ui-monospace, Menlo, monospace" font-size="10.5">Bag-of-words sees 0 difference · Syntax attention flips weights</text>
+
+    <!-- RIGHT: Tufte Mini Slope of the Clever Hans Discovery -->
+    <text x="498" y="24" fill="var(--ink-3)" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="0.9">HIGH SCORE ON GLUE vs. SCRUBBING SPURIOUS "NOT" CUES</text>
+
+    <line x1="560" y1="62" x2="820" y2="62" stroke="var(--hairline)" stroke-width="1" stroke-dasharray="3 4"/>
+    <text x="830" y="66" fill="var(--ink-3)" font-family="ui-monospace, Menlo, monospace" font-size="11">80 Human</text>
+
+    <line x1="560" y1="168" x2="820" y2="168" stroke="var(--hairline-strong)" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="830" y="172" fill="var(--ink-3)" font-family="ui-monospace, Menlo, monospace" font-size="11">50 Coin flip</text>
+
+    <!-- Human flat trajectory -->
+    <line x1="585" y1="62" x2="775" y2="62" stroke="var(--accent)" stroke-width="2"/>
+    <circle cx="585" cy="62" r="4" fill="var(--accent)"/>
+    <circle cx="775" cy="62" r="4" fill="var(--accent)"/>
+    <text x="572" y="66" text-anchor="end" fill="var(--accent)" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">80</text>
+    <text x="786" y="66" fill="var(--accent)" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">80</text>
+
+    <!-- BERT 77 -> 53 drop slope -->
+    <line x1="585" y1="74" x2="775" y2="157" stroke="var(--amber)" stroke-width="2.8"/>
+    <circle cx="585" cy="74" r="4.5" fill="var(--amber)"/>
+    <circle cx="775" cy="157" r="4.5" fill="var(--amber)"/>
+    <text x="572" y="80" text-anchor="end" fill="var(--amber)" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="700">77</text>
+    <text x="786" y="161" fill="var(--amber)" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="700">53</text>
+    <text x="682" y="106" text-anchor="middle" fill="var(--amber)" font-family="Charter, Georgia, serif" font-size="13" font-style="italic">-24 pts</text>
+
+    <text x="585" y="196" text-anchor="middle" fill="var(--ink-2)" font-family="ui-monospace, Menlo, monospace" font-size="10.5">With "not"</text>
+    <text x="775" y="196" text-anchor="middle" fill="var(--ink-2)" font-family="ui-monospace, Menlo, monospace" font-size="10.5">Cues scrubbed</text>
+  </svg>
+  <figcaption class="plate-caption">
+    <strong>Plate 0 · Why Week 12 Asks Two Questions at Once:</strong> How do computers reconstruct grammatical order across words (<em>left</em>), and how do scientists prove high benchmark accuracy isn't merely Clever Hans cue-guessing (<em>right</em>)?
+  </figcaption>
+</figure>
 """.strip()
 
 
-def build_header() -> str:
+def build_plate_1_scramble() -> str:
     return """
-<header id="top" class="doc-header">
-  <details class="mobile-outline">
-    <summary>Contents · Jump to Section</summary>
-    <ul>
-      <li><a href="#part-1-before-reading">I. Before Reading</a></li>
-      <li><a href="#part-2-main-reading">II. Main Reading (§1–§5)</a></li>
-      <li><a href="#sec-1">§1 GLUE Leap</a></li>
-      <li><a href="#sec-2">§2 Word Order</a></li>
-      <li><a href="#sec-3">§3 BERT Recipe</a></li>
-      <li><a href="#sec-4">§4 Recipe vs. Science</a></li>
-      <li><a href="#sec-5">§5 Clever Hans</a></li>
-      <li><a href="#part-3-modern-llms">III. Modern LLMs</a></li>
-      <li><a href="#part-4-code-and-ml5">IV. Code &amp; ml5.js</a></li>
-      <li><a href="#part-5-homework-notes">V. Homework &amp; Wiki</a></li>
-      <li><a href="#part-6-manifest">VI. Colophon &amp; Files</a></li>
-    </ul>
-  </details>
-
-  <span class="kicker">NYU ITP ICM-2026-Media · Week 12 · Homework-Mimi-04 · Illustrated Reading Manifest</span>
-  <h1>Text Deconstruction, Understanding &amp; Modern LLMs</h1>
-  <p class="subtitle lang-en">
-    An uninterrupted bilingual reading edition built around this week's <strong>Main Reading Task</strong> (<em>Machines Beat Humans on a Reading Test. But Do They Understand?</em>), tracing the arc from random word scramble to Transformer attention and grounded reasoning.
-  </p>
-  <p class="subtitle lang-zh">
-    这是一份面向深度阅读的双语图解清单：以本周<strong>核心主线阅读</strong>（《机器超越人类阅读测试分数，但它们真的“懂”吗？》§1–§5 全文精读）为中心，从随机词袋打乱一路贯通到现代大语言模型、课堂代码与作业提交。
-  </p>
-
-  <ol class="manifest-guide" aria-label="Week 12 Homework Manifest">
-    <li class="manifest-stage">
-      <span class="manifest-stage-label">1. Before Reading</span>
-      <div class="manifest-stage-body">
-        <a href="#part-1-before-reading"><strong>Formulate your Word Scramble improvement theory</strong></a> — inspect <a href="https://editor.p5js.org/icm4.0/sketches/cgHx2OeKd" target="_blank" rel="noopener noreferrer">Random Word Scramble (<code>cgHx2OeKd</code>) &#8599;</a> and explain how context memory produces sensical sequences.
-        <div class="manifest-stage-links">
-          Class Text Resources: <a href="https://github.com/ITPNYU/ICM-2026-Media/blob/master/weeks/05_text.md" target="_blank" rel="noopener noreferrer"><code>05_text.md</code> &#8599;</a> ·
-          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String" target="_blank" rel="noopener noreferrer">MDN <code>String</code> &#8599;</a> ·
-          <a href="https://regex101.com/substitution" target="_blank" rel="noopener noreferrer">regex101 &#8599;</a> ·
-          <a href="https://editor.p5js.org/icm4.0/sketches/Bx95ZWp2z" target="_blank" rel="noopener noreferrer">Display Strings (<code>Bx95ZWp2z</code>) &#8599;</a> ·
-          <a href="https://drive.google.com/drive/folders/11CFgDQy2kaVU-VzTbNnmZjMqIVT1Im-m?usp=sharing" target="_blank" rel="noopener noreferrer">Text Samples Drive &#8599;</a> ·
-          <a href="https://editor.p5js.org/icm4.0/sketches/-mE9aOLiU" target="_blank" rel="noopener noreferrer">Count Words (<code>-mE9aOLiU</code>) &#8599;</a> ·
-          <a href="https://editor.p5js.org/icm4.0/sketches/gqA1THrae" target="_blank" rel="noopener noreferrer">Word Chain Markov (<code>gqA1THrae</code>) &#8599;</a>
-        </div>
-      </div>
-    </li>
-    <li class="manifest-stage">
-      <span class="manifest-stage-label is-main">2. MAIN TASK</span>
-      <div class="manifest-stage-body">
-        <a href="#part-2-main-reading"><strong>Read Quanta Essay (§1–§5) &amp; Mark 1&#10003; / 1?</strong></a> — read alongside <a href="https://www.quantamagazine.org/machines-beat-humans-on-a-reading-test-but-do-they-understand-20191017/" target="_blank" rel="noopener noreferrer">Quanta Magazine &#8599;</a> and highlight 1 thing you understand + 1 thing you don't understand in the <a href="https://docs.google.com/document/d/1WF1rGVh9t6jCggUFQTteHmirTyC9Mp_6ZT8v11VmlbI/edit?usp=sharing" target="_blank" rel="noopener noreferrer">NYU Shared Google Doc &#8599;</a> without repeating classmates, answering <em>What does it mean to understand something?</em>
-        <div class="manifest-stage-links">
-          Optional Deep Dive: <a href="https://medium.com/@b.terryjack/deep-learning-the-transformer-9ae5e9c5a190" target="_blank" rel="noopener noreferrer"><em>What is a transformer?</em> (<code>b.terryjack</code>) &#8599;</a> · <a href="#part-3-modern-llms">Modern LLM Bridge (Part III)</a>
-        </div>
-      </div>
-    </li>
-    <li class="manifest-stage">
-      <span class="manifest-stage-label">3. Watch &amp; Code</span>
-      <div class="manifest-stage-body">
-        <a href="#part-4-code-and-ml5"><strong>Teachable Machine: Image Classification &amp; <code>ml5.js</code></strong></a> — watch <a href="https://www.youtube.com/watch?v=kwcillcWOg0" target="_blank" rel="noopener noreferrer">Coding Train Video (<code>kwcillcWOg0</code>) &#8599;</a> and review async <code>model.json</code> &rarr; <code>ml5.imageClassifier()</code>.
-        <div class="manifest-stage-links">
-          Extra Exploration: <a href="https://editor.p5js.org/ml5/collections/pUzWMkdmE" target="_blank" rel="noopener noreferrer">More <code>ml5</code> Examples &#8599;</a> ·
-          <a href="https://github.com/ml5js/ml5-next-gen/blob/main/documentation.md" target="_blank" rel="noopener noreferrer"><code>ml5-next-gen</code> Documentation &#8599;</a>
-        </div>
-      </div>
-    </li>
-    <li class="manifest-stage">
-      <span class="manifest-stage-label">4. Do &amp; Submit</span>
-      <div class="manifest-stage-body">
-        <a href="#part-5-homework-notes"><strong>Worksheet, Final Project Seeds &amp; Wiki Line</strong></a> — complete the <a href="https://docs.google.com/document/d/16xsTwD2CBUP5Te9x__YleCrIHl8PmCXa/edit?usp=sharing&amp;ouid=109387785994057335338&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">NYU Worksheet &#8599;</a>, collect Final Project materials (questions, code, images, sounds, colors, text), and post <code>Your Name -- [Title](URL)</code> on the <a href="https://github.com/ITPNYU/ICM-2026-Media/wiki/Homework-Mimi-04" target="_blank" rel="noopener noreferrer">Homework-Mimi-04 Wiki &#8599;</a>.
-      </div>
-    </li>
-  </ol>
-
-  <div class="zh-note lang-zh">
-    <span class="zh-label">本周四步作业清单</span>
-    ① <strong>课前观察</strong>：查看 <code>Random Word Scramble</code> 与课堂文本处理草图，写下如何加入上下文记忆让文本变通顺；② <strong>主阅读任务（§1–§5）</strong>：精读 Quanta 原文导览并在课程共享 Google Doc 高亮 <strong>1 处看懂（✓）</strong> 与 <strong>1 处疑问（?）</strong>（不与同学重复），回答“理解究竟意味着什么”；③ <strong>观看与代码</strong>：观看 Teachable Machine 图像分类视频并熟悉 <code>ml5.js</code>；④ <strong>完成与提交</strong>：完成课堂工作表、收集期末项目素材（问题/代码/图像/声音/色彩/文本），发布博客并登记到课程 Wiki。
+<figure id="plate-scramble" class="full-plate" aria-label="Plate I: Explorable Scramble vs Markov Chain">
+  <div class="plate-header">
+    <span class="plate-kicker">Plate I · Explorable Comparison — Random Bag vs. Markov Chain</span>
+    <div class="plate-controls">
+      <select id="lab-corpus-select" aria-label="Select class text corpus" style="width:auto; padding:3px 8px; font-size:0.74rem;">
+        <option value="virgeon">virgeon.txt</option>
+        <option value="turkey">turkey.txt</option>
+        <option value="america">america.txt</option>
+        <option value="bang">bang.txt</option>
+      </select>
+      <button type="button" class="plate-btn" data-markov-order-btn="1" aria-pressed="true">1-Word Chain</button>
+      <button type="button" class="plate-btn" data-markov-order-btn="2" aria-pressed="false">2-Word Window</button>
+      <button type="button" id="lab-run-markov-btn" class="plate-btn">Resample Seed</button>
+      <input id="lab-seed-input" type="hidden" value="42">
+      <input id="lab-markov-order" type="hidden" value="1">
+    </div>
   </div>
+  <div class="stream-grid">
+    <div class="stream-panel">
+      <div class="stream-title">0-Memory Word Scramble (<code>cgHx2OeKd</code>)</div>
+      <div id="lab-scramble-out" class="stream-words"></div>
+    </div>
+    <div class="stream-panel is-accent">
+      <div class="stream-title">Seeded Markov Chain (<code>gqA1THrae</code>)</div>
+      <div id="lab-markov-out" class="stream-words"></div>
+    </div>
+  </div>
+  <div id="lab-top-words" class="plate-caption" style="margin-top:10px;"></div>
+  <figcaption class="plate-caption">
+    <strong>Plate I:</strong> Toggle between corpora and compare uniform random draws against sequences constrained to follow real adjacent transitions from the text. Powered offline by <code>Week12Core</code>.
+  </figcaption>
+</figure>
+""".strip()
+
+
+def build_plate_2_glue() -> str:
+    return """
+<figure class="full-plate" aria-label="Plate II: The 2018-2019 GLUE Benchmark Trajectory">
+  <div class="plate-header">
+    <span class="plate-kicker">Plate II (§1) · Tufte Trajectory — GLUE Reading Benchmark (2018–2019)</span>
+  </div>
+  <svg class="editorial-plate" viewBox="0 0 920 230" role="img" aria-label="GLUE Benchmark trajectory rising from 69.0 in Apr 2018 through GPT 72.8, BERT 80.5, past 87 human baseline to RoBERTa 88.5 in 2019">
+    <!-- Horizontal Reference Horizons -->
+    <line x1="72" y1="190" x2="868" y2="190" stroke="var(--hairline-strong)" stroke-width="1"/>
+    <line x1="72" y1="68" x2="868" y2="68" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="64" y="72" text-anchor="end" fill="var(--accent)" font-family="ui-monospace, Menlo, monospace" font-size="11">87</text>
+    <text x="868" y="58" text-anchor="end" fill="var(--accent)" font-family="Charter, Georgia, serif" font-size="12.5" font-style="italic">Human Reading Baseline (~87 / 100)</text>
+
+    <text x="64" y="194" text-anchor="end" fill="var(--ink-3)" font-family="ui-monospace, Menlo, monospace" font-size="11">60</text>
+    <line x1="72" y1="145" x2="868" y2="145" stroke="var(--hairline)" stroke-width="1"/>
+    <text x="64" y="149" text-anchor="end" fill="var(--ink-3)" font-family="ui-monospace, Menlo, monospace" font-size="11">70</text>
+    <line x1="72" y1="100" x2="868" y2="100" stroke="var(--hairline)" stroke-width="1"/>
+    <text x="64" y="104" text-anchor="end" fill="var(--ink-3)" font-family="ui-monospace, Menlo, monospace" font-size="11">80</text>
+
+    <!-- Data Trajectory: (120,150)=69.0 -> (275,132)=72.8 -> (490,98)=80.5 -> (685,68)=87.0 -> (830,61)=88.5 -->
+    <polyline points="120,150 275,132 490,98 685,68 830,61" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+
+    <!-- Point 1: Pre-BERT -->
+    <circle cx="120" cy="150" r="4.5" fill="var(--amber)"/>
+    <text x="120" y="138" text-anchor="middle" fill="var(--amber)" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">69.0 (D+)</text>
+    <text x="120" y="210" text-anchor="middle" fill="var(--ink-2)" font-family="ui-monospace, Menlo, monospace" font-size="10.5">Apr 2018 · Pre-BERT</text>
+
+    <!-- Point 2: GPT-1 -->
+    <circle cx="275" cy="132" r="4" fill="var(--blue)"/>
+    <text x="275" y="118" text-anchor="middle" fill="var(--blue)" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="600">72.8</text>
+    <text x="275" y="210" text-anchor="middle" fill="var(--ink-2)" font-family="ui-monospace, Menlo, monospace" font-size="10.5">Jun 2018 · GPT</text>
+
+    <!-- Point 3: BERT -->
+    <circle cx="490" cy="98" r="5" fill="var(--accent)"/>
+    <text x="490" y="84" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">80.5 (B-)</text>
+    <text x="490" y="210" text-anchor="middle" fill="var(--ink-2)" font-family="ui-monospace, Menlo, monospace" font-size="10.5">Oct 2018 · BERT</text>
+
+    <!-- Point 4: Past Human -->
+    <circle cx="685" cy="68" r="4.5" fill="var(--ink)"/>
+    <text x="685" y="210" text-anchor="middle" fill="var(--ink-2)" font-family="ui-monospace, Menlo, monospace" font-size="10.5">Early 2019 · Surpassed</text>
+
+    <!-- Point 5: RoBERTa / ALBERT -->
+    <circle cx="830" cy="61" r="5" fill="var(--amber)"/>
+    <text x="830" y="45" text-anchor="middle" fill="var(--amber)" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">88.5+</text>
+    <text x="830" y="210" text-anchor="middle" fill="var(--ink-2)" font-family="ui-monospace, Menlo, monospace" font-size="10.5">Mid 2019 · RoBERTa</text>
+
+    <!-- Callout note along steepest climb -->
+    <text x="380" y="160" text-anchor="middle" fill="var(--ink-3)" font-family="Charter, Georgia, serif" font-size="13" font-style="italic">6 months: Pretraining + Transformer + Masked LM</text>
+  </svg>
+  <figcaption class="plate-caption">
+    <strong>Plate II · Sam Bowman's GLUE Benchmark Jump:</strong> Built to show where AI failed, GLUE went from <code>69.0</code> to beating human baselines within a single year — forcing researchers to ask whether models read meaning or exploit Clever Hans cues.
+  </figcaption>
+</figure>
+""".strip()
+
+
+def build_plate_3_word_order() -> str:
+    return """
+<figure id="plate-word-order" class="full-plate" aria-label="Plate III: Explorable Syntax Attention Arcs">
+  <div class="plate-header">
+    <span class="plate-kicker">Plate III (§2) · Explorable Word-Order Attention — Tal Linzen's Minimal Pair</span>
+    <div class="plate-controls">
+      <button type="button" class="plate-btn" data-attn-sentence="a man bit the dog" aria-pressed="true">"a man bit the dog"</button>
+      <button type="button" class="plate-btn" data-attn-sentence="a dog bit the man" aria-pressed="false">"a dog bit the man"</button>
+    </div>
+  </div>
+  <svg id="svg-word-order" class="editorial-plate" viewBox="0 0 920 205" role="img" aria-label="Interactive syntax dependency arcs showing verb attention switching subject and object when word order flips">
+    <!-- Left Column: Bag of Words Static Embeddings (always identical) -->
+    <text x="8" y="24" fill="var(--ink-3)" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="0.7">PRE-2018 BAG (ORDER-BLIND)</text>
+    <circle cx="96" cy="102" r="52" fill="none" stroke="var(--hairline-strong)" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <text x="78" y="90" fill="var(--ink-2)" font-family="Charter, Georgia, serif" font-size="15">man</text>
+    <text x="112" y="102" fill="var(--ink-2)" font-family="Charter, Georgia, serif" font-size="15">dog</text>
+    <text x="86" y="126" fill="var(--ink-2)" font-family="Charter, Georgia, serif" font-size="15" font-style="italic">bit</text>
+    <text x="58" y="108" fill="var(--ink-3)" font-family="Charter, Georgia, serif" font-size="13">a</text>
+    <text x="118" y="130" fill="var(--ink-3)" font-family="Charter, Georgia, serif" font-size="13">the</text>
+    <text x="96" y="180" text-anchor="middle" fill="var(--ink-3)" font-family="ui-monospace, Menlo, monospace" font-size="10.5">Identical bag = confused</text>
+
+    <line x1="220" y1="24" x2="220" y2="188" stroke="var(--hairline)" stroke-width="1"/>
+
+    <!-- Right Column: Dynamic Syntax Attention Arcs populated by Week12Core -->
+    <text x="248" y="24" fill="var(--accent)" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="0.7">TRANSFORMER Q·K SYNTAX ARCS FROM VERB "BIT"</text>
+    <path id="arc-subj" d="M 520 140 C 520 80, 390 80, 390 140" fill="none" stroke="var(--accent)" stroke-width="3.5"/>
+    <path id="arc-obj" d="M 520 140 C 520 70, 780 70, 780 140" fill="none" stroke="var(--blue)" stroke-width="2.2"/>
+    <text id="arc-subj-label" x="455" y="72" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">subject (man): 58%</text>
+    <text id="arc-obj-label" x="650" y="60" text-anchor="middle" fill="var(--blue)" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">object (dog): 23%</text>
+
+    <text id="tok-0" x="285" y="164" text-anchor="middle" fill="var(--ink-3)" font-family="Charter, Georgia, serif" font-size="22">a</text>
+    <text id="tok-1" x="390" y="164" text-anchor="middle" fill="var(--accent)" font-family="Charter, Georgia, serif" font-size="25" font-weight="700">man</text>
+    <text id="tok-2" x="520" y="164" text-anchor="middle" fill="var(--ink)" font-family="Charter, Georgia, serif" font-size="25" font-style="italic">bit</text>
+    <text id="tok-3" x="650" y="164" text-anchor="middle" fill="var(--ink-3)" font-family="Charter, Georgia, serif" font-size="22">the</text>
+    <text id="tok-4" x="780" y="164" text-anchor="middle" fill="var(--blue)" font-family="Charter, Georgia, serif" font-size="25" font-weight="700">dog</text>
+
+    <text id="svg-attn-summary" x="530" y="192" text-anchor="middle" fill="var(--ink-2)" font-family="ui-monospace, Menlo, monospace" font-size="11.5">Subject = man · Verb = bit · Object = dog</text>
+  </svg>
+  <div id="lab-attn-note" class="plate-caption" style="color:var(--ink-2);"></div>
+  <figcaption class="plate-caption">
+    <strong>Plate III · Interactive Syntax Sensitivity:</strong> Toggle the sentence above to watch query-key weights invert agent and patient roles in real time via <code>Week12Core.computeSyntaxAttention()</code>.
+  </figcaption>
+</figure>
+""".strip()
+
+
+def build_plate_4_bert_recipe() -> str:
+    return """
+<figure class="full-plate" aria-label="Plate IV: BERT's Treelike Attention & Bidirectional Masking">
+  <div class="plate-header">
+    <span class="plate-kicker">Plate IV (§3) · BERT's Three-Part Recipe — Parallel Treelike Syntax + Both-Ways Masking</span>
+  </div>
+  <svg class="editorial-plate" viewBox="0 0 920 218" role="img" aria-label="Treelike attention arcs across a long clause above bidirectional Mad-Libs masked prediction on George Bush was born in Connecticut in 1946">
+    <!-- Top Half: Long-Distance Treelike Syntax Arcs ignoring filler words -->
+    <text x="8" y="22" fill="var(--ink-3)" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="0.8">1. TREELIKE SELF-ATTENTION LINKS DISTANT SUBJECT &amp; VERB AT ONCE</text>
+    <path d="M 118 82 C 118 34, 488 34, 488 82" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+    <path d="M 488 82 C 488 42, 742 42, 742 82" fill="none" stroke="var(--blue)" stroke-width="2"/>
+    <text x="303" y="42" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, Menlo, monospace" font-size="11">long-range subject link</text>
+    <text x="615" y="48" text-anchor="middle" fill="var(--blue)" font-family="ui-monospace, Menlo, monospace" font-size="11">object link</text>
+
+    <text x="48" y="102" fill="var(--ink-3)" font-family="Charter, Georgia, serif" font-size="18">The</text>
+    <text x="118" y="102" text-anchor="middle" fill="var(--accent)" font-family="Charter, Georgia, serif" font-size="19" font-weight="700">dog</text>
+    <text x="235" y="102" text-anchor="middle" fill="var(--ink-3)" font-family="Charter, Georgia, serif" font-size="16" font-style="italic">(which chased squirrels)</text>
+    <text x="488" y="102" text-anchor="middle" fill="var(--ink)" font-family="Charter, Georgia, serif" font-size="19" font-weight="700">chased</text>
+    <text x="612" y="102" text-anchor="middle" fill="var(--ink-3)" font-family="Charter, Georgia, serif" font-size="18">the</text>
+    <text x="742" y="102" text-anchor="middle" fill="var(--blue)" font-family="Charter, Georgia, serif" font-size="19" font-weight="700">cat</text>
+
+    <line x1="8" y1="126" x2="912" y2="126" stroke="var(--hairline)" stroke-width="1"/>
+
+    <!-- Bottom Half: Bidirectional Masked LM ("Mad-Libs") -->
+    <text x="8" y="148" fill="var(--ink-3)" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="0.8">2. BIDIRECTIONAL MASKED LANGUAGE MODEL (READS LEFT ↔ RIGHT SIMULTANEOUSLY)</text>
+
+    <text x="275" y="186" text-anchor="end" fill="var(--ink)" font-family="Charter, Georgia, serif" font-size="20">George Bush was</text>
+    <line x1="292" y1="180" x2="358" y2="180" stroke="var(--blue)" stroke-width="2"/>
+    <polyline points="352,175 359,180 352,185" fill="none" stroke="var(--blue)" stroke-width="2"/>
+
+    <line x1="376" y1="162" x2="508" y2="162" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="442" y="187" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700">[ born ]</text>
+    <line x1="376" y1="196" x2="508" y2="196" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3"/>
+
+    <line x1="592" y1="180" x2="526" y2="180" stroke="var(--blue)" stroke-width="2"/>
+    <polyline points="532,175 525,180 532,185" fill="none" stroke="var(--blue)" stroke-width="2"/>
+    <text x="608" y="186" text-anchor="start" fill="var(--ink)" font-family="Charter, Georgia, serif" font-size="20">in Connecticut in 1946.</text>
+  </svg>
+  <figcaption class="plate-caption">
+    <strong>Plate IV · Why Omer Levy Calls BERT a Recipe:</strong> Stacked self-attention resolves nested syntax directly (<em>top</em>), while bidirectional Mad-Libs masking forces both left and right phrasing cues to inform the hidden token (<em>bottom</em>).
+  </figcaption>
+</figure>
+""".strip()
+
+
+def build_plate_5_slopegraph() -> str:
+    return """
+<figure id="plate-clever-hans" class="full-plate" aria-label="Plate V: Explorable Tufte Slopegraph of Scrubbing Spurious 'not' Cues">
+  <div class="plate-header">
+    <span class="plate-kicker">Plate V (§4–§5) · Explorable Tufte Slopegraph — Scrubbing Spurious <code>"not"</code> Cues</span>
+    <div class="scrubber-row">
+      <label for="lab-cue-slider">Scrub Spurious Cues: <strong id="lab-cue-pct" class="metric" style="color:var(--amber);">100%</strong></label>
+      <input id="lab-cue-slider" type="range" min="0" max="100" value="100" aria-label="Percentage of spurious not cues removed">
+    </div>
+  </div>
+  <svg id="svg-slopegraph" class="editorial-plate" viewBox="0 0 920 245" role="img" aria-label="Paired slopegraph comparing untrained human score 80 against BERT score collapsing from 77 to 53 when accidental not cues are scrubbed">
+    <!-- Left Axis (With Cues Intact) & Right Axis (After Scrubbing) -->
+    <line x1="250" y1="36" x2="250" y2="210" stroke="var(--hairline-strong)" stroke-width="1"/>
+    <line x1="650" y1="36" x2="650" y2="210" stroke="var(--hairline-strong)" stroke-width="1"/>
+
+    <text x="250" y="22" text-anchor="middle" fill="var(--ink-2)" font-family="ui-monospace, Menlo, monospace" font-size="11.5">WITH "NOT" CUE INTACT</text>
+    <text x="650" y="22" text-anchor="middle" fill="var(--ink-2)" font-family="ui-monospace, Menlo, monospace" font-size="11.5" id="slope-right-axis">100% CUES SCRUBBED</text>
+
+    <!-- 50% Chance Baseline Horizon (y = 200 -> 50%, y = 50 -> 80%: scale = 5px per point) -->
+    <line x1="170" y1="200" x2="750" y2="200" stroke="var(--hairline-strong)" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="760" y="204" fill="var(--ink-3)" font-family="ui-monospace, Menlo, monospace" font-size="11">50 · Random Coin Flip</text>
+
+    <!-- 61% "not" cue-only heuristic mark (61 -> y = 200 - 11*5 = 145) -->
+    <line x1="220" y1="145" x2="250" y2="145" stroke="var(--blue)" stroke-width="1.5"/>
+    <circle cx="250" cy="145" r="3.5" fill="var(--blue)"/>
+    <text x="212" y="149" text-anchor="end" fill="var(--blue)" font-family="ui-monospace, Menlo, monospace" font-size="11.5">61 · Matching "not" alone</text>
+
+    <!-- Human Line: 80 -> 80 (y = 50) -->
+    <line x1="250" y1="50" x2="650" y2="50" stroke="var(--accent)" stroke-width="2.2"/>
+    <circle cx="250" cy="50" r="4.5" fill="var(--accent)"/>
+    <circle cx="650" cy="50" r="4.5" fill="var(--accent)"/>
+    <text x="236" y="54" text-anchor="end" fill="var(--accent)" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">80 · Human Baseline</text>
+    <text x="664" y="54" fill="var(--accent)" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">80 · Human Unaffected</text>
+
+    <!-- BERT Dynamic Line: 77 (y = 65) -> rightScore (100% scrub => 53, y = 185) -->
+    <line id="slope-bert-line" x1="250" y1="65" x2="650" y2="185" stroke="var(--amber)" stroke-width="3.2"/>
+    <circle cx="250" cy="65" r="5" fill="var(--amber)"/>
+    <circle id="slope-bert-dot" cx="650" cy="185" r="5.5" fill="var(--amber)"/>
+    <text x="236" y="72" text-anchor="end" fill="var(--amber)" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">77 · Fine-Tuned BERT</text>
+    <text id="slope-bert-right-label" x="664" y="189" fill="var(--amber)" font-family="ui-monospace, Menlo, monospace" font-size="13.5" font-weight="700">53.0 · BERT (-24.0)</text>
+
+    <text id="slope-callout" x="450" y="176" text-anchor="middle" fill="var(--amber)" font-family="Charter, Georgia, serif" font-size="13.5" font-style="italic">Clever Hans Drop: -24.0 pts to coin-flip chance</text>
+  </svg>
+  <figcaption class="plate-caption">
+    <strong>Plate V · Interactive Adversarial Filter:</strong> Slide from <code>0%</code> (<em>spurious cues intact</em>) to <code>100%</code> (<em>cues scrubbed</em>) to watch BERT drop 24 points while human comprehension remains flat — illustrating why Tal Linzen's <strong>HANS</strong> and Yejin Choi's adversarial filtering matter.
+  </figcaption>
+</figure>
+""".strip()
+
+
+def build_plate_6_modern_llm() -> str:
+    return """
+<figure id="plate-llm" class="full-plate" aria-label="Plate VI: Explorable Modern LLM Pipeline">
+  <div class="plate-header">
+    <span class="plate-kicker">Plate VI (Part III) · From Week 12 Text to Modern LLMs (GPT · Claude · Gemini)</span>
+    <div class="plate-controls">
+      <button type="button" class="plate-btn" data-bpe-preset="strawberry">strawberry</button>
+      <button type="button" class="plate-btn" data-bpe-preset="understanding">understanding</button>
+      <button type="button" class="plate-btn" data-bpe-preset="transformers">transformers</button>
+      <button type="button" class="plate-btn" data-bpe-preset="hallucination">hallucination</button>
+    </div>
+  </div>
+
+  <!-- Live Interactive BPE Slicer -->
+  <div style="margin-bottom:18px;">
+    <div class="scrubber-row" style="margin-bottom:8px;">
+      <label for="lab-bpe-input">1. Interactive BPE Tokenizer:</label>
+      <input id="lab-bpe-input" type="text" value="strawberry" style="width:220px; padding:3px 8px; font-family:ui-monospace, Menlo, monospace; font-size:0.84rem;">
+      <span id="lab-bpe-summary" class="metric" style="color:var(--ink-2);"></span>
+    </div>
+    <div id="lab-bpe-tokens" class="token-strip"></div>
+  </div>
+
+  <svg class="editorial-plate" viewBox="0 0 920 226" role="img" aria-label="Modern LLM transformation across Vector Parallelogram geometry, Encoder vs Decoder attention masks, and Pretraining SFT RLHF grounding">
+    <line x1="290" y1="16" x2="290" y2="210" stroke="var(--hairline)" stroke-width="1"/>
+    <line x1="628" y1="16" x2="628" y2="210" stroke="var(--hairline)" stroke-width="1"/>
+
+    <!-- Panel A: Embedding Vector Parallelogram -->
+    <text x="6" y="22" fill="var(--ink-3)" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="0.8">2. EMBEDDINGS AS GEOMETRY</text>
+    <line x1="46" y1="146" x2="128" y2="72" stroke="var(--blue)" stroke-width="2"/>
+    <polyline points="120,73 128,72 126,80" fill="none" stroke="var(--blue)" stroke-width="2"/>
+    <line x1="128" y1="166" x2="210" y2="92" stroke="var(--accent)" stroke-width="2"/>
+    <polyline points="202,93 210,92 208,100" fill="none" stroke="var(--accent)" stroke-width="2"/>
+    <line x1="46" y1="146" x2="128" y2="166" stroke="var(--hairline-strong)" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <line x1="128" y1="72" x2="210" y2="92" stroke="var(--hairline-strong)" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+    <circle cx="46" cy="146" r="3.5" fill="var(--blue)"/>
+    <text x="38" y="164" fill="var(--ink-2)" font-family="Charter, Georgia, serif" font-size="14">man</text>
+    <circle cx="128" cy="72" r="3.5" fill="var(--blue)"/>
+    <text x="128" y="58" text-anchor="middle" fill="var(--blue)" font-family="Charter, Georgia, serif" font-size="15" font-weight="700">king</text>
+    <circle cx="128" cy="166" r="3.5" fill="var(--accent)"/>
+    <text x="134" y="184" fill="var(--ink-2)" font-family="Charter, Georgia, serif" font-size="14">woman</text>
+    <circle cx="210" cy="92" r="4" fill="var(--accent)"/>
+    <text x="218" y="84" fill="var(--accent)" font-family="Charter, Georgia, serif" font-size="15" font-weight="700">queen</text>
+    <text x="140" y="212" text-anchor="middle" fill="var(--ink-3)" font-family="ui-monospace, Menlo, monospace" font-size="10.5">king − man + woman ≈ queen</text>
+
+    <!-- Panel B: Encoder (Full Bidirectional Grid) vs Decoder (Lower-Triangular Causal Mask) -->
+    <text x="314" y="22" fill="var(--ink-3)" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="0.8">3. ENCODER vs. DECODER ATTENTION MASK</text>
+    <!-- 4x4 Encoder -->
+    <text x="378" y="48" text-anchor="middle" fill="var(--blue)" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">BERT (Left ↔ Right)</text>
+    <g transform="translate(334,62)">
+      <rect x="0" y="0" width="20" height="20" fill="var(--blue)" opacity="0.72"/><rect x="22" y="0" width="20" height="20" fill="var(--blue)" opacity="0.45"/><rect x="44" y="0" width="20" height="20" fill="var(--blue)" opacity="0.72"/><rect x="66" y="0" width="20" height="20" fill="var(--blue)" opacity="0.35"/>
+      <rect x="0" y="22" width="20" height="20" fill="var(--blue)" opacity="0.45"/><rect x="22" y="22" width="20" height="20" fill="var(--blue)" opacity="0.72"/><rect x="44" y="22" width="20" height="20" fill="var(--blue)" opacity="0.55"/><rect x="66" y="22" width="20" height="20" fill="var(--blue)" opacity="0.65"/>
+      <rect x="0" y="44" width="20" height="20" fill="var(--blue)" opacity="0.72"/><rect x="22" y="44" width="20" height="20" fill="var(--blue)" opacity="0.55"/><rect x="44" y="44" width="20" height="20" fill="var(--blue)" opacity="0.72"/><rect x="66" y="44" width="20" height="20" fill="var(--blue)" opacity="0.45"/>
+      <rect x="0" y="66" width="20" height="20" fill="var(--blue)" opacity="0.35"/><rect x="22" y="66" width="20" height="20" fill="var(--blue)" opacity="0.65"/><rect x="44" y="66" width="20" height="20" fill="var(--blue)" opacity="0.45"/><rect x="66" y="66" width="20" height="20" fill="var(--blue)" opacity="0.72"/>
+    </g>
+    <text x="378" y="170" text-anchor="middle" fill="var(--ink-3)" font-family="sans-serif" font-size="11">All tokens see</text>
+    <text x="378" y="185" text-anchor="middle" fill="var(--ink-3)" font-family="sans-serif" font-size="11">full sentence</text>
+
+    <!-- 4x4 Causal Decoder -->
+    <text x="536" y="48" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">GPT/Claude (Causal)</text>
+    <g transform="translate(492,62)">
+      <rect x="0" y="0" width="20" height="20" fill="var(--accent)" opacity="0.78"/><rect x="22" y="0" width="20" height="20" fill="var(--wash)"/><rect x="44" y="0" width="20" height="20" fill="var(--wash)"/><rect x="66" y="0" width="20" height="20" fill="var(--wash)"/>
+      <rect x="0" y="22" width="20" height="20" fill="var(--accent)" opacity="0.55"/><rect x="22" y="22" width="20" height="20" fill="var(--accent)" opacity="0.78"/><rect x="44" y="22" width="20" height="20" fill="var(--wash)"/><rect x="66" y="22" width="20" height="20" fill="var(--wash)"/>
+      <rect x="0" y="44" width="20" height="20" fill="var(--accent)" opacity="0.45"/><rect x="22" y="44" width="20" height="20" fill="var(--accent)" opacity="0.60"/><rect x="44" y="44" width="20" height="20" fill="var(--accent)" opacity="0.78"/><rect x="66" y="44" width="20" height="20" fill="var(--wash)"/>
+      <rect x="0" y="66" width="20" height="20" fill="var(--accent)" opacity="0.70"/><rect x="22" y="66" width="20" height="20" fill="var(--accent)" opacity="0.50"/><rect x="44" y="66" width="20" height="20" fill="var(--accent)" opacity="0.62"/><rect x="66" y="66" width="20" height="20" fill="var(--accent)" opacity="0.78"/>
+    </g>
+    <text x="536" y="170" text-anchor="middle" fill="var(--ink-3)" font-family="sans-serif" font-size="11">Masks future;</text>
+    <text x="536" y="185" text-anchor="middle" fill="var(--ink-3)" font-family="sans-serif" font-size="11">writes Left → Right</text>
+
+    <!-- Panel C: Pretraining -> SFT -> RLHF -> Grounding Horizon -->
+    <text x="652" y="22" fill="var(--ink-3)" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="0.8">4. TRAINING &amp; GROUNDING</text>
+    <line x1="670" y1="54" x2="670" y2="196" stroke="var(--hairline-strong)" stroke-width="1.4"/>
+    <circle cx="670" cy="64" r="4.5" fill="var(--blue)"/>
+    <text x="684" y="68" fill="var(--ink)" font-family="Charter, Georgia, serif" font-size="14" font-weight="700">Pretraining (10¹³ tokens)</text>
+    <text x="684" y="84" fill="var(--ink-3)" font-family="sans-serif" font-size="11.5">Induces syntax &amp; knowledge via next token</text>
+
+    <circle cx="670" cy="112" r="4.5" fill="var(--accent)"/>
+    <text x="684" y="116" fill="var(--ink)" font-family="Charter, Georgia, serif" font-size="14" font-weight="700">Post-Training (SFT + RLHF)</text>
+    <text x="684" y="132" fill="var(--ink-3)" font-family="sans-serif" font-size="11.5">Shapes helpfulness &amp; step-by-step form</text>
+
+    <circle cx="670" cy="162" r="4.5" fill="var(--amber)"/>
+    <text x="684" y="166" fill="var(--amber)" font-family="Charter, Georgia, serif" font-size="14" font-weight="700">Tool Grounding (Truth Check)</text>
+    <text x="684" y="182" fill="var(--ink-3)" font-family="sans-serif" font-size="11.5">Resists hallucination &amp; sycophancy bias</text>
+  </svg>
+  <figcaption class="plate-caption">
+    <strong>Plate VI · Continuous Bridge to Frontier Models:</strong> Type above to inspect BPE chunking (<em>explaining why LLMs stumble when counting letters inside <code>"strawberry"</code></em>), compare bidirectional vs. causal attention masks, and trace post-training alignment.
+  </figcaption>
+</figure>
+""".strip()
+
+
+def build_plate_7_ml5_timeline() -> str:
+    return """
+<figure class="full-plate" aria-label="Plate VII: Asynchronous p5.js 2.x and ml5.js 1.x Lifecycle">
+  <div class="plate-header">
+    <span class="plate-kicker">Plate VII (Part IV) · <code>p5.js 2.x</code> + <code>ml5.js 1.x</code> Asynchronous Lifecycle</span>
+  </div>
+  <svg class="editorial-plate" viewBox="0 0 920 128" role="img" aria-label="Async lifecycle ribbon: Export Teachable Machine model.json, await ml5.imageClassifier in async setup, stream camera frames via classifyStart, render top label">
+    <line x1="60" y1="62" x2="860" y2="62" stroke="var(--hairline-strong)" stroke-width="1.5"/>
+
+    <circle cx="96" cy="62" r="6" fill="var(--blue)"/>
+    <text x="96" y="38" text-anchor="middle" fill="var(--blue)" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">1. model.json</text>
+    <text x="96" y="88" text-anchor="middle" fill="var(--ink-2)" font-family="sans-serif" font-size="11.5">Teachable Machine export</text>
+
+    <circle cx="348" cy="62" r="6" fill="var(--accent)"/>
+    <text x="348" y="38" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">2. async setup()</text>
+    <text x="348" y="88" text-anchor="middle" fill="var(--ink-2)" font-family="ui-monospace, Menlo, monospace" font-size="11">await ml5.imageClassifier(url)</text>
+
+    <circle cx="624" cy="62" r="6" fill="var(--amber)"/>
+    <text x="624" y="38" text-anchor="middle" fill="var(--amber)" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">3. classifyStart(video)</text>
+    <text x="624" y="88" text-anchor="middle" fill="var(--ink-2)" font-family="sans-serif" font-size="11.5">Streams frames into gotResult()</text>
+
+    <circle cx="842" cy="62" r="5" fill="var(--ink)"/>
+    <text x="842" y="38" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">4. results[0].label</text>
+    <text x="842" y="88" text-anchor="middle" fill="var(--ink-2)" font-family="sans-serif" font-size="11.5">Confidence + canvas output</text>
+  </svg>
+  <figcaption class="plate-caption">
+    <strong>Plate VII:</strong> In modern <code>p5.js 2.x</code>, replace legacy <code>preload()</code> with <code>await</code> inside <code>async setup()</code> so models finish loading before canvas frames stream to <code>classifyStart()</code>.
+  </figcaption>
+</figure>
+""".strip()
+
+
+def build_masthead() -> str:
+    return """
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-left">
+      <a href="#top" class="masthead-mark">WEEK 12</a>
+      <nav class="masthead-jumps" aria-label="Jump to reading sections">
+        <a href="#part-2-main-reading">Reading (§1–§5)</a>
+        <a href="#part-3-modern-llms">Modern LLMs</a>
+        <a href="#part-4-code-and-ml5">Code &amp; ml5</a>
+        <a href="#part-5-homework-notes">Homework</a>
+      </nav>
+    </div>
+    <div class="masthead-controls">
+      <div class="pill-switch" role="group" aria-label="Language reading mode">
+        <button type="button" class="pill-btn" data-lang-btn="both" aria-pressed="true">Parallel</button>
+        <button type="button" class="pill-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        <button type="button" class="pill-btn" data-lang-btn="zh" aria-pressed="false">中文</button>
+      </div>
+      <div class="pill-switch" role="group" aria-label="Surface theme">
+        <button type="button" class="pill-btn" data-theme-btn="dark" aria-pressed="true">Darkroom</button>
+        <button type="button" class="pill-btn" data-theme-btn="paper" aria-pressed="false">Paper</button>
+      </div>
+    </div>
+  </div>
+  <div class="read-progress-track" aria-hidden="true"><div id="read-progress-bar" class="read-progress-bar"></div></div>
 </header>
 """.strip()
 
 
-def build_part_1_before_reading(uris: dict[str, str]) -> str:
+def build_opening_spread() -> str:
     return f"""
-<section id="part-1-before-reading" class="doc-part">
-  <span class="part-tag">Part I · Before Reading (~5 min)</span>
-  <h2>From Random Word Scramble to Sequence Memory</h2>
+<section id="top" class="tufte-row">
+  <div class="prose-col">
+    <span class="eyebrow">NYU ITP ICM-2026-Media · Week 12 · Homework-Mimi-04</span>
+    <h1>Do Machines Understand Language?</h1>
+    <p class="deck en-main-prose">
+      From Mimi Yin's <em>Random Word Scramble</em> to the <em>Quanta Magazine</em> reading test investigation and frontier language models — a single-file explorable reading manifest designed for calm comprehension.
+    </p>
+    <p class="deck zh-main-prose">
+      从课堂“随机打乱单词”算法，深入本周《科学美国人 / Quanta》主阅读作业（“机器考得过人类，但算真懂了吗？”）与现代大语言模型原理——一份无仪表盘干扰的双语图解阅读手稿。
+    </p>
 
-  <p class="lang-en">
-    Before opening the reading, spend a few minutes with Mimi's <a href="https://editor.p5js.org/icm4.0/sketches/cgHx2OeKd" target="_blank" rel="noopener noreferrer">Random Word Scramble (<code>cgHx2OeKd</code>) &#8599;</a>. Splitting a passage with <code>splitTokens()</code> drops punctuation and pours every word into an unordered jar. Drawing uniformly from that jar generates grammatical nonsense for a simple reason: every pick has <strong>zero memory</strong> of the word before it.
-  </p>
-  <p class="lang-en">
-    The most direct upgrade is a <strong>1-word Markov chain</strong> (seen in <a href="https://editor.p5js.org/icm4.0/sketches/gqA1THrae" target="_blank" rel="noopener noreferrer">Word Chain <code>gqA1THrae</code> &#8599;</a>): instead of choosing from the whole vocabulary, build a lookup table of words that actually follow each token in the source text, then sample only among observed neighbors. Expanding to a <strong>2-word window</strong> and respecting periods as clause boundaries yields smoother sentences; later in Part II and III, <strong>Transformer self-attention</strong> extends that memory across entire paragraphs so verbs stay anchored to their subjects and objects.
-  </p>
-
-  <div class="zh-note lang-zh">
-    <span class="zh-label">中文导读 · 课前假设</span>
-    精读前先观察 Mimi 的 <code>Random Word Scramble</code>（<code>cgHx2OeKd</code>）：它用 <code>splitTokens()</code> 把文本拆成无序词袋并等概率抽取，每次选词对前文拥有<strong>零记忆</strong>，所以只能拼出词句碎片。最直接的算法改进是<strong>一阶马尔可夫链</strong>（统计每个词在原文里真正紧跟过哪些后续词，只从真实邻居中抽样），再扩展到<strong>双词窗口与标点边界</strong>。后面的精读会进一步说明：现代 Transformer 如何把这种局部记忆扩展为覆盖整句话的全局语法关联。
+    <table class="manifest-index" aria-label="Week 12 Homework Manifest">
+      <thead>
+        <tr><th>Step</th><th>Homework Task &amp; Primary Destination</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="step-num">01 · Before Read</td>
+          <td><a href="#part-1-before-reading">Formulate Word Scramble Improvement Theory</a> — inspect <a href="https://editor.p5js.org/icm4.0/sketches/cgHx2OeKd" target="_blank" rel="noopener noreferrer"><code>cgHx2OeKd</code> ↗</a> and see why 0-memory picking fails.</td>
+        </tr>
+        <tr>
+          <td class="step-num">02 · Main Task</td>
+          <td><a href="#part-2-main-reading"><strong>Full Reading (§1–§5):</strong> <em>Machines Beat Humans on a Reading Test</em></a> (<a href="https://docs.google.com/document/d/1WF1rGVh9t6jCggUFQTteHmirTyC9Mp_6ZT8v11VmlbI/edit?usp=sharing" target="_blank" rel="noopener noreferrer">NYU Google Doc ↗</a>) — mark <strong>1 ✓</strong> understand, <strong>1 ?</strong> unclear, and define understanding.</td>
+        </tr>
+        <tr>
+          <td class="step-num">03 · Watch &amp; Code</td>
+          <td><a href="#part-4-code-and-ml5">Watch Coding Train Teachable Machine (<code>kwcillcWOg0</code>)</a> &amp; review p5 text sketches.</td>
+        </tr>
+        <tr>
+          <td class="step-num">04 · Do &amp; Submit</td>
+          <td><a href="#part-5-homework-notes">NYU Worksheet + Final Project Seeds + Wiki Link</a> (<code>Name -- [Title](URL)</code> on <a href="https://github.com/ITPNYU/ICM-2026-Media/wiki/Homework-Mimi-04" target="_blank" rel="noopener noreferrer">Wiki ↗</a>).</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 
-  <figure class="editorial-figure">
-    <img src="{uris['week12-big-idea']}" alt="Week 12 Core Synthesis Map: Word Jar vs Markov Web vs Clever Hans">
-    <figcaption>Figure 1 · Breaking text into an unordered jar erases syntax; Markov pairs restore local flow, while Transformer attention links subjects, verbs, and objects.</figcaption>
-  </figure>
+  <div class="margin-col">
+    <p class="sidenote zh-sidenote">
+      <span class="zh-tag">双语阅读手稿</span>右栏随正文段落实时对照中文导读、研究者背景与冷知识；顶部可随时切换 <code>Parallel</code> / <code>EN</code> / <code>中文</code> 或 <code>Darkroom</code> / <code>Paper</code> 纸感阅读模式。
+    </p>
+    <p class="sidenote">
+      <span class="sidenote-num">¹</span> Click any key paragraph inside <strong>§1–§5</strong> to mark <code>✓</code> (understood) or <code>?</code> (open question) — your selection automatically populates the <a href="#part-5-homework-notes">Homework Exporter</a> below.
+    </p>
+  </div>
 
-  <details class="appendix-lab">
-    <summary>Appendix A · Interactive Micro-Lab: Compare Random Scramble vs. Markov Chain on Class Text</summary>
-    <div class="lab-body">
-      <div class="lab-controls">
-        <label class="lab-field">Corpus
-          <select id="lab-corpus-select">
-            <option value="virgeon">virgeon.txt</option>
-            <option value="turkey">turkey.txt</option>
-            <option value="america">america.txt</option>
-            <option value="bang">bang.txt</option>
-          </select>
-        </label>
-        <label class="lab-field">Order
-          <select id="lab-markov-order">
-            <option value="1">1-Word Markov</option>
-            <option value="2">2-Word Window</option>
-          </select>
-        </label>
-        <label class="lab-field">Seed
-          <input id="lab-seed-input" type="number" value="42" min="1" max="9999">
-        </label>
-        <button type="button" id="lab-run-markov-btn" class="btn btn-primary">Regenerate</button>
-      </div>
-      <div class="notes-grid">
-        <div>
-          <strong style="font-size:0.84rem;">Random Word Scramble (0 memory)</strong>
-          <div id="lab-scramble-out" class="mono-out" style="margin-top:4px;"></div>
-        </div>
-        <div>
-          <strong style="font-size:0.84rem;">Seeded Markov Chain</strong>
-          <div id="lab-markov-out" class="mono-out" style="margin-top:4px;"></div>
-        </div>
-      </div>
-      <div id="lab-top-words" style="font-size:0.82rem; color:var(--ink-muted); margin-top:6px;"></div>
-    </div>
-  </details>
+  {build_plate_0_hero()}
 </section>
 """.strip()
 
 
-def build_part_2_main_reading(uris: dict[str, str]) -> str:
+def build_part_1_before_reading() -> str:
     return f"""
-<section id="part-2-main-reading" class="doc-part">
-  <span class="part-tag">Part II · MAIN HOMEWORK TASK (~20 min)</span>
-  <h2>Machines Beat Humans on a Reading Test. But Do They Understand? (§1–§5)</h2>
-  <p class="lang-en">
-    Read sections <strong>§1–§5</strong> calmly from top to bottom alongside the <a href="https://www.quantamagazine.org/machines-beat-humans-on-a-reading-test-but-do-they-understand-20191017/" target="_blank" rel="noopener noreferrer">Quanta Magazine Essay &#8599;</a>, then highlight one passage you genuinely understand (<strong>&#10003;</strong>) and one open question (<strong>?</strong>) in the <a href="https://docs.google.com/document/d/1WF1rGVh9t6jCggUFQTteHmirTyC9Mp_6ZT8v11VmlbI/edit?usp=sharing" target="_blank" rel="noopener noreferrer">NYU Shared Google Doc &#8599;</a> without duplicating classmates.
-  </p>
-  <div class="zh-note lang-zh">
-    <span class="zh-label">本周核心主线任务</span>
-    依次读完下方 <strong>§1 至 §5</strong> 原创双语精读导览（配合 Quanta 原文与课程共享 Google Doc），选出 <strong>1 处真正看懂的要点（✓）</strong> 与 <strong>1 处仍有疑问之处（?）</strong>，并在文末思考题中回答“什么才算真正的理解”。
+<section id="part-1-before-reading" class="tufte-row">
+  <div class="prose-col">
+    <span class="part-numeral">Part I · Before Reading (~5 min)</span>
+    <h2>From Bag-of-Words Scramble to Sequence Memory</h2>
+    <div class="en-main-prose">
+      <p>
+        Before opening the essay, examine <a href="https://editor.p5js.org/icm4.0/sketches/cgHx2OeKd" target="_blank" rel="noopener noreferrer">Random Word Scramble (<code>cgHx2OeKd</code>) ↗</a>. Its tokenization step breaks an input text at whitespace and strips punctuation into a flat array of words, then calls <code>random(words)</code> repeatedly. Every word has an equal, context-free chance of appearing after any other word — producing charming surrealist soup rather than grammar.
+      </p>
+      <p>
+        How do we nudge those generated strings toward <em>"sensical"</em> English? The immediate algorithmic leap (<a href="https://editor.p5js.org/icm4.0/sketches/gqA1THrae" target="_blank" rel="noopener noreferrer"><code>gqA1THrae</code> ↗</a>) is keeping a <strong>transition table</strong>: instead of one global word jar, build one lookup list per unique word storing only words that actually followed it in the corpus (a <strong>Markov chain</strong>). Expanding memory to the previous 2 words keeps multi-word idioms intact, while <strong>self-attention</strong> leaps ahead by tracking syntactic roles across an entire sentence.
+      </p>
+    </div>
+    <div class="zh-main-prose">
+      <p>
+        在打开精读长文前，先仔细看课堂的 <code>Random Word Scramble</code> 代码：它先用空格切词、剥掉标点，把整篇文章揉进同一个乱序数组里，然后靠 <code>random(words)</code> 每次毫无记忆地盲抽。既然“完全没有上文记忆”，写出来的句子必然支离破碎。
+      </p>
+      <p>
+        要让生成的词串开始“像人话”，最核心的改进假说就是<strong>引入马尔可夫转移链（<code>word_chain</code>）</strong>：为每个出现过的词记录“原文紧跟在它后面的真实候选词”。哪怕只往前看 1 到 2 个词并保留句号边界，语法连贯度就会立刻提升——而这正是大语言模型“预测下一个词”的思想源头。
+      </p>
+    </div>
+  </div>
+  <div class="margin-col">
+    <p class="sidenote zh-sidenote">
+      <span class="zh-tag">I · 课前算法假设</span><code>Random Word Scramble</code> 相当于“零记忆词袋”。改成 <strong>Markov 链</strong>（跟踪紧邻后继词）和 <strong>双词窗口</strong> 后，词语衔接自然很多；现代 Transformer 更进一步，在整句话范围内对齐主谓宾关系。
+    </p>
+    <p class="sidenote fact-sidenote">
+      <span class="fact-tag">1913 Origin</span> Andrey Markov invented Markov chains in 1913 by tallying vowel-to-consonant transitions across 20,000 letters of Pushkin's <em>Eugene Onegin</em> by hand.
+    </p>
+  </div>
+
+  {build_plate_1_scramble()}
+</section>
+""".strip()
+
+
+def build_part_2_main_reading() -> str:
+    return f"""
+<section id="part-2-main-reading" class="tufte-row">
+  <div class="prose-col">
+    <span class="part-numeral">Part II · Main Homework Task (~20 min)</span>
+    <h2>Machines Beat Humans on a Reading Test. But Do They Understand?</h2>
+    <p class="en-main-prose" style="color:var(--ink-2);">
+      Complete illustrated guide through sections <strong>§1–§5</strong> alongside the <a href="https://www.quantamagazine.org/machines-beat-humans-on-a-reading-test-but-do-they-understand-20191017/" target="_blank" rel="noopener noreferrer">Official Quanta Essay ↗</a> and <a href="https://docs.google.com/document/d/1WF1rGVh9t6jCggUFQTteHmirTyC9Mp_6ZT8v11VmlbI/edit?usp=sharing" target="_blank" rel="noopener noreferrer">NYU Shared Google Doc ↗</a>. Click any paragraph below to mark your <strong>1 ✓</strong> or <strong>1 ?</strong>.
+    </p>
+    <p class="zh-main-prose" style="color:var(--ink-2);">
+      与 <a href="https://www.quantamagazine.org/machines-beat-humans-on-a-reading-test-but-do-they-understand-20191017/" target="_blank" rel="noopener noreferrer">Quanta 原文 ↗</a> 及 <a href="https://docs.google.com/document/d/1WF1rGVh9t6jCggUFQTteHmirTyC9Mp_6ZT8v11VmlbI/edit?usp=sharing" target="_blank" rel="noopener noreferrer">NYU 共享文档 ↗</a> 配套精读。点击任意核心段落即可轻标 <code>✓</code>（看懂处）或 <code>?</code>（疑问点），自动同步到底部作业生成表。
+    </p>
+  </div>
+  <div class="margin-col">
+    <p class="sidenote">
+      <span class="sidenote-num">†</span> <strong>Rule check:</strong> Read classmates' highlights in the Google Doc first so you highlight one genuinely distinct insight (✓) and one genuine question (?).
+    </p>
   </div>
 
   <!-- §1 -->
-  <article id="sec-1" class="reading-section">
-    <span class="section-meta">Section §1 · ~4 min read</span>
+  <article id="sec-1" class="reading-sec prose-col">
     <h3>§1 · Introduction — The GLUE Benchmark Leap</h3>
-    <p class="lang-en">
-      In early 2018, NYU computational linguist <strong>Sam Bowman</strong> and collaborators introduced <strong>GLUE</strong> (<em>General Language Understanding Evaluation</em>), a nine-task English reading-comprehension benchmark built specifically to expose how shallow neural language systems still were. Early top models scored at most <span class="metric">69.0 / 100</span> — roughly a mediocre D+ grade — seeming to confirm that genuine reading comprehension remained years out of reach.
-    </p>
-    <p class="lang-en">
-      Six months later, the floor shifted. Google released <strong>BERT</strong> in October 2018, driving GLUE accuracy straight up to <span class="metric">80.5</span> (a solid B-). When researchers measured human performance baselines on the suite in 2019 (around <span class="metric">87</span>), tuned BERT variants quickly surpassed everyday human readers on the public leaderboard.
-    </p>
-    <p class="lang-en">
-      Rather than celebrating solved language understanding, linguists grew uneasy. Beating a flagship comprehension test inside twelve months recalled <strong>Clever Hans</strong>, the early-1900s Berlin horse that appeared to solve arithmetic until psychologist Oskar Pfungst put blinders on the horse and watched its talent vanish — proving Hans was reading tiny involuntary posture cues from human trainers. Had neural models grasped meaning, or merely detected subtle statistical leaks inside benchmark questions?
-    </p>
-    <div class="zh-note lang-zh">
-      <span class="zh-label">§1 中文精读</span>
-      2018 年初纽约大学语言学家 Sam Bowman 团队推出 9 项英语阅读推理基准 <strong>GLUE</strong>，本意是揭示神经网络离“读懂人类语言”还差得很远（早期最强模型仅得 <strong>69.0 / D+</strong>）。然而同年 10 月谷歌发布 <strong>BERT</strong> 后分数跃升至 <strong>80.5</strong>，并在 2019 年迅速反超约 <strong>87 分</strong>的人类基准。学界并未盲目欢呼，反而立刻想起 20 世纪初柏林那匹“<strong>聪明汉斯</strong>”马——心理学家 Oskar Pfungst 给它戴上眼罩后，它的“算术天赋”瞬间归零，证明它只是在偷看提问者的微表情。今天的 AI 同样面临这个灵魂追问：高分究竟源于理解，还是考题漏洞？
+    <div class="en-main-prose">
+      <p class="markable-p" data-sec="sec-1" tabindex="0">
+        In 2018, NYU linguist <strong>Sam Bowman</strong> and collaborators introduced <span role="button" tabindex="0" class="term-trigger" data-term="glue">GLUE</span> — a suite of nine diverse English reading tests built specifically to expose how brittle statistical machines remained at comprehension. At launch, leading neural systems scored no higher than <strong>69.0 / 100</strong> (a rough D+ grade), confirming researchers' suspicion that algorithms still failed real reading.
+      </p>
+      <p class="markable-p" data-sec="sec-1" tabindex="0">
+        Yet within six months, Google released <span role="button" tabindex="0" class="term-trigger" data-term="bert">BERT</span>, shooting top performance to <strong>80.5</strong>. When teams added human baselines in 2019 (hovering around <strong>87</strong>), improved BERT descendants rapidly overtook humans on the public leaderboard. Rather than declaring reading solved, scientists invoked <span role="button" tabindex="0" class="term-trigger" data-term="clever-hans">Clever Hans</span> — the early-1900s Berlin horse that seemed to solve math while secretly reading involuntary trainer cues. Were networks truly comprehending sentences, or gaming accidental hints in the test?
+      </p>
     </div>
-
-    <figure class="editorial-figure">
-      <img src="{uris['sec1-glue-leap-chart']}" alt="§1 GLUE Benchmark Jump Chart from 69.0 to 80.5 to 87+">
-      <figcaption>Figure 2 (§1) · GLUE surged from 69.0 to past the ~87 human baseline within one year, sparking the Clever Hans debate.</figcaption>
-    </figure>
-
-    <div class="key-terms">
-      <p class="key-terms-title">Key Terms · §1 核心概念</p>
-      <dl>
-        <div class="key-terms-row"><dt>GLUE</dt><dd>9-task English reading-comprehension suite created by Sam Bowman (2018) to stress-test implication, contradiction, and grammar consistency. / 九项英语阅读理解综合基准。</dd></div>
-        <div class="key-terms-row"><dt>BERT</dt><dd>Google's 2018 bidirectional Transformer encoder that lifted GLUE from 69.0 to 80.5 in six months. / 谷歌 2018 年发布的双向预训练编码器。</dd></div>
-        <div class="key-terms-row"><dt>Clever Hans</dt><dd>Scientific metaphor for a system passing a test via unintended external or dataset cues rather than true reasoning. / 依赖非预期表面线索而非真正推理通过测试的效应。</dd></div>
-      </dl>
+    <div class="zh-main-prose">
+      <p class="markable-p" data-sec="sec-1" tabindex="0">
+        2018 年纽约大学学者 Sam Bowman 发布包含 9 项英语理解测试的基准集 <strong>GLUE</strong>，初衷是“让机器原形毕露”——当时最强神经网络最高只考出 <strong>69.0 分（勉强 D+）</strong>，印证了“统计模型离真实理解还远”。
+      </p>
+      <p class="markable-p" data-sec="sec-1" tabindex="0">
+        然而短短半年后谷歌推出 <strong>BERT</strong>，分数跃升到 <strong>80.5</strong>，到 2019 年一众 BERT 变体直接超越约 <strong>87 分</strong> 的人类基线。但语言学家们没有因此欢呼，反而立刻用二十世纪初“<strong>聪明汉斯</strong>（看似会做算术、其实偷看提问者表情微动作的马）”敲响警钟：如此突飞猛进，究竟算理解语言，还是发现了考卷漏洞？
+      </p>
     </div>
-
-    <div class="editorial-note"><strong>Bridge to Modern LLMs · 当代启示:</strong> Whenever a new frontier model passes medical licensing or bar exams today, researchers still face the exact same GLUE dilemma: <em>is the model reasoning through novel cases, or recognizing training-set patterns?</em></div>
-    <details class="recall-check"><summary>Reflection Prompt (§1) · Self-Check &amp; 1&#10003; / 1? Ideas</summary>
-      <p><strong>Self-Check:</strong> A leap from 69 to 87+ in under a year looked suspiciously fast — either human-level reading arrived overnight, or benchmarks leaked statistical patterns models could exploit like Clever Hans.</p>
-      <p><strong>Possible 1&#10003; / 1? Anchors:</strong> &#10003; How quickly statistical models adapt once a benchmark exposes surface regularities; ? What diagnostic experiments distinguish real comprehension from formatting cues when scores beat humans.</p>
+    <details class="editorial-fold">
+      <summary>Self-Check (§1): Why did overtaking humans so quickly make linguists suspicious?</summary>
+      <div class="fold-body" style="font-size:0.9rem; color:var(--ink-2);">Jumping from D+ to superhuman inside one year without architectural breakthroughs in world grounding looked uncannily like Clever Hans exploiting subtle dataset hints rather than genuine reasoning.</div>
     </details>
   </article>
+  <aside class="margin-col" style="padding-top:34px;">
+    <p class="sidenote zh-sidenote">
+      <span class="zh-tag">§1 · 导读</span>GLUE 从 69 → 80.5 → 87+ 人类基准的戏剧性逆转，提出了全文核心悬念：<strong>高分是否等于理解？</strong> 还是像马一样捕捉了提问线索？
+    </p>
+    <p class="sidenote fact-sidenote">
+      <span class="fact-tag">Historical Check</span> Psychologist Oskar Pfungst disproved Clever Hans simply by putting blinders on the horse: once human cue-leaks vanished, accuracy dropped to chance.
+    </p>
+    <div class="inline-glossary-note" data-margin-glossary="sec-1" hidden></div>
+  </aside>
+
+  {build_plate_2_glue()}
 
   <!-- §2 -->
-  <article id="sec-2" class="reading-section">
-    <span class="section-meta">Section §2 · ~4 min read</span>
-    <h3>§2 · Writing Their Own Rules — Why Word Order Breaks Bag-of-Words</h3>
-    <p class="lang-en">
-      Philosopher John Searle's <strong>Chinese Room</strong> thought experiment asked whether following flawless syntactic lookup rules counts as understanding. In practice, computational linguists hit a simpler engineering wall first: human English is too idiomatic, ambiguous, and context-dependent for programmers to ever hand-write a complete rulebook.
-    </p>
-    <p class="lang-en">
-      Before 2018, neural NLP leaned on static <strong>word embeddings</strong> — geometric lookup dictionaries that placed similar words near each other, yet remained completely blind to sentence order. As NYU linguist <strong>Tal Linzen</strong> demonstrated, <em>"a man bit the dog"</em> and <em>"a dog bit the man"</em> contain the exact same five words. Any representation that merely pools those five vectors collapses who acted on whom.
-    </p>
-    <p class="lang-en">
-      Two-stage <strong>pretraining plus fine-tuning</strong> broke that bottleneck. First, train a large network on billions of unlabeled sentences with a pure self-supervised objective: predict the next or missing word. To predict fluently across vast text, the network had to induce syntactic roles, tense, and clause structure on its own (OpenAI's first <strong>GPT</strong> reached <span class="metric">72.8</span> on GLUE in June 2018). Only then do teams <em>fine-tune</em> that foundation briefly onto a specific downstream task.
-    </p>
-    <div class="zh-note lang-zh">
-      <span class="zh-label">§2 中文精读</span>
-      哲学家 Searle 用“中文屋”追问死记语法规则算不算理解，而工程师首先撞上现实难题：真实人类语言充满了俚语与歧义，根本写不完手工语法书。2018 年前的<strong>静态词向量</strong>就像只查单词不看顺序的词典：在 Tal Linzen 的经典例子里，“人咬狗（a man bit the dog）”与“狗咬人（a dog bit the man）”拥有完全相同的 5 个词，词袋模型会彻底弄混主谓宾。<strong>预训练（Pretraining）+ 微调（Fine-tuning）</strong>扭转了局面：先让模型阅读海量无标注语料做“预测下一个词”练习，迫使它自行悟出语法结构，再迁移到具体考题。
+  <article id="sec-2" class="reading-sec prose-col">
+    <h3>§2 · Writing Their Own Rules — Word Order &amp; Pretraining</h3>
+    <div class="en-main-prose">
+      <p class="markable-p" data-sec="sec-2" tabindex="0">
+        Philosopher John Searle's <span role="button" tabindex="0" class="term-trigger" data-term="chinese-room">Chinese Room</span> asked whether blindly following flawless syntax rules amounts to understanding. Engineers first hit a humbler barrier: human prose is far too open-ended to hand-author every grammatical rule in code. Pre-2018 systems relied on static <span role="button" tabindex="0" class="term-trigger" data-term="embeddings">word embeddings</span> — numeric word dictionaries capturing broad similarity while ignoring where words sit inside a sentence.
+      </p>
+      <p class="markable-p" data-sec="sec-2" tabindex="0">
+        Linguist <strong>Tal Linzen</strong> highlighted the fatal flaw: without word order, an embedding bag treats <em>"a man bit the dog"</em> and <em>"a dog bit the man"</em> as identical even though roles invert completely. Two-step <span role="button" tabindex="0" class="term-trigger" data-term="pretraining">pretraining + fine-tuning</span> broke through by letting neural networks predict missing words across billions of real sentences — forcing them to induce syntax on their own before specializing on GLUE tasks (as OpenAI's first <strong>GPT</strong> showed at <strong>72.8</strong>).
+      </p>
     </div>
-
-    <figure class="editorial-figure">
-      <img src="{uris['sec2-word-order-syntax']}" alt="§2 Tal Linzen's Word Order Test comparing mixed bag vs syntax roles">
-      <figcaption>Figure 3 (§2) · Unordered word embeddings conflate opposite events; self-supervised pretraining induces subject, verb, and object roles.</figcaption>
-    </figure>
-
-    <div class="key-terms">
-      <p class="key-terms-title">Key Terms · §2 核心概念</p>
-      <dl>
-        <div class="key-terms-row"><dt>Chinese Room</dt><dd>John Searle's thought experiment contrasting mechanical rule-following with grounded semantic comprehension. / 区分符号规则操作与真实语义理解的思想实验。</dd></div>
-        <div class="key-terms-row"><dt>Word Embeddings</dt><dd>Dense vector dictionaries capturing word similarity while ignoring sentence-level word order. / 捕捉词汇相似度却缺失语序的静态向量表。</dd></div>
-        <div class="key-terms-row"><dt>Pretraining &amp; Fine-Tuning</dt><dd>Unsupervised grammar induction over massive corpora followed by brief task-specific adaptation. / 先海量自监督预训练语法常识，再针对特定任务微调。</dd></div>
-      </dl>
+    <div class="zh-main-prose">
+      <p class="markable-p" data-sec="sec-2" tabindex="0">
+        哲学家 Searle 用“中文屋”争论“照规则查表算不算懂”，而工程师发现英语本就多变到根本无法人工写死所有规则。2018 年前的<strong>静态词向量</strong>像是一本“不看语序的词典”：词汇相似度算得准，一进长句就抓瞎。
+      </p>
+      <p class="markable-p" data-sec="sec-2" tabindex="0">
+        语言学家 Tal Linzen 一针见血：若无语序，“人咬狗（a man bit the dog）”与“狗咬人（a dog bit the man）”词袋完全一致，含义却截然相反。<strong>先预训练、后微调</strong>解决了这个问题——让模型在几十亿句原文里做“猜词填空”，迫使它在无人工标注的情况下自学出主谓宾与句法结构。
+      </p>
     </div>
-
-    <div class="editorial-note"><strong>Connection to Your Sketch · 与课堂代码呼应:</strong> Mimi's <em>Random Word Scramble</em> (<code>cgHx2OeKd</code>) shares the exact flaw of pre-2018 embeddings — an unordered jar of tokens. Upgrading from Scramble (0 memory) &rarr; Markov (1–2 words) &rarr; Transformer (full sentence) replays NLP history in miniature.</div>
-    <details class="recall-check"><summary>Reflection Prompt (§2) · Self-Check &amp; 1&#10003; / 1? Ideas</summary>
-      <p><strong>Self-Check:</strong> Pretraining learns broad syntactic structure from unlabeled corpora ("read the library first"), whereas fine-tuning specializes that representation onto one test format.</p>
-      <p><strong>Possible 1&#10003; / 1? Anchors:</strong> &#10003; Why <em>"a man bit the dog"</em> vs. <em>"a dog bit the man"</em> exposes static embeddings; ? How much formal syntax can emerge solely from next-word prediction without explicit grammar labels.</p>
+    <details class="editorial-fold">
+      <summary>Self-Check (§2): Why did Mimi's Random Word Scramble fail for the exact same reason embeddings failed?</summary>
+      <div class="fold-body" style="font-size:0.9rem; color:var(--ink-2);">Both treat a sentence as an unordered collection of individual words, stripping away subject-verb-object positional relationships.</div>
     </details>
   </article>
+  <aside class="margin-col" style="padding-top:34px;">
+    <p class="sidenote zh-sidenote">
+      <span class="zh-tag">§2 · 导读</span>静态词向量分不清“人咬狗”还是“狗咬人”；<strong>大规模预训练</strong>靠海量“猜词练习”让神经网络自主归纳出语法。
+    </p>
+    <p class="sidenote">
+      <span class="sidenote-num">²</span> Try flipping the minimal pair inside <strong>Plate III</strong> directly below — watch how attention weights reassign who acted on whom.
+    </p>
+    <div class="inline-glossary-note" data-margin-glossary="sec-2" hidden></div>
+  </aside>
+
+  {build_plate_3_word_order()}
 
   <!-- §3 -->
-  <article id="sec-3" class="reading-section">
-    <span class="section-meta">Section §3 · ~4 min read</span>
-    <h3>§3 · A Powerful Recipe — BERT, Treelike Attention &amp; Bidirectional Masking</h3>
-    <p class="lang-en">
-      Researcher <strong>Omer Levy</strong> described <strong>BERT</strong> (<em>Bidirectional Encoder Representations from Transformers</em>) not as a single exotic trick, but as a <strong>reusable prebaked pie crust</strong> — download the pretrained foundation once, add almost any task filling, and fine-tune quickly. BERT achieved its leap by fusing three breakthroughs together.
-    </p>
-    <p class="lang-en">
-      First came deep unsupervised pretraining. Second came the <strong>Transformer</strong> architecture (originated by <strong>Jakob Uszkoreit</strong> and Google colleagues in 2017), replacing slow word-by-word sequential memory with parallel <em>self-attention</em>. Across stacked layers, every word connects directly to syntactically linked words anywhere in the sentence — forming <strong>treelike patterns</strong> tying verbs (<em>bites</em>) straight to distant subjects (<em>dog</em>) and objects (<em>man</em>) while ignoring filler tokens.
-    </p>
-    <p class="lang-en">
-      Third, instead of reading strictly left-to-right, BERT trained on <strong>bidirectional masked-language modeling</strong>: a massive Mad-Libs game hiding roughly <span class="metric">15%</span> of middle words — such as predicting <em>[born]</em> inside <em>"George Bush was [MASK] in Connecticut in 1946"</em> — forcing the model to fuse clues from <strong>both left and right context simultaneously</strong>. That bidirectional view resolves ambiguities like <em>"river <strong>bank</strong>"</em> versus <em>"credit <strong>bank</strong>"</em> that depend on words appearing later in the sentence.
-    </p>
-    <div class="zh-note lang-zh">
-      <span class="zh-label">§3 中文精读</span>
-      学者 Omer Levy 把 BERT 比作一块可复用的“预烤派皮配方”，它把三项突破熔于一炉：① 深度无监督预训练；② Jakob Uszkoreit 团队在 2017 年提出的 <strong>Transformer 并行自注意力</strong>——不再像循环网络那样从左到右逐字读容易遗忘，而是让句中每个词直接跨距离连线，形成类似语法树的<strong>树状关联（Treelike Attention）</strong>，把动词精准挂回主语和宾语；③ <strong>双向完形填空（Masked LM）</strong>，随机遮住 15% 的词，逼迫模型同时结合左右两侧语境猜词，轻松区分“river bank（河岸）”和“credit bank（银行）”。
+  <article id="sec-3" class="reading-sec prose-col">
+    <h3>§3 · A Powerful Recipe — BERT, Treelike Attention &amp; Masking</h3>
+    <div class="en-main-prose">
+      <p class="markable-p" data-sec="sec-3" tabindex="0">
+        Think of <strong>BERT</strong> less as a single narrow program and more as a <strong>reusable pretraining recipe</strong> — like a prebaked pie crust researchers download and adapt to many tasks cleanly. As <strong>Omer Levy</strong> emphasized, BERT assembled three existing ingredients at scale: deep unsupervised pretraining, <strong>Jakob Uszkoreit's</strong> <span role="button" tabindex="0" class="term-trigger" data-term="transformer">Transformer</span>, and two-way <span role="button" tabindex="0" class="term-trigger" data-term="masked-lm">masked language modeling</span>.
+      </p>
+      <p class="markable-p" data-sec="sec-3" tabindex="0">
+        Previous sequential networks crept strictly left-to-right one token at a time, losing long-distance context. Transformer self-attention processes every token in parallel, letting verbs connect directly to distant subjects and objects across stacked <span role="button" tabindex="0" class="term-trigger" data-term="treelike">treelike links</span> while ignoring filler words. Meanwhile, hiding roughly 15% of middle tokens (such as predicting <em>[born]</em> inside <em>"George Bush was [MASK] in Connecticut in 1946"</em>) forced BERT to read both left and right context simultaneously.
+      </p>
     </div>
-
-    <figure class="editorial-figure">
-      <img src="{uris['sec3-bert-treelike-mask']}" alt="§3 BERT Treelike Attention and Bidirectional Masking">
-      <figcaption>Figure 4 (§3) · Parallel self-attention constructs treelike subject-verb-object bridges while [MASK] prediction fuses left and right context.</figcaption>
-    </figure>
-
-    <div class="key-terms">
-      <p class="key-terms-title">Key Terms · §3 核心概念</p>
-      <dl>
-        <div class="key-terms-row"><dt>Transformer</dt><dd>2017 attention-based architecture processing every token in parallel without recurrent bottlenecks. / 用并行注意力替代逐词记忆的 2017 核心架构。</dd></div>
-        <div class="key-terms-row"><dt>Treelike Attention</dt><dd>Attention weights linking verbs directly to subjects and objects across arbitrary sentence gaps. / 跨越冗长修饰词直接连接主谓宾的树状注意力。</dd></div>
-        <div class="key-terms-row"><dt>Masked LM</dt><dd>Predicting hidden [MASK] tokens from both preceding and following words at once. / 同时利用左右上下文预测遮蔽词的双向训练。</dd></div>
-      </dl>
+    <div class="zh-main-prose">
+      <p class="markable-p" data-sec="sec-3" tabindex="0">
+        正如学者 Omer Levy 所言，<strong>BERT</strong> 更像一套“现成的派皮通用配方”——它并非凭空发明全新积木，而是将三项已有的强力思路大尺度合体：① 深度预训练；② <strong>Transformer 架构</strong>；③ <strong>双向掩码语言模型（Masked LM）</strong>。
+      </p>
+      <p class="markable-p" data-sec="sec-3" tabindex="0">
+        传统循环网络逐词左向右扫描，长句前面读过后面就忘；Transformer 通过并行自注意力，像“多层语法树”一样让动词直接牵手远处的真正主语与宾语。再配合“双向 Mad-Libs 完形填空”，挖掉句子中间大约 15% 的词，逼着模型同时从左、右两侧推理缺口。
+      </p>
     </div>
-
-    <div class="editorial-note"><strong>Historical Footnote · 历史彩蛋:</strong> All eight co-authors of the 2017 paper <em>"Attention Is All You Need"</em> eventually left Google to found or lead major AI labs — and that single paper gave us the <strong>T</strong> in both <strong>BERT</strong> and Chat<strong>GPT</strong>.</div>
-    <details class="recall-check"><summary>Reflection Prompt (§3) · Self-Check &amp; 1&#10003; / 1? Ideas</summary>
-      <p><strong>Self-Check:</strong> Unlike left-to-right sequential models, self-attention connects every token to every other token in parallel, and bidirectional masking uses clues from after the blank.</p>
-      <p><strong>Possible 1&#10003; / 1? Anchors:</strong> &#10003; How BERT unites pretraining, treelike attention, and two-way masking into one reusable crust; ? How parallel attention heads divide labor between grammar links and broad topic meaning.</p>
+    <details class="editorial-fold">
+      <summary>Self-Check (§3): What are the 3 ingredients combined inside BERT's recipe?</summary>
+      <div class="fold-body" style="font-size:0.9rem; color:var(--ink-2);">1) Deep pretraining across billions of tokens, 2) Parallel Transformer self-attention forming treelike links, and 3) Bidirectional Mad-Libs masked prediction.</div>
     </details>
   </article>
+  <aside class="margin-col" style="padding-top:34px;">
+    <p class="sidenote zh-sidenote">
+      <span class="zh-tag">§3 · 导读</span><strong>Transformer 并行注意 + 双向挖空猜词</strong>：不再逐字遗忘，能够同时借助左边与右边的语境锁定中间空缺的精准词义。
+    </p>
+    <p class="sidenote fact-sidenote">
+      <span class="fact-tag">Trivia</span> All eight Google authors on <em>Attention Is All You Need</em> (2017) later left to co-found or lead major AI labs (Cohere, Character.AI, Adept, Essential AI).
+    </p>
+    <div class="inline-glossary-note" data-margin-glossary="sec-3" hidden></div>
+  </aside>
 
-  <!-- §4 -->
-  <article id="sec-4" class="reading-section">
-    <span class="section-meta">Section §4 · ~4 min read</span>
+  {build_plate_4_bert_recipe()}
+
+  <!-- §4 & §5 -->
+  <article id="sec-4" class="reading-sec prose-col">
     <h3>§4 · Refining the Recipe vs. The Deeper Scientific Puzzle</h3>
-    <p class="lang-en">
-      Once BERT established the recipe, labs raced through 2019 to optimize every ingredient. Meta researchers including <strong>Myle Ott</strong> showed the original BERT had been undertrained and released <strong>RoBERTa</strong> — feeding far cleaner web text, training longer with larger batches, and dropping next-sentence prediction. Others introduced parameter-sharing variants like <strong>ALBERT</strong>, trading GLUE's top rank almost every week.
-    </p>
-    <p class="lang-en">
-      Yet Tal Linzen drew a sharp line between engineering progress and scientific explanation. Tuning training schedules to nudge accuracy up half a point is like refining a pie crust: it confirms that more compute and cleaner data produce higher test scores, <strong>not whether the model understands English or gets answers right for superficial reasons</strong>.
-    </p>
-    <p class="lang-en">
-      This is the classic benchmark trap described by <strong>Goodhart's Law</strong>: <em>"When a measure becomes a target, it ceases to be a good measure."</em> Even in 2024–2025 evaluations such as <strong>GSM-Symbolic</strong>, modern frontier LLMs scored noticeably worse when familiar math problems were lightly reworded — proving that high leaderboard rank still requires testing whether models get answers <em>right for the right reasons</em>.
-    </p>
-    <div class="zh-note lang-zh">
-      <span class="zh-label">§4 中文精读</span>
-      2019 年各实验室陷入疯狂“精修配方”竞赛：Meta 团队（Myle Ott 等）发现初代 BERT 根本没训透，于是加大语料、延长训练推出 <strong>RoBERTa</strong>，随后 <strong>ALBERT</strong> 等模型每周轮流霸榜。但 Tal Linzen 尖锐提醒：这更像改进“烤派火候”，只证明算力与数据规模有效，却并未证明模型真懂语言逻辑。这正是<strong>古德哈特定律</strong>——“当指标变成目标，它就不再是好指标”。哪怕到近年 <code>GSM-Symbolic</code> 测试中，稍微改写熟悉的数学题干，许多大模型照样大幅掉分。
+    <div class="en-main-prose">
+      <p class="markable-p" data-sec="sec-4" tabindex="0">
+        Through 2019, research groups traded GLUE's top rank almost weekly using tuned BERT descendants like <span role="button" tabindex="0" class="term-trigger" data-term="roberta">RoBERTa</span> (led by Meta's <strong>Myle Ott</strong> — scaling data tenfold and training longer cleanly) and shared-parameter <strong>ALBERT</strong>. Yet Tal Linzen urged caution: tweaking training schedules to squeeze higher benchmark accuracy resembles perfecting a pie-baking crust. It verifies that more data and compute win leaderboards, <span role="button" tabindex="0" class="term-trigger" data-term="linzen">not whether the model answers right for the right reasons</span>.
+      </p>
     </div>
-
-    <figure class="editorial-figure">
-      <img src="{uris['sec4-recipe-vs-science']}" alt="§4 Pie-Baking Recipe Optimization vs Scientific Understanding Check">
-      <figcaption>Figure 5 (§4) · Scaling data and batches optimizes leaderboard score; targeted rewording checks test whether reasoning holds.</figcaption>
-    </figure>
-
-    <div class="key-terms">
-      <p class="key-terms-title">Key Terms · §4 核心概念</p>
-      <dl>
-        <div class="key-terms-row"><dt>RoBERTa &amp; ALBERT</dt><dd>2019 recipe refinements (more data, longer schedules, shared weights) competing on GLUE. / 通过扩大训练与参数共享不断刷新榜首的 BERT 变体。</dd></div>
-        <div class="key-terms-row"><dt>Linzen's Critique</dt><dd>Distinguishes leaderboard optimization from scientific proofs of linguistic generalization. / 区分“工程刷榜”与“科学验证语言理解”的方法论批评。</dd></div>
-        <div class="key-terms-row"><dt>Goodhart's Law</dt><dd>Optimizing directly for a public benchmark erodes its validity as an intelligence signal. / 过度追逐公开分数会令测试失去真实区分度。</dd></div>
-      </dl>
+    <div class="zh-main-prose">
+      <p class="markable-p" data-sec="sec-4" tabindex="0">
+        2019 年各大机构用 <strong>RoBERTa</strong>（扩大十倍语料与训练时长）与 <strong>ALBERT</strong> 轮流占领排行榜首。但 Tal Linzen 冷静泼冷水：反复调整超参数冲榜，就像是改良“烤派手艺”，只能证明堆更多算力和数据能刷高分，却并未解答<strong>模型究竟是因为看懂逻辑而答对，还是靠投机取巧</strong>。
+      </p>
     </div>
+  </article>
+  <aside class="margin-col" style="padding-top:34px;">
+    <p class="sidenote zh-sidenote">
+      <span class="zh-tag">§4 · 导读</span>工程上刷榜提升 2 分，不等于科学上搞懂了理解机制——当分数成了直接追逐的目标，模型就会竭力迎合试卷偏见（Goodhart 定律）。
+    </p>
+    <div class="inline-glossary-note" data-margin-glossary="sec-4" hidden></div>
+  </aside>
 
-    <div class="editorial-note"><strong>Diagnostic Principle · 检验准则:</strong> Don't ask <em>"Who is #1 on the public table?"</em> — ask <em>"Does accuracy survive when accidental phrasing patterns and surface cues are systematically altered?"</em></div>
-    <details class="recall-check"><summary>Reflection Prompt (§4) · Self-Check &amp; 1&#10003; / 1? Ideas</summary>
-      <p><strong>Self-Check:</strong> Getting an answer right checks only the final score; getting it <em>right for the right reasons</em> checks invariance under rewording and cue removal.</p>
-      <p><strong>Possible 1&#10003; / 1? Anchors:</strong> &#10003; Why refining BERT into RoBERTa/ALBERT is recipe tuning rather than scientific proof; ? How evaluation suites can reward causal reasoning instead of benchmark memorization.</p>
+  <article id="sec-5" class="reading-sec prose-col">
+    <h3>§5 · Clever but Not Smart — When Scrubbing <code>"not"</code> Collapses BERT</h3>
+    <div class="en-main-prose">
+      <p class="markable-p" data-sec="sec-5" tabindex="0">
+        Investigators soon caught BERT playing Clever Hans on an argument-reasoning benchmark. Untrained humans scored <strong>80</strong> and fine-tuned BERT scored <strong>77</strong> — until scientists probed what signal drove its predictions. A simple <span role="button" tabindex="0" class="term-trigger" data-term="spurious">spurious heuristic</span> — picking whichever candidate warrant contained the accidental word <code>"not"</code> — succeeded <strong>61% of the time alone</strong>. Once researchers scrubbed those cue giveaways from the dataset cleanly, human accuracy held steady at 80 while <strong>BERT plunged 24 points from 77 down to 53</strong> (virtually random 50% coin-flip guessing).
+      </p>
+      <p class="markable-p" data-sec="sec-5" tabindex="0">
+        Diagnostic benchmarks like Tal Linzen's <span role="button" tabindex="0" class="term-trigger" data-term="hans">HANS</span> and <strong>Yejin Choi's</strong> <span role="button" tabindex="0" class="term-trigger" data-term="adv-filter">adversarial filtering</span> consistently confirm the pattern: stripping predictable dataset clues devastates statistical shortcuts while leaving genuine human understanding intact. As <strong>Anna Rogers</strong> and Sam Bowman noted when designing the tougher <span role="button" tabindex="0" class="term-trigger" data-term="superglue">SuperGLUE</span> test, leaderboard fluency captures adaptation to one narrow test distribution — sharpening Week 12's core philosophical prompt: <em>what does it truly mean to understand something?</em>
+      </p>
+    </div>
+    <div class="zh-main-prose">
+      <p class="markable-p" data-sec="sec-5" tabindex="0">
+        语言学家很快抓住确凿证据：在一项论证推理测验中人类拿 <strong>80 分</strong>、微调 BERT 拿 <strong>77 分</strong>，但研究者拆解模型注意焦点后发现，只靠死盯题目里的偶然提示词 <code>"not"</code> 就能蒙对 <strong>61%</strong>！把这类表面线索从数据集中干净清洗掉之后，人类依然拿 80 分，<strong>BERT 却从 77 分瞬间跌落 24 分至 53 分</strong>（和盲猜 50% 没两样）。
+      </p>
+      <p class="markable-p" data-sec="sec-5" tabindex="0">
+        随后的 <strong>HANS</strong> 对抗诊断集、Yejin Choi 团队的<strong>对抗过滤（Adversarial Filtering）</strong>以及 Bowman 打造的更难基准 <strong>SuperGLUE</strong> 反复揭示同一个现实：在单一数据集表现出色并不等于拥有跨场景理解力。这也正是本周你要回答的终极追问——<strong>到底什么才算“真正理解”？</strong>
+      </p>
+    </div>
+    <details class="editorial-fold">
+      <summary>Self-Check (§5): What separates Clever Hans accuracy from true comprehension?</summary>
+      <div class="fold-body" style="font-size:0.9rem; color:var(--ink-2);">True comprehension survives when accidental wording shortcuts are scrubbed and agent-patient roles reverse cleanly — instead of collapsing toward 50% coin-flip guessing.</div>
     </details>
   </article>
+  <aside class="margin-col" style="padding-top:34px;">
+    <p class="sidenote zh-sidenote">
+      <span class="zh-tag">§5 · 关键实验</span>洗掉题干中偶然出现的 <code>"not"</code> 提示后，BERT 从 <strong>77 → 53</strong>（退回抛硬币水平）。这证明：仅靠数据集分布捷径，不堪一击。
+    </p>
+    <p class="sidenote fact-sidenote">
+      <span class="fact-tag">Interactive Slope</span> Drag the scrubber in <strong>Plate V</strong> below from <code>0%</code> to <code>100%</code> to watch BERT's 24-point collapse against flat human performance.
+    </p>
+    <div class="inline-glossary-note" data-margin-glossary="sec-5" hidden></div>
+  </aside>
 
-  <!-- §5 -->
-  <article id="sec-5" class="reading-section">
-    <span class="section-meta">Section §5 · ~4 min read</span>
-    <h3>§5 · Clever but Not Smart — Scrubbing the <code>"not"</code> Cue Collapses BERT</h3>
-    <p class="lang-en">
-      Diagnostic detectives soon caught BERT playing Clever Hans red-handed. On an argument-reasoning comprehension benchmark, untrained human readers averaged <span class="metric">80</span> and fine-tuned BERT nearly matched them at <span class="metric">77</span>. Yet inspecting the dataset exposed an accidental crowdworker quirk: simply picking candidate warrants containing the stray word <code>"not"</code> scored <span class="metric">61%</span> accuracy with zero reading!
+  {build_plate_5_slopegraph()}
+</section>
+""".strip()
+
+
+def build_part_3_modern_llms() -> str:
+    return f"""
+<section id="part-3-modern-llms" class="tufte-row">
+  <div class="prose-col">
+    <span class="part-numeral">Part III · Beyond Week 12</span>
+    <h2>Modern LLM Foundations: From BERT to ChatGPT, Claude &amp; Gemini</h2>
+    <div class="en-main-prose">
+      <p>
+        Modern frontier language models build directly on the pillars from §1–§5. Instead of splitting text strictly on spaces like Mimi's sketches, today's pipelines begin with <strong>Byte-Pair Encoding (BPE)</strong> — chopping rare strings into common subword integer chunks (<code>"strawberry" → ["str", "aw", "berry"]</code>) — then projecting every token ID into geometric <strong>vector embeddings</strong> (<code>king − man + woman ≈ queen</code>).
+      </p>
+      <p>
+        Whereas BERT is an <strong>Encoder</strong> using bidirectional attention to fill in <code>[MASK]</code> blanks, generative assistants like GPT, Claude, and Gemini are <strong>Decoders</strong> applying a causal staircase mask so tokens generate cleanly left-to-right. Three training phases — trillions of <strong>Pretraining</strong> tokens, helpful <strong>SFT</strong> Q&amp;A examples, and <strong>RLHF</strong> preference tuning — turn raw autocomplete into reasoning partners. Yet because the core engine predicts linguistic plausibility rather than ground truth, ungrounded models still hallucinate — the direct modern echo of Clever Hans unless verified against files, search, or running tests.
+      </p>
+    </div>
+    <div class="zh-main-prose">
+      <p>
+        今天 ChatGPT、Claude 与 Gemini 的底层骨架正是第 12 周概念的全面放大：首先用 <strong>BPE 子词分词</strong>把文字拆成常用片段编号（如 <code>"strawberry"</code> 变成 3 个整数 ID，而非字母列表，这也是为何早年大模型不会数几个 r），再映射成具有语义方向的几何向量空间。
+      </p>
+      <p>
+        BERT 属于左右双向通看的<strong>编码器（Encoder）</strong>，而对话大模型采用遮挡未来词、从左往右逐词生成的<strong>解码器（Decoder）</strong>，经过<strong>海量预训练 → 监督微调（SFT）→ 人类偏好对齐（RLHF）</strong>三步蜕变为智能助手。正因其底层仍是“概率预测下一个最像真的词”，脱离外部工具核查时仍会自信“幻觉”，宛如现代版的聪明汉斯。
+      </p>
+    </div>
+  </div>
+  <div class="margin-col">
+    <p class="sidenote zh-sidenote">
+      <span class="zh-tag">III · 现代大模型</span><code>"strawberry"</code> 数不对字母，是因为分词器送进神经网络的是 3 个子词 ID 而非 10 个单独字母。Decoder 加 SFT/RLHF 造就了现代对话能力，仍需工具校验防幻觉。
     </p>
-    <p class="lang-en">
-      When researchers scrubbed those spurious wording cues cleanly from the test set, human accuracy stayed firm while <strong>BERT plunged from <span class="metric">77</span> straight down to <span class="metric">53</span></strong> — barely above flipping a coin (<span class="metric">50%</span>).
+    <p class="sidenote fact-sidenote">
+      <span class="fact-tag">6-Year Scale</span> BERT (2018) had a <code>512</code>-token window (~1 page); modern decoders attend across <code>1,000,000+</code> tokens using KV caching.
     </p>
-    <p class="lang-en">
-      Follow-up stress tests generalized the finding. Tal Linzen's <strong>HANS</strong> suite punished word-overlap heuristics (<em>"The doctor was paid by the actor"</em> does not mean the actor paid the doctor). University of Washington researcher <strong>Yejin Choi</strong> pioneered <strong>adversarial filtering</strong>, systematically stripping predictable surface leaks from datasets — causing neural scores to tumble wherever machines relied on shortcuts. As <strong>Anna Rogers</strong> and Sam Bowman noted when introducing the tougher <strong>SuperGLUE</strong> suite, benchmark mastery still reflects adaptation to a narrow task distribution, bringing us straight to Week 12's core philosophical prompt: <em>what does it truly mean to understand something?</em>
-    </p>
-    <div class="zh-note lang-zh">
-      <span class="zh-label">§5 中文精读</span>
-      科学侦探们抓到了 BERT 的“聪明汉斯”现行！在一项论证推理测试中，人类得 <strong>80 分</strong>，BERT 拿下 <strong>77 分</strong>；但检查数据后发现，只要机械选择包含 <code>"not"</code> 的选项就能蒙对 <strong>61%</strong>。当研究者把这些偶然词线索从数据集彻底清洗后，人类表现稳定，而 <strong>BERT 直接从 77 暴跌至 53 分</strong>（几乎等同于抛硬币盲猜）。Tal Linzen 的 <strong>HANS</strong> 测试集、Yejin Choi 的<strong>对抗过滤（Adversarial Filtering）</strong>以及更严苛的 <strong>SuperGLUE</strong> 都指向同一结论：适应窄题库分布 ≠ 真正理解世界。
+  </div>
+
+  {build_plate_6_modern_llm()}
+</section>
+""".strip()
+
+
+def build_part_4_code_and_ml5() -> str:
+    return f"""
+<section id="part-4-code-and-ml5" class="tufte-row">
+  <div class="prose-col">
+    <span class="part-numeral">Part IV · Watch &amp; Class Code (~10 min)</span>
+    <h2>p5.js Sketches, Teachable Machine &amp; Official Resources</h2>
+    <div class="en-main-prose">
+      <p>
+        Watch Coding Train's <a href="https://www.youtube.com/watch?v=kwcillcWOg0" target="_blank" rel="noopener noreferrer">Teachable Machine: Image Classification ↗</a> and inspect all four class text sketches alongside <a href="https://github.com/ITPNYU/ICM-2026-Media/blob/master/weeks/05_text.md" target="_blank" rel="noopener noreferrer"><code>05_text.md</code> ↗</a>. Notice how <code>p5.js 2.x</code> replaces legacy <code>preload()</code> with clean <code>await</code> calls inside <code>async function setup()</code>.
+      </p>
+    </div>
+    <div class="zh-main-prose">
+      <p>
+        配合观看 Coding Train 图像分类教程（导出 <code>model.json</code> 后在 <code>async setup()</code> 中用 <code>await ml5.imageClassifier()</code> 加载并通过 <code>classifyStart()</code> 持续识别摄像头画面），并浏览下方本周全部 16 项官方课堂代码与扩展链接。
+      </p>
     </div>
 
-    <figure class="editorial-figure">
-      <img src="{uris['clever-hans-vs-understanding']}" alt="§5 Clever Hans Effect: Scrubbing the word not drops BERT from 77 to 53">
-      <figcaption>Figure 6 (§5) · Scrubbing spurious cues collapsed BERT 24 points to coin-flip chance while human comprehension held steady at 80.</figcaption>
-    </figure>
+    <table class="manifest-index" aria-label="Complete Official Week 12 Resources">
+      <thead><tr><th>Category</th><th>Class Links &amp; References</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="step-num">p5.js Text</td>
+          <td>
+            <a href="https://editor.p5js.org/icm4.0/sketches/Bx95ZWp2z" target="_blank" rel="noopener noreferrer">Display Strings (<code>Bx95ZWp2z</code>) ↗</a> ·
+            <a href="https://editor.p5js.org/icm4.0/sketches/cgHx2OeKd" target="_blank" rel="noopener noreferrer">Random Scramble (<code>cgHx2OeKd</code>) ↗</a> ·
+            <a href="https://editor.p5js.org/icm4.0/sketches/-mE9aOLiU" target="_blank" rel="noopener noreferrer">Count Words (<code>-mE9aOLiU</code>) ↗</a> ·
+            <a href="https://editor.p5js.org/icm4.0/sketches/gqA1THrae" target="_blank" rel="noopener noreferrer">Word Chain (<code>gqA1THrae</code>) ↗</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="step-num">Docs &amp; Data</td>
+          <td>
+            <a href="https://github.com/ITPNYU/ICM-2026-Media/blob/master/weeks/05_text.md" target="_blank" rel="noopener noreferrer"><code>05_text.md</code> ↗</a> ·
+            <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String" target="_blank" rel="noopener noreferrer">MDN String ↗</a> ·
+            <a href="https://regex101.com/substitution" target="_blank" rel="noopener noreferrer">Regex Builder ↗</a> ·
+            <a href="https://drive.google.com/drive/folders/11CFgDQy2kaVU-VzTbNnmZjMqIVT1Im-m?usp=sharing" target="_blank" rel="noopener noreferrer">Text Samples Drive ↗</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="step-num">ml5 &amp; Watch</td>
+          <td>
+            <a href="https://www.youtube.com/watch?v=kwcillcWOg0" target="_blank" rel="noopener noreferrer">Teachable Machine Video ↗</a> ·
+            <a href="https://editor.p5js.org/ml5/collections/pUzWMkdmE" target="_blank" rel="noopener noreferrer">ml5 Examples ↗</a> ·
+            <a href="https://github.com/ml5js/ml5-next-gen/blob/main/documentation.md" target="_blank" rel="noopener noreferrer">ml5-next-gen Docs ↗</a> ·
+            <a href="https://medium.com/@b.terryjack/deep-learning-the-transformer-9ae5e9c5a190" target="_blank" rel="noopener noreferrer">What is a transformer? ↗</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="step-num">Submit &amp; Do</td>
+          <td>
+            <a href="https://docs.google.com/document/d/1WF1rGVh9t6jCggUFQTteHmirTyC9Mp_6ZT8v11VmlbI/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Shared Quanta Google Doc ↗</a> ·
+            <a href="https://docs.google.com/document/d/16xsTwD2CBUP5Te9x__YleCrIHl8PmCXa/edit?usp=sharing&amp;ouid=109387785994057335338&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">NYU Worksheet Doc ↗</a> ·
+            <a href="https://github.com/ITPNYU/ICM-2026-Media/wiki/Homework-Mimi-04" target="_blank" rel="noopener noreferrer">Homework-Mimi-04 Wiki ↗</a> ·
+            <a href="{LIVE_BASE}/studio.html">Interactive Webcam Studio</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="margin-col">
+    <p class="sidenote zh-sidenote">
+      <span class="zh-tag">IV · 代码与资源</span>保留了完整 16 项原作业官方资源：四个 p5.js 文本草稿、MDN String/Regex 文档、语料库、Teachable Machine 视频与交作业 Wiki。
+    </p>
+  </div>
 
-    <div class="key-terms">
-      <p class="key-terms-title">Key Terms · §5 核心概念</p>
-      <dl>
-        <div class="key-terms-row"><dt>Spurious Cues</dt><dd>Unintended statistical giveaways in human-written datasets (like "not" predicting 61%) exploited as shortcuts. / 测试集中意外泄露答案规律的表面词线索。</dd></div>
-        <div class="key-terms-row"><dt>HANS</dt><dd>Tal Linzen's diagnostic NLI suite breaking word-overlap heuristics. / 专治“词汇重叠投机”的句法诊断测试集。</dd></div>
-        <div class="key-terms-row"><dt>Adversarial Filtering</dt><dd>Yejin Choi's technique for scrubbing predictable surface patterns so only genuine reasoning survives. / 主动剔除可预测表面漏洞的数据清洗方法。</dd></div>
-        <div class="key-terms-row"><dt>SuperGLUE</dt><dd>Harder follow-up reading suite built by Bowman's group after BERT saturated GLUE. / GLUE 被攻破后推出的更高难度语言理解基准。</dd></div>
-      </dl>
-    </div>
+  {build_plate_7_ml5_timeline()}
+</section>
+""".strip()
 
-    <div class="editorial-note"><strong>Modern Cousin · 逆转诅咒 (The Reversal Curse):</strong> Even giant modern LLMs trained on <em>"Tom Cruise's mother is Mary Lee Pfeiffer"</em> often answer <em>"Who is Tom Cruise's mother?"</em> yet fail when asked in reverse: <em>"Who is Mary Lee Pfeiffer's son?"</em> — showing directional pattern storage differs from a human mental model.</div>
-    <details class="recall-check"><summary>Reflection Prompt (§5) · Self-Check &amp; 1&#10003; / 1? Ideas</summary>
-      <p><strong>Self-Check:</strong> Genuine understanding survives cue removal, role reversal, and unfamiliar phrasing; Clever Hans pattern-matching collapses the instant surface hints vanish.</p>
-      <p><strong>Possible 1&#10003; / 1? Anchors:</strong> &#10003; How scrubbing the single cue word <code>"not"</code> exposed the 77 &rarr; 53 collapse; ? Whether any static human-authored benchmark can ever be completely free of subtle collection leaks.</p>
+
+def build_part_5_homework_appendix() -> str:
+    return """
+<section id="part-5-homework-notes" class="tufte-row">
+  <div class="prose-col">
+    <span class="part-numeral">Part V · Quiet Homework Sheet &amp; Exporter</span>
+    <h2>Assemble &amp; Submit Your Week 12 Notes</h2>
+    <p class="en-main-prose">
+      Everything you marked in Part II already feeds into this appendix. Open the fold below when you are ready to draft your response, auto-fill a starter outline, collect Final Project ingredients, or copy your Markdown &amp; Wiki line.
+    </p>
+    <p class="zh-main-prose">
+      你在精读正文点击标记的 <code>✓</code> 与 <code>?</code> 已自动填入下方折叠作业表。准备整理输出时再展开，一键生成完整博客草稿与课程 Wiki 链接，日常阅读时保持收起不占视线。
+    </p>
+
+    <details id="hw-drawer" class="editorial-fold">
+      <summary>Open 5-Step Homework Draft &amp; Wiki Exporter (<span id="hw-overall-pill" class="metric">0 / 5 done · 0%</span>)</summary>
+      <div class="fold-body">
+        <div class="hw-progress-inline" aria-live="polite">
+          <div class="hw-progress-top">
+            <strong>Completion</strong>
+            <span id="hw-action-status" style="color:var(--accent);"></span>
+          </div>
+          <div class="hw-progress-track"><div id="hw-progress-fill" class="hw-progress-fill"></div></div>
+        </div>
+
+        <div class="plate-controls" style="margin-bottom:14px;">
+          <button type="button" id="hw-autofill-btn" class="plate-btn" aria-pressed="true">Auto-Fill Concise Draft</button>
+          <button type="button" id="hw-reset-btn" class="plate-btn">Reset</button>
+        </div>
+
+        <div id="step-1" style="margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:0.88rem;">Step 1 · Random Scramble Theory</strong>
+            <span class="hw-step-badge" data-step-badge="1">To Do</span>
+          </div>
+          <div class="plate-controls" style="margin-bottom:6px;">
+            <button type="button" class="plate-btn" data-theory-id="markov-1">Markov Pairs</button>
+            <button type="button" class="plate-btn" data-theory-id="window-2">2-Word + Punct</button>
+            <button type="button" class="plate-btn" data-theory-id="syntax-role">Grammar Roles</button>
+          </div>
+          <textarea id="hw-theory-input" rows="2" placeholder="How to improve Random Word Scramble..."></textarea>
+        </div>
+
+        <div id="step-2" style="margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:0.88rem;">Step 2 · 1 ✓ Understand, 1 ? Question &amp; Meaning</strong>
+            <span class="hw-step-badge" data-step-badge="2">To Do</span>
+          </div>
+          <div class="hw-form-grid">
+            <label class="field">✓ 1 Thing I Understand
+              <textarea id="hw-understand-input" rows="2" placeholder="Tap any §1–§5 paragraph above or type here..."></textarea>
+            </label>
+            <label class="field">? 1 Thing I Don't Understand
+              <textarea id="hw-question-input" rows="2" placeholder="Tap any §1–§5 paragraph above or ask a question..."></textarea>
+            </label>
+          </div>
+          <div class="plate-controls" style="margin-bottom:6px;">
+            <button type="button" class="plate-btn" data-understanding-id="causal-test">Angle: Resists Cue Scrub</button>
+            <button type="button" class="plate-btn" data-understanding-id="generalize">Angle: Generalizes</button>
+            <button type="button" class="plate-btn" data-understanding-id="grounding">Angle: Form → Meaning</button>
+          </div>
+          <textarea id="hw-meaning-input" rows="2" placeholder="What does it mean to understand something?"></textarea>
+          <label class="hw-check-row"><input type="checkbox" id="hw-gdoc-check"><span>Highlighted 1 ✓ and 1 ? in the shared NYU Google Doc.</span></label>
+        </div>
+
+        <div id="step-3" style="margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:0.88rem;">Step 3 · Teachable Machine + ml5.js</strong>
+            <span class="hw-step-badge" data-step-badge="3">To Do</span>
+          </div>
+          <textarea id="hw-ml5-input" rows="2" placeholder="Key takeaway on model.json + ml5.imageClassifier..."></textarea>
+          <label class="hw-check-row"><input type="checkbox" id="hw-ml5-check"><span>Watched Coding Train Teachable Machine video.</span></label>
+        </div>
+
+        <div id="step-4" style="margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:0.88rem;">Step 4 · Worksheet &amp; Final Project Seeds</strong>
+            <span class="hw-step-badge" data-step-badge="4">To Do</span>
+          </div>
+          <textarea id="hw-worksheet-input" rows="2" placeholder="Worksheet notes..."></textarea>
+          <div class="plate-controls" style="margin:6px 0;">
+            <button type="button" class="plate-btn" data-code-seed="week9-pixel-studio (RGBA grids)">+ Week 9 Pixel</button>
+            <button type="button" class="plate-btn" data-code-seed="week10-sound-studio (p5.sound + FFT)">+ Week 10 Sound</button>
+            <button type="button" class="plate-btn" data-code-seed="week11-sound-lab (Markov composition)">+ Week 11 Markov</button>
+            <button type="button" class="plate-btn" data-code-seed="cgHx2OeKd + gqA1THrae + ml5.imageClassifier">+ Week 12 Text &amp; ml5</button>
+          </div>
+          <div class="hw-form-grid">
+            <label class="field">Questions <input id="hw-fp-questions" type="text"></label>
+            <label class="field">Code Samples <input id="hw-fp-code" type="text"></label>
+            <label class="field">Images <input id="hw-fp-images" type="text"></label>
+            <label class="field">Sounds <input id="hw-fp-sounds" type="text"></label>
+            <label class="field">Colors <input id="hw-fp-colors" type="text" placeholder="#0f1012, #5fb8a6, #d8a35a"></label>
+            <label class="field">Text Corpora <input id="hw-fp-text" type="text"></label>
+          </div>
+          <div id="hw-color-swatches" class="hw-swatches"></div>
+          <label class="hw-check-row"><input type="checkbox" id="hw-worksheet-check"><span>Completed NYU Worksheet copy.</span></label>
+        </div>
+
+        <div id="step-5">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:0.88rem;">Step 5 · Export Post &amp; Wiki Link</strong>
+            <span class="hw-step-badge" data-step-badge="5">To Do</span>
+          </div>
+          <div class="hw-form-grid">
+            <label class="field">Your Name <input id="hw-student-name" type="text" placeholder="Your Name"></label>
+            <label class="field">Post Title <input id="hw-post-title" type="text" placeholder="Week 12 Reflection"></label>
+            <label class="field" style="grid-column:1 / -1;">Published Post URL <input id="hw-blog-url" type="url" placeholder="https://docs.google.com/..."></label>
+          </div>
+          <div id="hw-wiki-preview" class="hw-wiki-box">Your Name -- [Week 12](https://link-to-your-blog-post)</div>
+          <textarea id="hw-blog-preview" rows="8" readonly aria-label="Assembled Markdown Post"></textarea>
+          <div class="plate-controls" style="margin-top:8px;">
+            <button type="button" id="hw-copy-blog-btn" class="plate-btn" aria-pressed="true">Copy Complete Post</button>
+            <button type="button" id="hw-copy-wiki-btn" class="plate-btn">Copy Wiki Line</button>
+            <button type="button" id="hw-download-md-btn" class="plate-btn">Download .md</button>
+            <button type="button" id="hw-share-btn" class="plate-btn">Share</button>
+          </div>
+          <label class="hw-check-row"><input type="checkbox" id="hw-wiki-check"><span>Posted link on Homework-Mimi-04 Wiki.</span></label>
+        </div>
+      </div>
     </details>
-  </article>
+  </div>
+  <div class="margin-col">
+    <p class="sidenote zh-sidenote">
+      <span class="zh-tag">V · 作业表单</span>默认收起不打扰精读；点开后会自动接收上方高亮段落，并支持一键生成提交行。
+    </p>
+  </div>
 </section>
 """.strip()
 
 
-def build_part_3_modern_llms(uris: dict[str, str]) -> str:
+def build_colophon() -> str:
     return f"""
-<section id="part-3-modern-llms" class="doc-part">
-  <span class="part-tag">Part III · Beyond Week 12</span>
-  <h2>Modern LLM Foundations: How BERT Evolved Into ChatGPT, Claude &amp; Gemini</h2>
-
-  <p class="lang-en">
-    Every idea from Week 12 — splitting strings, counting tokens, Markov context, Transformer self-attention, and Clever Hans skepticism — forms the direct blueprint of today's Large Language Models. Scaling that architecture across trillions of tokens turns text prediction into five interlocking stages:
-  </p>
-  <div class="zh-note lang-zh">
-    <span class="zh-label">从第 12 周直通现代大模型</span>
-    <em>Quanta</em> 原文里的分词、词向量、Transformer 自注意力与预训练配方，经过参数和数据规模放大千倍，就演变成今天的 ChatGPT、Claude 与 Gemini，核心由以下五个阶段串联而成：
+<footer id="part-6-manifest" class="tufte-row colophon">
+  <div class="prose-col">
+    <span class="part-numeral">Part VI · Colophon &amp; Sealed Artifacts</span>
+    <p>
+      <strong>Single-HTML Source of Truth:</strong> Zero external scripts or stylesheets; works identically at the live front page (<a href="{LIVE_BASE}/">{LIVE_BASE}/</a>), directly as <code>week12-studio.html</code>, and offline via AirDrop (<code>file://</code>).
+    </p>
+    <p>
+      <strong>Companion Formats:</strong>
+      <a href="{LIVE_BASE}/portal/">Multi-Page Zensical Portal (<code>/portal/</code>)</a> ·
+      <a href="{LIVE_BASE}/downloads/week12-modern-llm-guide.epub">Readest EPUB3</a> ·
+      <a href="{LIVE_BASE}/downloads/week12-modern-llm-handout.pdf">Typst PDF</a> ·
+      <a href="{LIVE_BASE}/downloads/week12-modern-llm-cards.apkg">Anki FSRS-6 (24 cards)</a> ·
+      <a href="{LIVE_BASE}/studio.html">p5/ml5 Webcam Studio</a> ·
+      <a href="{LIVE_BASE}/MANIFEST.json">Sealed <code>MANIFEST.json</code></a>
+    </p>
   </div>
-
-  <figure class="editorial-figure">
-    <img src="{uris['llm-foundation-pipeline']}" alt="Modern LLM 5-Stage Foundation Pipeline">
-    <figcaption>Figure 7 · Five-stage modern LLM pipeline: BPE Tokenization &rarr; Vector Embeddings &rarr; Self-Attention &rarr; Pretraining &rarr; SFT + RLHF.</figcaption>
-  </figure>
-
-  <h3>1. Tokenization (<code>BPE</code>) &amp; Vector Geometry</h3>
-  <p class="lang-en">
-    Unlike Mimi's <code>splitTokens()</code> (which breaks strictly on spaces so <code>"running"</code> and <code>"runner"</code> share nothing), LLMs use <strong>Byte-Pair Encoding (BPE)</strong> to slice text into frequent subword integer IDs (<code>"strawberry" &rarr; ["str", "aw", "berry"]</code>). Each token ID then fetches a dense coordinate vector (<span class="metric">4,096+</span> dimensions) where directions encode concepts (<code>king - man + woman &approx; queen</code>) — augmented by positional encodings (<code>RoPE</code>) so word order is never lost.
-  </p>
-  <div class="zh-note lang-zh">
-    <span class="zh-label">子词分词与向量几何</span>
-    大模型看不见单个字母，而是先用 <strong>BPE 子词切分</strong>把文本拆成高频片段编号（例如 <code>"strawberry"</code> 切成 <code>["str", "aw", "berry"]</code>）。这也解释了为何早期大模型经常数不清 <code>strawberry</code> 里有几个字母 <code>r</code>——它输入眼里只有 3 个整块编号！随后每个编号查表变成高维语义向量，并用位置编码（<code>RoPE</code>）保留语序。
+  <div class="margin-col">
+    <p class="sidenote zh-sidenote">
+      <span class="zh-tag">VI · 版权与版本</span>单文件版零外链依赖，可与多页检索版 <code>/portal/</code>、EPUB3 电子书及 Anki 卡片库互为补充。
+    </p>
+    <p class="sidenote">
+      Design philosophy: Tufte asymmetric margin notes + Distill.pub explorable SVG plates + Obsidian Darkroom &amp; Warm Paper book contrast.
+    </p>
   </div>
-
-  <div class="table-wrap">
-    <table class="editorial-table">
-      <thead><tr><th>Granularity</th><th>Vocab Size</th><th>Sequence Length</th><th>Trade-off vs. BPE</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Characters</strong> (<code>c</code>, <code>a</code>, <code>t</code>)</td><td>Tiny (~100)</td><td>Very long</td><td>Models waste attention spelling syllables</td></tr>
-        <tr><td><strong>Whole Words</strong></td><td>Huge (1,000,000+)</td><td>Short</td><td>Fails on typos, code symbols, emojis, new slang</td></tr>
-        <tr><td><strong>Subwords (<code>BPE</code>)</strong></td><td>Balanced (~50k–128k)</td><td>Compact</td><td><strong>Standard:</strong> handles English, 中文, code &amp; rare words</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <figure class="editorial-figure">
-    <img src="{uris['llm-tokenization-geometry']}" alt="BPE Subword Slicing and Embedding Geometry">
-    <figcaption>Figure 8 · Subword BPE chunks balance vocabulary compactness while embeddings place related ideas along geometric directions.</figcaption>
-  </figure>
-
-  <details class="appendix-lab">
-    <summary>Appendix B · Interactive Micro-Lab: Test BPE Subword Tokenization (<code>"strawberry"</code>)</summary>
-    <div class="lab-body">
-      <div class="glossary-chips">
-        <button type="button" class="hw-chip" data-bpe-preset="strawberry">strawberry</button>
-        <button type="button" class="hw-chip" data-bpe-preset="understanding">understanding</button>
-        <button type="button" class="hw-chip" data-bpe-preset="transformers">transformers</button>
-        <button type="button" class="hw-chip" data-bpe-preset="hallucination">hallucination</button>
-      </div>
-      <label class="lab-field">Try Any English Word or Phrase
-        <input id="lab-bpe-input" type="text" value="strawberry">
-      </label>
-      <div id="lab-bpe-tokens" class="token-row"></div>
-      <div id="lab-bpe-summary" style="font-size:0.84rem; color:var(--ink-muted);"></div>
-    </div>
-  </details>
-
-  <h3>2. Self-Attention (<code>Q &middot; K / &radic;d &rarr; V</code>) &amp; Encoder vs. Decoder</h3>
-  <p class="lang-en">
-    Think of Self-Attention like a <strong>restaurant matching table</strong> on the sentence <em>"The tired <strong>student</strong> opened her book and <strong>she</strong> smiled"</em>: the pronoun <strong>she</strong> broadcasts a <strong>Query (Q)</strong> (<em>"who is a singular feminine person earlier?"</em>), every earlier token advertises a <strong>Key (K)</strong> index tag (<code>student</code> = person/singular; <code>book</code> = object), high <code>Q&middot;K<sup>T</sup>/&radic;d</code> scores pull in <code>student</code>'s <strong>Value (V)</strong> payload via Softmax, and dozens of parallel attention heads track syntax, pronouns, and translation at once.
-  </p>
-  <p class="lang-en">
-    While <strong>Encoders (BERT)</strong> attend left &harr; right around <code>[MASK]</code> blanks (originally capped at <span class="metric">512</span> tokens — one page), modern <strong>Decoders (GPT / Claude / Gemini)</strong> mask future tokens on the right for causal left &rarr; right generation and scale with KV caching + FlashAttention past <span class="metric">1,000,000+</span> tokens.
-  </p>
-  <div class="zh-note lang-zh">
-    <span class="zh-label">Q/K/V 自注意力与编码器 vs. 解码器</span>
-    可以把自注意力想象成句子内部的“检索配对”：在“The tired student opened her book and she smiled”里，代词 <code>she</code> 发出<strong>查询请求 Query（Q）</strong>寻找前文的女性人物；<code>student</code> 和 <code>book</code> 各自亮出<strong>索引标签 Key（K）</strong>；匹配打分后，<code>she</code> 通过 Softmax 权重混入 <code>student</code> 携带的<strong>内容信息 Value（V）</strong>。同时，早期 BERT <strong>编码器</strong>一次只能看 <code>512</code> 个 token 并双向填空，而现代对话大模型使用<strong>因果解码器</strong>（配合 KV 缓存与 FlashAttention），上下文窗口已扩展 2,000 倍至 <code>1,000,000+</code> token。
-  </div>
-
-  <div class="table-wrap">
-    <table class="editorial-table">
-      <thead><tr><th>Family</th><th>Masking Rule</th><th>Best Suited For</th><th>Models</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Encoder-Only</strong></td><td>Bidirectional (Left &harr; Right around <code>[MASK]</code>)</td><td>GLUE tests, search ranking, embeddings, sentiment</td><td>BERT, RoBERTa, ALBERT</td></tr>
-        <tr><td><strong>Decoder-Only</strong></td><td>Causal (Left &rarr; Right, future masked)</td><td>Essays, coding, step-by-step chat, tool use</td><td>GPT-4, Claude, Gemini, Llama</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <figure class="editorial-figure">
-    <img src="{uris['encoder-vs-decoder']}" alt="Encoder BERT vs Decoder GPT/Claude/Gemini">
-    <figcaption>Figure 9 · Bidirectional Encoders (reading &amp; classification) vs. Causal Left-to-Right Decoders (generation &amp; reasoning).</figcaption>
-  </figure>
-  <figure class="editorial-figure">
-    <img src="{uris['scramble-to-attention']}" alt="Evolution from Random Scramble to Markov to Self-Attention">
-    <figcaption>Figure 10 · Sequence memory progression: 0-memory Word Scramble &rarr; 1–2 word Markov chains &rarr; Whole-sentence Self-Attention.</figcaption>
-  </figure>
-
-  <details class="appendix-lab">
-    <summary>Appendix C · Interactive Micro-Lab: Flip Word Order (<code>"a man bit the dog"</code> vs. <code>"a dog bit the man"</code>)</summary>
-    <div class="lab-body">
-      <div class="glossary-chips">
-        <button type="button" class="hw-chip" data-attn-sentence="a man bit the dog" aria-pressed="true">"a man bit the dog"</button>
-        <button type="button" class="hw-chip" data-attn-sentence="a dog bit the man" aria-pressed="false">"a dog bit the man"</button>
-      </div>
-      <div id="lab-attn-bars"></div>
-      <div id="lab-attn-note" style="font-size:0.84rem; color:var(--ink-muted); margin-top:6px;"></div>
-    </div>
-  </details>
-
-  <h3>3. Pretraining &rarr; SFT &rarr; RLHF, Scaling &amp; Modern Clever Hans Echoes</h3>
-  <p class="lang-en">
-    A purely pretrained base model only predicts plausible internet continuations — ask it a question and it might reply with another quiz question! Turning raw autocomplete into a reliable assistant takes three phases, yet even frontier models inherit Clever Hans flaws (confidently fabricating citations, <strong>sycophancy bias</strong> when RLHF raters reward flattering agreement, or failing directional reversals) unless grounded by external search, file reads, or test execution.
-  </p>
-  <div class="zh-note lang-zh">
-    <span class="zh-label">训练三部曲与现代“聪明汉斯”幻觉</span>
-    只做完预训练的基座模型只是个“网页续写机”——你问它一个问题，它可能继续帮你出下一道题。需要再经历<strong>监督微调（SFT）</strong>与<strong>人类偏好对齐（RLHF / DPO）</strong>，它才学会认真回答。但底层目标依然是“听起来像真的”：如果人类标注员偏爱顺着用户说话，RLHF 甚至会催生<strong>奉承偏见（Sycophancy）</strong>——唯有接入外部搜索、真实文件或代码运行验证，才能打破现代版“聪明汉斯”幻觉。
-  </div>
-
-  <div class="table-wrap">
-    <table class="editorial-table">
-      <thead><tr><th>Training Phase</th><th>Data Scale</th><th>Core Objective</th><th>Behavioral Shift</th></tr></thead>
-      <tbody>
-        <tr><td><strong>1. Pretraining</strong></td><td>Web, books, code (<code>10&sup1;&sup3;</code> tokens)</td><td>Predict next token (Chinchilla scaling)</td><td>Broad world knowledge, raw completion</td></tr>
-        <tr><td><strong>2. SFT</strong></td><td>Curated expert Q&amp;A (<code>10&#8309;</code> pairs)</td><td>Imitate helpful instruction format</td><td>Follows prompts and structured outputs</td></tr>
-        <tr><td><strong>3. RLHF / Reasoning</strong></td><td>Preference pairs + verifiable tasks</td><td>Align honesty, clarity &amp; scratchpad steps</td><td>Reasons step-by-step; still needs tool grounding</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <figure class="editorial-figure">
-    <img src="{uris['llm-training-alignment']}" alt="3-Phase LLM Training and Grounding Shield">
-    <figcaption>Figure 11 · Chinchilla scaling cuts next-token loss smoothly, yet external tool grounding separates fluency from verified truth.</figcaption>
-  </figure>
-
-  <details class="appendix-lab">
-    <summary>Appendix D · Interactive Micro-Lab: Scrub the Clever Hans <code>"not"</code> Cue Live (<code>77% &rarr; 53%</code>)</summary>
-    <div class="lab-body">
-      <label for="lab-cue-slider" style="font-size:0.86rem;"><strong>Spurious Cues Scrubbed: <span id="lab-cue-pct">0%</span></strong></label>
-      <input id="lab-cue-slider" type="range" min="0" max="100" value="0" style="margin:8px 0 10px;">
-      <div id="lab-cue-bars"></div>
-    </div>
-  </details>
-</section>
+</footer>
 """.strip()
 
 
-def build_part_4_code_and_ml5(uris: dict[str, str]) -> str:
-    return f"""
-<section id="part-4-code-and-ml5" class="doc-part">
-  <span class="part-tag">Part IV · Class Code &amp; Watch (~10 min)</span>
-  <h2>p5.js Text Deconstruction &amp; Teachable Machine (<code>ml5.js</code>)</h2>
-  <p class="lang-en">
-    On the creative coding side, Week 12 pairs JavaScript string manipulation (<code>splitTokens()</code>, <code>indexOf()</code>, regular expressions) with modern asynchronous loading in <code>p5.js 2.x</code> and <code>ml5.js 1.x</code>: use <code>async function setup()</code> with <code>await loadStrings(...)</code> or <code>await ml5.imageClassifier(modelURL + "model.json")</code> instead of legacy <code>preload()</code>, then stream predictions via <code>classifyStart(video, gotResult)</code>.
-  </p>
-  <div class="zh-note lang-zh">
-    <span class="zh-label">课堂代码与视觉分类异步架构</span>
-    在编程实践部分，第 12 周把字符串拆解（<code>splitTokens()</code>、<code>indexOf()</code>、正则清洗与词频/马尔可夫链）和 Teachable Machine 图像分类串联在一起。在 <code>p5.js 2.x</code> 与 <code>ml5.js 1.x</code> 中，不再使用旧版 <code>preload()</code>，而是直接在 <code>async function setup()</code> 中用 <code>await loadStrings(...)</code> 或 <code>await ml5.imageClassifier(modelURL + "model.json")</code> 异步加载模型并启动 <code>classifyStart()</code>。
-  </div>
-
-  <div class="table-wrap">
-    <table class="editorial-table">
-      <thead><tr><th>Class Resource</th><th>Core Concept / Role</th><th>Direct Link</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Week 05 Text Notes</strong></td><td>Official ICM text deconstruction syllabus</td><td><a href="https://github.com/ITPNYU/ICM-2026-Media/blob/master/weeks/05_text.md" target="_blank" rel="noopener noreferrer"><code>05_text.md</code> &#8599;</a></td></tr>
-        <tr><td><strong>MDN String &amp; RegEx</strong></td><td>String methods + interactive substitution testing</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String" target="_blank" rel="noopener noreferrer">MDN <code>String</code> &#8599;</a> · <a href="https://regex101.com/substitution" target="_blank" rel="noopener noreferrer">regex101 &#8599;</a></td></tr>
-        <tr><td><strong>Display Strings</strong></td><td>Substrings, <code>indexOf()</code>, character loops</td><td><a href="https://editor.p5js.org/icm4.0/sketches/Bx95ZWp2z" target="_blank" rel="noopener noreferrer"><code>Bx95ZWp2z</code> &#8599;</a></td></tr>
-        <tr><td><strong>Random Word Scramble</strong></td><td>Tokenize + uniform bag picks (Step 1 target)</td><td><a href="https://editor.p5js.org/icm4.0/sketches/cgHx2OeKd" target="_blank" rel="noopener noreferrer"><code>cgHx2OeKd</code> &#8599;</a> · <a href="https://drive.google.com/drive/folders/11CFgDQy2kaVU-VzTbNnmZjMqIVT1Im-m?usp=sharing" target="_blank" rel="noopener noreferrer">Text Samples &#8599;</a></td></tr>
-        <tr><td><strong>Count Words &amp; Word Chain</strong></td><td><code>splitTokens()</code> frequency map &amp; Markov transitions</td><td><a href="https://editor.p5js.org/icm4.0/sketches/-mE9aOLiU" target="_blank" rel="noopener noreferrer"><code>-mE9aOLiU</code> &#8599;</a> · <a href="https://editor.p5js.org/icm4.0/sketches/gqA1THrae" target="_blank" rel="noopener noreferrer"><code>gqA1THrae</code> &#8599;</a></td></tr>
-        <tr><td><strong>Teachable Machine + ml5</strong></td><td>Train classes &rarr; <code>model.json</code> &rarr; <code>classifyStart()</code></td><td><a href="https://www.youtube.com/watch?v=kwcillcWOg0" target="_blank" rel="noopener noreferrer">YouTube &#8599;</a> · <a href="https://editor.p5js.org/ml5/collections/pUzWMkdmE" target="_blank" rel="noopener noreferrer">Examples &#8599;</a> · <a href="https://github.com/ml5js/ml5-next-gen/blob/main/documentation.md" target="_blank" rel="noopener noreferrer">Docs &#8599;</a> · <a href="{LIVE_BASE}/studio.html">Live Studio</a></td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <figure class="editorial-figure">
-    <img src="{uris['p5-async-and-ml5-pipeline']}" alt="p5.js 2.x and ml5.js 1.x Async Classifier Workflow">
-    <figcaption>Figure 12 · Track A (p5.js text deconstruction) and Track B (Teachable Machine model.json &rarr; await ml5.imageClassifier) inside async setup().</figcaption>
-  </figure>
-</section>
-""".strip()
-
-
-def build_part_5_homework(uris: dict[str, str]) -> str:
-    return f"""
-<section id="part-5-homework-notes" class="doc-part">
-  <span class="part-tag">Part V · Homework Summary &amp; Reflection</span>
-  <h2>Delivering Homework-Mimi-04 Cleanly</h2>
-  <p class="lang-en">
-    Keep your final blog post concise and grounded in the five assignment steps below. When you are ready to draft or export Markdown, expand the quiet <strong>Appendix E</strong> worksheet drawer beneath the roadmap figure.
-  </p>
-  <div class="zh-note lang-zh">
-    <span class="zh-label">作业梳理与提交清单</span>
-    以下是本周作业的五个核心交付步骤；页面默认保持纯净阅读流，如需草拟笔记或一键导出博客与 Wiki 提交行，可展开图下方的<strong>附录 E（作业草稿工具）</strong>。
-  </div>
-
-  <ol class="editorial-list">
-    <li class="lang-en"><strong>Scramble Improvement Theory:</strong> Contrast 0-memory bag picks (<code>cgHx2OeKd</code>) against 1–2 word Markov chains (<code>gqA1THrae</code>), sentence boundary punctuation, or role tracking.</li>
-    <li class="lang-en"><strong>Quanta Reading &amp; Core Question:</strong> In the <a href="https://docs.google.com/document/d/1WF1rGVh9t6jCggUFQTteHmirTyC9Mp_6ZT8v11VmlbI/edit?usp=sharing" target="_blank" rel="noopener noreferrer">NYU Shared Doc &#8599;</a>, add 1 unique <strong>&#10003; Understand</strong> + 1 unique <strong>? Question</strong>, and write your answer to <em>"What does it mean to understand something?"</em></li>
-    <li class="lang-en"><strong>Teachable Machine + ml5.js Watch:</strong> Summarize how <code>model.json</code> loads asynchronously via <code>await ml5.imageClassifier()</code> and streams labels in <code>classifyStart()</code>.</li>
-    <li class="lang-en"><strong>Worksheet &amp; Final Project Seeds:</strong> Complete your copy of the <a href="https://docs.google.com/document/d/16xsTwD2CBUP5Te9x__YleCrIHl8PmCXa/edit?usp=sharing&amp;ouid=109387785994057335338&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">NYU Worksheet &#8599;</a> and gather six starter bins for your Final Project: <em>Questions · Code Samples · Images · Sounds · Colors · Text</em>.</li>
-    <li class="lang-en"><strong>Blog Post &amp; Wiki Entry:</strong> Publish your reflection and append <code>Your Name -- [Title of Blog Post](Link to Blog Post)</code> to <a href="https://github.com/ITPNYU/ICM-2026-Media/wiki/Homework-Mimi-04" target="_blank" rel="noopener noreferrer">Homework-Mimi-04 Wiki &#8599;</a>.</li>
-  </ol>
-
-  <figure class="editorial-figure">
-    <img src="{uris['week12-homework-flow']}" alt="5-Step Week 12 Homework Roadmap">
-    <figcaption>Figure 13 · Five assignment milestones from pre-reading theory through shared doc highlights, ml5 video, worksheet seeds, and Wiki link.</figcaption>
-  </figure>
-
-  <details class="appendix-drawer">
-    <summary>Appendix E · Interactive Homework Draft Builder, Progress Tracker &amp; Markdown/Wiki Exporter</summary>
-    <div class="lab-body">
-      <div class="btn-row">
-        <button type="button" id="hw-autofill-btn" class="btn btn-primary">Auto-Fill Concise Draft</button>
-        <button type="button" id="hw-reset-btn" class="btn">Reset Draft</button>
-      </div>
-
-      <div class="hw-progress-inline" aria-live="polite">
-        <div class="hw-progress-top">
-          <strong>Completion Progress</strong>
-          <span id="hw-overall-pill" class="progress-pill">0 / 5 done · 0%</span>
-        </div>
-        <div class="hw-progress-track"><div id="hw-progress-fill" class="hw-progress-fill"></div></div>
-      </div>
-
-      <div id="step-1" class="hw-block">
-        <div class="hw-step-head">
-          <h3>Step 1 · Random Word Scramble Theory</h3>
-          <span class="hw-step-badge" data-step-badge="1">To Do</span>
-        </div>
-        <div class="glossary-chips">
-          <button type="button" class="hw-chip" data-theory-id="markov-1">1-Word Markov Pairs</button>
-          <button type="button" class="hw-chip" data-theory-id="window-2">2-Word + Punctuation</button>
-          <button type="button" class="hw-chip" data-theory-id="syntax-role">Grammar Roles</button>
-        </div>
-        <textarea id="hw-theory-input" rows="3" placeholder="Explain how to move beyond random bag-of-words picks..."></textarea>
-      </div>
-
-      <div id="step-2" class="hw-block">
-        <div class="hw-step-head">
-          <h3>Step 2 · Reading Notes (1 &#10003;, 1 ?, and Meaning)</h3>
-          <span class="hw-step-badge" data-step-badge="2">To Do</span>
-        </div>
-        <div class="notes-grid">
-          <div class="note-box">
-            <label for="hw-understand-input">&#10003; 1 Thing I Understand</label>
-            <textarea id="hw-understand-input" rows="3" placeholder="Picked from §1–§5 above or your own wording..."></textarea>
-          </div>
-          <div class="note-box">
-            <label for="hw-question-input">? 1 Thing I Don't Understand</label>
-            <textarea id="hw-question-input" rows="3" placeholder="One genuine open question..."></textarea>
-          </div>
-        </div>
-        <div class="glossary-chips">
-          <button type="button" class="hw-chip" data-understanding-id="causal-test">Angle: Resists Cue Scrubbing</button>
-          <button type="button" class="hw-chip" data-understanding-id="generalize">Angle: Generalizes Beyond Test</button>
-          <button type="button" class="hw-chip" data-understanding-id="grounding">Angle: Form &rarr; Meaning</button>
-        </div>
-        <label for="hw-meaning-input" style="font-size:0.84rem; font-weight:600;">What does it mean to understand something?</label>
-        <textarea id="hw-meaning-input" rows="3" style="margin-top:5px;" placeholder="Contrast genuine comprehension against Clever Hans cues..."></textarea>
-        <label class="hw-check-row"><input type="checkbox" id="hw-gdoc-check"><span>Highlighted 1 &#10003; and 1 ? in the NYU shared Google Doc without repeating classmates.</span></label>
-      </div>
-
-      <div id="step-3" class="hw-block">
-        <div class="hw-step-head">
-          <h3>Step 3 · Teachable Machine &amp; ml5.js Video</h3>
-          <span class="hw-step-badge" data-step-badge="3">To Do</span>
-        </div>
-        <textarea id="hw-ml5-input" rows="2" placeholder="Takeaway on Teachable Machine model.json + ml5.imageClassifier..."></textarea>
-        <label class="hw-check-row"><input type="checkbox" id="hw-ml5-check"><span>Watched Coding Train <code>ml5.imageClassifier</code> video.</span></label>
-      </div>
-
-      <div id="step-4" class="hw-block">
-        <div class="hw-step-head">
-          <h3>Step 4 · Worksheet &amp; Final Project Seeds</h3>
-          <span class="hw-step-badge" data-step-badge="4">To Do</span>
-        </div>
-        <textarea id="hw-worksheet-input" rows="2" placeholder="Worksheet notes (splitTokens, regex, word_count, word_chain)..."></textarea>
-        <div class="glossary-chips" style="margin-top:10px;">
-          <button type="button" class="hw-chip" data-code-seed="week9-pixel-studio (RGBA grids)">+ Week 9 Pixel</button>
-          <button type="button" class="hw-chip" data-code-seed="week10-sound-studio (p5.sound + FFT)">+ Week 10 Sound</button>
-          <button type="button" class="hw-chip" data-code-seed="week11-sound-lab (Markov composition)">+ Week 11 Sound Lab</button>
-          <button type="button" class="hw-chip" data-code-seed="cgHx2OeKd + gqA1THrae + ml5.imageClassifier">+ Week 12 Text &amp; ml5</button>
-        </div>
-        <div class="project-grid">
-          <label>Questions <input id="hw-fp-questions" type="text" placeholder="Core question"></label>
-          <label>Code Samples <input id="hw-fp-code" type="text" placeholder="Sketches / libraries"></label>
-          <label>Images <input id="hw-fp-images" type="text" placeholder="Visual references"></label>
-          <label>Sounds <input id="hw-fp-sounds" type="text" placeholder="Audio textures"></label>
-          <label>Colors <input id="hw-fp-colors" type="text" placeholder="#111214, #5fb8a6, #d9a45b"></label>
-          <label>Text <input id="hw-fp-text" type="text" placeholder="Corpora / transcripts"></label>
-        </div>
-        <div id="hw-color-swatches" class="hw-swatches"></div>
-        <label class="hw-check-row"><input type="checkbox" id="hw-worksheet-check"><span>Finished the NYU Worksheet copy &amp; started gathering Final Project sources.</span></label>
-      </div>
-
-      <div id="step-5" class="hw-block">
-        <div class="hw-step-head">
-          <h3>Step 5 · Export Post &amp; GitHub Wiki Line</h3>
-          <span class="hw-step-badge" data-step-badge="5">To Do</span>
-        </div>
-        <div class="project-grid">
-          <label>Your Name <input id="hw-student-name" type="text" placeholder="Your Name"></label>
-          <label>Post Title <input id="hw-post-title" type="text" placeholder="Week 12: Text Deconstruction, Understanding & ml5.js"></label>
-          <label style="grid-column:1 / -1;">Published Blog URL <input id="hw-blog-url" type="url" placeholder="https://docs.google.com/..."></label>
-        </div>
-        <strong style="font-size:0.84rem;">Wiki Line for <code>Homework-Mimi-04</code>:</strong>
-        <div id="hw-wiki-preview" class="hw-wiki-box">Your Name -- [Week 12](https://link-to-your-blog-post)</div>
-        <textarea id="hw-blog-preview" rows="9" readonly aria-label="Assembled Markdown Blog Post"></textarea>
-        <div class="btn-row">
-          <button type="button" id="hw-copy-blog-btn" class="btn btn-primary">Copy Complete Post</button>
-          <button type="button" id="hw-copy-wiki-btn" class="btn">Copy Wiki Line</button>
-          <button type="button" id="hw-download-md-btn" class="btn">Download .md</button>
-          <button type="button" id="hw-share-btn" class="btn">Share</button>
-          <span id="hw-action-status" class="export-status" aria-live="polite"></span>
-        </div>
-        <label class="hw-check-row"><input type="checkbox" id="hw-wiki-check"><span>Added my link to <a href="https://github.com/ITPNYU/ICM-2026-Media/wiki/Homework-Mimi-04" target="_blank" rel="noopener noreferrer">Homework-Mimi-04 Wiki &#8599;</a>.</span></label>
-      </div>
-    </div>
-  </details>
-</section>
-""".strip()
-
-
-def build_part_6_manifest(uris: dict[str, str]) -> str:
-    return f"""
-<section id="part-6-manifest" class="doc-part">
-  <span class="part-tag">Part VI · Colophon &amp; Sealed File Manifest</span>
-  <h2>Companion Editions &amp; Verified Deliverables</h2>
-  <p class="lang-en">
-    This single HTML file (<code>week12-studio.html</code>) embeds all 14 illustrations, 4 corpora, and interactive micro-labs with zero external script or stylesheet dependencies — working identically over HTTPS or AirDropped offline as a local file. Machine-sealed SHA-256 digests live in <a href="{LIVE_BASE}/MANIFEST.json"><code>MANIFEST.json</code></a> (<code>week12.master-manifest.v1</code>).
-  </p>
-  <div class="zh-note lang-zh">
-    <span class="zh-label">单文件真相源与多端阅读版本</span>
-    本页面（<code>week12-studio.html</code>）已将全部 14 幅矢量插图、4 份课堂语料与离线交互实验室完整内嵌，不依赖任何外部脚本或样式表，无论在 GitHub Pages 在线访问还是隔空投送至 iPad / iPhone 本地打开均可正常阅读；所有交付物的 SHA-256 校验记录均封存於 <a href="{LIVE_BASE}/MANIFEST.json"><code>MANIFEST.json</code></a>。
-  </div>
-
-  <figure class="editorial-figure">
-    <img src="{uris['reading-manifest-map']}" alt="Week 12 4-Stage Reading Workflow">
-    <figcaption>Figure 14 · Four-stage reading loop: Map &rarr; Read &amp; Mark &rarr; Interactive Code &rarr; Obsidian / PDF / Anki FSRS-6 Retention.</figcaption>
-  </figure>
-
-  <div class="table-wrap">
-    <table class="editorial-table">
-      <thead><tr><th>Companion Edition</th><th>Format / Open-Source Stack</th><th>Endpoint</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Single-HTML Reading Manifest</strong></td><td>Self-contained HTML (14 SVGs, 4 corpora)</td><td><a href="{LIVE_BASE}/week12-studio.html"><code>week12-studio.html</code></a></td></tr>
-        <tr><td><strong>Sealed JSON Manifest</strong></td><td>Deterministic SHA-256 inventory</td><td><a href="{LIVE_BASE}/MANIFEST.json"><code>MANIFEST.json</code></a></td></tr>
-        <tr><td><strong>Zensical Portal</strong></td><td><code>Zensical 0.1.4</code> (MIT) multi-page + search</td><td><a href="{LIVE_BASE}/">{LIVE_BASE}/</a></td></tr>
-        <tr><td><strong>Readest EPUB3 Book</strong></td><td><code>Pandoc 3.14</code> &rarr; Readest TTS &amp; highlights</td><td><a href="{LIVE_BASE}/downloads/week12-modern-llm-guide.epub"><code>week12-modern-llm-guide.epub</code></a></td></tr>
-        <tr><td><strong>Typst Print/iPad PDF</strong></td><td><code>Typst 0.15.1</code> + CeTZ vector figure</td><td><a href="{LIVE_BASE}/downloads/week12-modern-llm-handout.pdf"><code>week12-modern-llm-handout.pdf</code></a></td></tr>
-        <tr><td><strong>Anki FSRS-6 Deck</strong></td><td><code>genanki</code> + <code>py-fsrs</code> (24 cards)</td><td><a href="{LIVE_BASE}/downloads/week12-modern-llm-cards.apkg"><code>week12-modern-llm-cards.apkg</code></a></td></tr>
-        <tr><td><strong>Webcam + Canvas Studio</strong></td><td><code>p5.js 2.3.4</code> + <code>ml5.js 1.4.0</code></td><td><a href="{LIVE_BASE}/studio.html"><code>studio.html</code></a></td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <p class="colophon-note">
-    Colophon · Obsidian Editorial Dark (<code>#111214</code>) · Original bilingual commentary (zero copyrighted full-text prose) · MIT License · <a href="{LIVE_BASE}/MANIFEST.json">MANIFEST.json</a>
-  </p>
-</section>
-""".strip()
-
-
-def build_ssot_controller_js() -> str:
+def build_controller_js() -> str:
     return r"""
 (function () {
   "use strict";
 
-  const LANG_STORAGE_KEY = "week12-text-studio:lang-mode:v1";
+  const THEME_KEY = "week12-text-studio:theme:v1";
+  const LANG_KEY = "week12-text-studio:lang-mode:v1";
 
-  function setLanguageMode(mode) {
-    const valid = mode === "en" || mode === "zh" || mode === "both" ? mode : "both";
-    document.documentElement.dataset.langMode = valid;
-    document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(btn.dataset.langBtn === valid));
+  const MARGIN_GLOSSARY = {
+    glue: "GLUE (2018): 9-task English reading comprehension benchmark created by NYU linguist Sam Bowman.",
+    bert: "BERT (Oct 2018): Google's bidirectional Transformer encoder recipe raising GLUE from 69.0 to 80.5.",
+    "clever-hans": "Clever Hans: Berlin horse that faked math by reading involuntary human posture micro-cues.",
+    "chinese-room": "Chinese Room: John Searle's thought experiment contrasting syntactic symbol rules with real understanding.",
+    embeddings: "Word Embeddings: Static vector word dictionaries blind to sentence-level word order.",
+    pretraining: "Pretraining & Fine-Tuning: Self-supervised word prediction across billions of words before task specialization.",
+    transformer: "Transformer (2017): Jakob Uszkoreit's non-sequential architecture processing all words via parallel self-attention.",
+    treelike: "Treelike Attention: Stacked attention heads linking verbs directly to distant subjects and objects.",
+    "masked-lm": "Masked LM: Bidirectional Mad-Libs prediction hiding ~15% of words and reading both left and right context.",
+    roberta: "RoBERTa & ALBERT: Scaled/refined BERT variants trading #1 GLUE rankings in 2019.",
+    linzen: "Tal Linzen: Distinguishes benchmark scaling tricks from scientifically testing syntactic understanding.",
+    spurious: "Spurious Cues: Accidental dataset patterns (like picking warrants containing 'not' for 61% accuracy).",
+    hans: "HANS: Diagnostic NLI suite designed by Tal Linzen's group to punish shallow word-overlap heuristics.",
+    "adv-filter": "Adversarial Filtering (Yejin Choi): Scrubbing predictable surface patterns while preserving human solvability.",
+    superglue: "SuperGLUE (2019): Harder follow-up comprehension suite built after BERT beat GLUE human baselines.",
+  };
+
+  function setTheme(theme) {
+    const valid = theme === "paper" ? "paper" : "dark";
+    document.documentElement.dataset.theme = valid;
+    document.querySelectorAll("[data-theme-btn]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.themeBtn === valid));
     });
-    try {
-      window.localStorage.setItem(LANG_STORAGE_KEY, valid);
-    } catch (_err) {
-      // ignore storage failures
-    }
+    try { window.localStorage.setItem(THEME_KEY, valid); } catch (_e) {}
   }
 
-  function renderMarkovLab() {
+  function setLangMode(mode) {
+    const valid = mode === "en" || mode === "zh" || mode === "both" ? mode : "both";
+    document.documentElement.dataset.langMode = valid;
+    document.querySelectorAll("[data-lang-btn]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.langBtn === valid));
+    });
+    try { window.localStorage.setItem(LANG_KEY, valid); } catch (_e) {}
+  }
+
+  function renderPlateScramble() {
     const core = window.Week12Core;
     const corpora = window.__W12_CORPORA__ || {};
     if (!core) return;
@@ -1471,204 +1822,281 @@ def build_ssot_controller_js() -> str:
     const scrambled = core.scrambleWords(text, { length: 22, seed });
     const chain = core.buildMarkovChain(text, { order });
     const markov = core.generateMarkov(chain, { length: 22, seed });
-    const freqs = core.sortedWordFrequencies(text).slice(0, 8);
+    const freqs = core.sortedWordFrequencies(text).slice(0, 7);
 
     scrambleOut.textContent = scrambled.join(" ");
     markovOut.textContent = markov.join(" ");
     if (topOut) {
-      topOut.innerHTML = "<strong>Top words:</strong> " + freqs.map((entry) => `<code>${entry.word} (${entry.count})</code>`).join(" ");
+      topOut.innerHTML = "<strong>Most frequent corpus tokens:</strong> " + freqs.map((e) => `<code>${e.word} (${e.count})</code>`).join(" ");
     }
   }
 
-  function renderBpeLab(raw) {
+  function renderPlateWordOrder(sentence) {
+    const core = window.Week12Core;
+    if (!core) return;
+    const res = core.computeSyntaxAttention(sentence);
+    const tokIds = ["tok-0", "tok-1", "tok-2", "tok-3", "tok-4"];
+    res.tokens.forEach((tok, idx) => {
+      const el = document.getElementById(tokIds[idx]);
+      if (el) el.textContent = tok;
+    });
+    const subjPct = Math.round(res.subjectWeight * 100);
+    const objPct = Math.round(res.objectWeight * 100);
+    const subjName = res.subject ? res.subject.token : "man";
+    const objName = res.object ? res.object.token : "dog";
+
+    const subjLabel = document.getElementById("arc-subj-label");
+    const objLabel = document.getElementById("arc-obj-label");
+    const subjArc = document.getElementById("arc-subj");
+    const objArc = document.getElementById("arc-obj");
+    const svgSum = document.getElementById("svg-attn-summary");
+    const capNote = document.getElementById("lab-attn-note");
+
+    if (subjLabel) subjLabel.textContent = `subject (${subjName}): ${subjPct}%`;
+    if (objLabel) objLabel.textContent = `object (${objName}): ${objPct}%`;
+    if (subjArc) subjArc.setAttribute("stroke-width", String((1.8 + res.subjectWeight * 4.2).toFixed(1)));
+    if (objArc) objArc.setAttribute("stroke-width", String((1.4 + res.objectWeight * 4.2).toFixed(1)));
+    if (svgSum) svgSum.textContent = `Subject = ${subjName} · Verb = ${res.verbToken || "bit"} · Object = ${objName}`;
+    if (capNote) capNote.textContent = `Verb "${res.verbToken || "bit"}" -> Subject "${subjName}" (${subjPct}%) vs. Object "${objName}" (${objPct}%).`;
+  }
+
+  function renderPlateSlope(pctValue) {
+    const core = window.Week12Core;
+    if (!core) return;
+    const res = core.simulateCueScrub(Number(pctValue));
+    const pctEl = document.getElementById("lab-cue-pct");
+    const axisEl = document.getElementById("slope-right-axis");
+    const lineEl = document.getElementById("slope-bert-line");
+    const dotEl = document.getElementById("slope-bert-dot");
+    const labelEl = document.getElementById("slope-bert-right-label");
+    const calloutEl = document.getElementById("slope-callout");
+
+    const yPos = 200 - (res.bertScore - 50) * 5;
+    const delta = (res.bertScore - 77).toFixed(1);
+    if (pctEl) pctEl.textContent = `${res.scrubPercent}%`;
+    if (axisEl) axisEl.textContent = res.scrubPercent === 0 ? "WITH CUES (0% SCRUBBED)" : `${res.scrubPercent}% CUES SCRUBBED`;
+    if (lineEl) lineEl.setAttribute("y2", String(yPos.toFixed(1)));
+    if (dotEl) dotEl.setAttribute("cy", String(yPos.toFixed(1)));
+    if (labelEl) {
+      labelEl.setAttribute("y", String((yPos + 4).toFixed(1)));
+      labelEl.textContent = `${res.bertScore.toFixed(1)} · BERT (${delta})`;
+    }
+    if (calloutEl) {
+      calloutEl.textContent = res.scrubPercent === 0
+        ? "Surface 'not' cue intact — BERT appears near human"
+        : `Clever Hans Drop: ${delta} pts toward coin-flip baseline`;
+    }
+  }
+
+  function renderPlateBpe(raw) {
     const core = window.Week12Core;
     if (!core) return;
     const tokensEl = document.getElementById("lab-bpe-tokens");
-    const summaryEl = document.getElementById("lab-bpe-summary");
-    if (!tokensEl || !summaryEl) return;
+    const sumEl = document.getElementById("lab-bpe-summary");
+    if (!tokensEl || !sumEl) return;
     const res = core.bpeToyTokenize(String(raw || ""));
     tokensEl.innerHTML = "";
     res.tokens.forEach((tok, idx) => {
-      const chip = document.createElement("span");
-      chip.className = "token-chip";
-      chip.innerHTML = `<strong>${tok.replace(/</g, "&lt;")}</strong><span>id:${res.ids[idx]}</span>`;
-      tokensEl.appendChild(chip);
+      const unit = document.createElement("span");
+      unit.className = "token-unit";
+      unit.innerHTML = `<strong>${tok.replace(/</g, "&lt;")}</strong><span>id ${res.ids[idx]}</span>`;
+      tokensEl.appendChild(unit);
     });
-    summaryEl.textContent = `Characters: ${res.charCount} | Subwords: ${res.tokenCount} | Ids: [${res.ids.join(", ")}]`;
+    sumEl.textContent = `${res.charCount} chars -> ${res.tokenCount} subwords [${res.ids.join(", ")}]`;
   }
 
-  function renderAttentionLab(sentence) {
-    const core = window.Week12Core;
-    if (!core) return;
-    const barsEl = document.getElementById("lab-attn-bars");
-    const noteEl = document.getElementById("lab-attn-note");
-    if (!barsEl || !noteEl) return;
-    const res = core.computeSyntaxAttention(sentence);
-    barsEl.innerHTML = "";
-    res.focusWeights.forEach((item) => {
-      const pct = Math.round(item.weight * 100);
-      const color = item.role === "subject" ? "#5fb8a6" : item.role === "object" ? "#7aa7d9" : "#d9a45b";
-      const row = document.createElement("div");
-      row.className = "bar-row";
-      row.innerHTML = `<span><code>${item.token}</code> (${item.role})</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color};"></div></div><span>${pct}%</span>`;
-      barsEl.appendChild(row);
+  function initTapToMarkMarginalia() {
+    let selectedP = null;
+    const bar = document.getElementById("mark-floating-bar");
+    const uBtn = document.getElementById("bar-mark-understand");
+    const qBtn = document.getElementById("bar-mark-question");
+    const cBtn = document.getElementById("bar-mark-clear");
+    if (!bar) return;
+
+    function clearSelection() {
+      if (selectedP) selectedP.removeAttribute("data-selected");
+      selectedP = null;
+      bar.hidden = true;
+    }
+
+    document.querySelectorAll(".markable-p").forEach((p) => {
+      p.addEventListener("click", (evt) => {
+        if (evt.target && evt.target.closest("button, a")) return;
+        if (selectedP === p) {
+          clearSelection();
+          return;
+        }
+        if (selectedP) selectedP.removeAttribute("data-selected");
+        selectedP = p;
+        p.dataset.selected = "true";
+        bar.hidden = false;
+      });
     });
-    noteEl.textContent = `Verb "${res.verbToken || "bit"}" -> Subject "${res.subject ? res.subject.token : "-"}" (${Math.round(res.subjectWeight * 100)}%) vs. Object "${res.object ? res.object.token : "-"}" (${Math.round(res.objectWeight * 100)}%).`;
-  }
 
-  function renderCueLab(pctValue) {
-    const core = window.Week12Core;
-    if (!core) return;
-    const res = core.simulateCueScrub(Number(pctValue) || 0);
-    const pctEl = document.getElementById("lab-cue-pct");
-    const barsEl = document.getElementById("lab-cue-bars");
-    if (pctEl) pctEl.textContent = `${res.scrubPercent}%`;
-    if (!barsEl) return;
-    const items = [
-      ["Human Baseline", res.humanScore, "#5fb8a6"],
-      ["BERT Score", res.bertScore, "#7aa7d9"],
-      ["Word 'not' Only", res.cueOnlyBaseline, "#d9a45b"],
-      ["Coin Flip", res.randomBaseline, "#8b919c"],
-    ];
-    barsEl.innerHTML = items.map(([label, score, color]) => `
-      <div class="bar-row">
-        <span>${label}</span>
-        <div class="bar-track"><div class="bar-fill" style="width:${score}%;background:${color};"></div></div>
-        <span>${score}%</span>
-      </div>
-    `).join("");
-  }
+    function applyMark(kind) {
+      if (!selectedP) return;
+      selectedP.dataset.markKind = kind;
+      const text = selectedP.innerText.replace(/\s+/g, " ").trim();
+      const targetId = kind === "understand" ? "hw-understand-input" : "hw-question-input";
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.value = kind === "understand" ? text : `Question on ${selectedP.dataset.sec || "reading"}: ${text}`;
+        target.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      clearSelection();
+    }
 
-  function initScrollSpy() {
-    const links = Array.from(document.querySelectorAll("[data-toc-link]"));
-    if (!links.length || typeof IntersectionObserver === "undefined") return;
-    const map = new Map();
-    links.forEach((a) => {
-      const target = document.getElementById(a.dataset.tocLink);
-      if (target) map.set(target, a);
+    uBtn?.addEventListener("click", () => applyMark("understand"));
+    qBtn?.addEventListener("click", () => applyMark("question"));
+    cBtn?.addEventListener("click", () => {
+      if (selectedP) selectedP.removeAttribute("data-mark-kind");
+      clearSelection();
     });
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-      if (!visible.length) return;
-      const activeLink = map.get(visible[0].target);
-      if (!activeLink) return;
-      links.forEach((l) => l.classList.remove("is-active"));
-      activeLink.classList.add("is-active");
-    }, { rootMargin: "-60px 0px -65% 0px", threshold: 0.01 });
-    map.forEach((_a, el) => observer.observe(el));
   }
 
-  function initReadProgress() {
+  function initProgressHairline() {
     const bar = document.getElementById("read-progress-bar");
     if (!bar) return;
-    let raf = 0;
     const update = () => {
-      raf = 0;
-      const doc = document.documentElement;
-      const scrollable = Math.max(1, doc.scrollHeight - window.innerHeight);
-      const pct = Math.max(0, Math.min(100, (window.scrollY / scrollable) * 100));
+      const h = document.documentElement;
+      const max = Math.max(1, h.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
       bar.style.width = `${pct.toFixed(1)}%`;
     };
-    window.addEventListener("scroll", () => {
-      if (!raf) raf = window.requestAnimationFrame(update);
-    }, { passive: true });
+    window.addEventListener("scroll", update, { passive: true });
     update();
   }
 
   window.addEventListener("DOMContentLoaded", () => {
     try {
-      const savedLang = window.localStorage.getItem(LANG_STORAGE_KEY);
-      if (savedLang) setLanguageMode(savedLang);
-    } catch (_err) {
-      // ignore
-    }
+      const t = window.localStorage.getItem(THEME_KEY);
+      if (t) setTheme(t);
+      const l = window.localStorage.getItem(LANG_KEY);
+      if (l) setLangMode(l);
+    } catch (_e) {}
 
-    document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
-      btn.addEventListener("click", () => setLanguageMode(btn.dataset.langBtn));
+    document.querySelectorAll("[data-theme-btn]").forEach((b) => {
+      b.addEventListener("click", () => setTheme(b.dataset.themeBtn));
+    });
+    document.querySelectorAll("[data-lang-btn]").forEach((b) => {
+      b.addEventListener("click", () => setLangMode(b.dataset.langBtn));
     });
 
-    document.getElementById("lab-run-markov-btn")?.addEventListener("click", renderMarkovLab);
-    document.getElementById("lab-corpus-select")?.addEventListener("change", renderMarkovLab);
-    document.getElementById("lab-markov-order")?.addEventListener("change", renderMarkovLab);
+    // Glossary term inline margin reveal
+    document.querySelectorAll(".term-trigger").forEach((btn) => {
+      const toggleTerm = (evt) => {
+        evt.stopPropagation();
+        const art = btn.closest("article");
+        const secId = art ? art.id : "";
+        const box = secId ? document.querySelector(`[data-margin-glossary="${secId}"]`) : null;
+        if (!box) return;
+        const term = btn.dataset.term;
+        if (!box.hidden && box.dataset.activeTerm === term) {
+          box.hidden = true;
+          box.dataset.activeTerm = "";
+          return;
+        }
+        box.dataset.activeTerm = term;
+        box.textContent = MARGIN_GLOSSARY[term] || "";
+        box.hidden = !box.textContent;
+      };
+      btn.addEventListener("click", toggleTerm);
+      btn.addEventListener("keydown", (evt) => {
+        if (evt.key === "Enter" || evt.key === " ") {
+          evt.preventDefault();
+          toggleTerm(evt);
+        }
+      });
+    });
 
+    // Plate I
+    document.getElementById("lab-corpus-select")?.addEventListener("change", renderPlateScramble);
+    document.getElementById("lab-run-markov-btn")?.addEventListener("click", () => {
+      const seedEl = document.getElementById("lab-seed-input");
+      if (seedEl) seedEl.value = String((Number(seedEl.value) || 42) + 7);
+      renderPlateScramble();
+    });
+    document.querySelectorAll("[data-markov-order-btn]").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("[data-markov-order-btn]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        const ord = document.getElementById("lab-markov-order");
+        if (ord) ord.value = b.dataset.markovOrderBtn;
+        renderPlateScramble();
+      });
+    });
+    renderPlateScramble();
+
+    // Plate III
+    document.querySelectorAll("[data-attn-sentence]").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("[data-attn-sentence]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        renderPlateWordOrder(b.dataset.attnSentence);
+      });
+    });
+    renderPlateWordOrder("a man bit the dog");
+
+    // Plate V
+    const slider = document.getElementById("lab-cue-slider");
+    slider?.addEventListener("input", () => renderPlateSlope(slider.value));
+    renderPlateSlope(slider ? slider.value : 100);
+
+    // Plate VI
     const bpeInput = document.getElementById("lab-bpe-input");
-    bpeInput?.addEventListener("input", () => renderBpeLab(bpeInput.value));
-    document.querySelectorAll("[data-bpe-preset]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (bpeInput) bpeInput.value = btn.dataset.bpePreset;
-        renderBpeLab(btn.dataset.bpePreset);
+    bpeInput?.addEventListener("input", () => renderPlateBpe(bpeInput.value));
+    document.querySelectorAll("[data-bpe-preset]").forEach((b) => {
+      b.addEventListener("click", () => {
+        if (bpeInput) bpeInput.value = b.dataset.bpePreset;
+        renderPlateBpe(b.dataset.bpePreset);
       });
     });
+    renderPlateBpe(bpeInput ? bpeInput.value : "strawberry");
 
-    document.querySelectorAll("[data-attn-sentence]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-attn-sentence]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-        renderAttentionLab(btn.dataset.attnSentence);
-      });
-    });
-
-    const cueSlider = document.getElementById("lab-cue-slider");
-    cueSlider?.addEventListener("input", () => renderCueLab(cueSlider.value));
-
-    renderMarkovLab();
-    renderBpeLab(bpeInput ? bpeInput.value : "strawberry");
-    renderAttentionLab("a man bit the dog");
-    renderCueLab(cueSlider ? cueSlider.value : 0);
-    initScrollSpy();
-    initReadProgress();
+    initTapToMarkMarginalia();
+    initProgressHairline();
   });
 })();
 """.strip()
 
 
 def build_master_html() -> Path:
-    uris = build_diagram_uris()
-    icon_uri = encode_svg_data_uri(ROOT_DIR / "icons" / "icon.svg")
-    css = build_css()
     corpora_json = build_corpora_json()
+    css = build_css()
+    icon_uri = encode_svg_data_uri(ROOT_DIR / "icons" / "icon.svg")
     core_js = safe_inline_js((ROOT_DIR / "text-core.js").read_text(encoding="utf-8"))
     hw_js = safe_inline_js((ROOT_DIR / "homework-app.js").read_text(encoding="utf-8"))
-    controller_js = safe_inline_js(build_ssot_controller_js())
+    controller_js = safe_inline_js(build_controller_js())
 
     html_doc = f"""<!DOCTYPE html>
-<html lang="en" data-ssot="true" data-portable="true" data-manifest-doc="true" data-lang-mode="both">
+<html lang="en" data-ssot="true" data-portable="true" data-manifest-doc="true" data-philosophy="tufte-distill-explorable" data-theme="dark" data-lang-mode="both">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#111214">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0f1012">
   <link rel="icon" type="image/svg+xml" href="{icon_uri}">
-  <title>Week 12 · Illustrated Reading Manifest (Homework-Mimi-04)</title>
+  <title>Do Machines Understand Language? — Week 12 Explorable Reading Manifest</title>
   <style>
 {css}
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#part-2-main-reading">Skip to Main Homework Reading</a>
+  <a class="skip-link" href="#part-2-main-reading">Skip to Main Reading (§1–§5)</a>
+  {build_masthead()}
 
-  <header class="masthead">
-    <div class="masthead-inner">
-      <span class="masthead-title">WEEK 12 · ILLUSTRATED READING MANIFEST</span>
-      <div class="lang-switch" role="group" aria-label="Language toggle">
-        <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
-        <button type="button" class="lang-btn" data-lang-btn="zh" aria-pressed="false">中文</button>
-        <button type="button" class="lang-btn" data-lang-btn="both" aria-pressed="true">EN+中文</button>
-      </div>
-    </div>
-    <div class="read-progress-track" aria-hidden="true"><div id="read-progress-bar" class="read-progress-bar"></div></div>
-  </header>
+  <main class="pub-container">
+    {build_opening_spread()}
+    {build_part_1_before_reading()}
+    {build_part_2_main_reading()}
+    {build_part_3_modern_llms()}
+    {build_part_4_code_and_ml5()}
+    {build_part_5_homework_appendix()}
+    {build_colophon()}
+  </main>
 
-  <div class="doc-shell">
-    {build_toc_rail()}
-    <main class="doc-main">
-      {build_header()}
-      {build_part_1_before_reading(uris)}
-      {build_part_2_main_reading(uris)}
-      {build_part_3_modern_llms(uris)}
-      {build_part_4_code_and_ml5(uris)}
-      {build_part_5_homework(uris)}
-      {build_part_6_manifest(uris)}
-    </main>
+  <div id="mark-floating-bar" class="mark-floating-bar" role="toolbar" aria-label="Mark paragraph for homework" hidden>
+    <button type="button" id="bar-mark-understand" class="bar-btn is-understand">✓ Understand</button>
+    <button type="button" id="bar-mark-question" class="bar-btn is-question">? Question</button>
+    <button type="button" id="bar-mark-clear" class="bar-btn">Clear</button>
   </div>
 
   <script>window.__W12_CORPORA__ = {corpora_json};</script>
@@ -1689,13 +2117,14 @@ def build_master_html() -> Path:
     dist_dir = ROOT_DIR / "dist"
     if dist_dir.is_dir():
         (dist_dir / "week12-studio.html").write_text(html_doc, encoding="utf-8")
+        (dist_dir / "index.html").write_text(html_doc, encoding="utf-8")
     return out_path
 
 
 def seal_master_manifest(ssot_path: Path) -> Path:
     deliverable_specs: list[tuple[str, str, str, str]] = [
-        ("week12-studio-ssot", "Single-HTML Editorial Manifest Source of Truth", "week12-studio.html", "html"),
-        ("zensical-portal-home", "Multi-Page Zensical Portal Entry", "portal/index.md", "md"),
+        ("week12-studio-ssot", "Single-HTML Tufte + Distill.pub Front Page Manifest", "week12-studio.html", "html"),
+        ("zensical-portal-home", "Multi-Page Zensical Portal Entry (/portal/)", "portal/index.md", "md"),
         ("epub3-book", "Readest EPUB3 Bilingual Book", "downloads/week12-modern-llm-guide.epub", "epub"),
         ("typst-handout-pdf", "Typst Print & iPad Handout PDF", "downloads/week12-modern-llm-handout.pdf", "pdf"),
         ("anki-fsrs6-deck", "24-Card Anki FSRS-6 Spaced-Recall Deck", "downloads/week12-modern-llm-cards.apkg", "apkg"),
@@ -1728,28 +2157,32 @@ def seal_master_manifest(ssot_path: Path) -> Path:
         "id": "week12-homework-mimi-04",
         "title": "Week 12 · Text Deconstruction, Understanding & Modern LLMs",
         "course": "NYU ITP ICM-2026-Media (Homework-Mimi-04)",
-        "theme": "obsidian-editorial-dark",
+        "theme": "tufte-darkroom-and-warm-paper",
         "languages": ["en", "zh-Hans"],
         "single_html_ssot": {
             "path": "week12-studio.html",
+            "front_page_url": f"{LIVE_BASE}/",
             "live_url": f"{LIVE_BASE}/week12-studio.html",
             "sha256": sha256_file(ssot_path),
             "size_bytes": ssot_path.stat().st_size,
-            "layout": "linear-editorial-manifest",
-            "embedded_svgs": len(DIAGRAM_FILES),
+            "layout": "tufte-distill-explorable-manifest",
+            "themes": ["dark", "paper"],
+            "inline_plates": 8,
             "embedded_corpora": len(CORPORA_NAMES),
             "offline_zero_external_deps": True,
             "sections": [
-                "I. Before Reading",
+                "0. Opening Spread & Simplified Manifest",
+                "I. Before Reading (Scramble vs. Markov)",
                 "II. Main Reading (§1–§5)",
                 "III. Modern LLM Foundations",
-                "IV. Class Code & ml5.js",
-                "V. Homework Summary & Reflection",
-                "VI. Colophon & Sealed File Manifest",
+                "IV. Watch, Code & Official Resources",
+                "V. Quiet Homework Sheet & Export",
+                "VI. Colophon & Sealed Artifacts",
             ],
         },
         "companion_endpoints": {
-            "portal_url": f"{LIVE_BASE}/",
+            "front_page_url": f"{LIVE_BASE}/",
+            "portal_url": f"{LIVE_BASE}/portal/",
             "manifest_url": f"{LIVE_BASE}/MANIFEST.json",
             "homework_url": f"{LIVE_BASE}/homework.html",
             "studio_url": f"{LIVE_BASE}/studio.html",

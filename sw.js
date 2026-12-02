@@ -1,9 +1,10 @@
-const CACHE_NAME = "week12-text-studio-v8";
+const CACHE_NAME = "week12-text-studio-v9";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./week12-studio.html",
   "./MANIFEST.json",
+  "./portal/",
   "./reader.html",
   "./homework.html",
   "./homework-app.js",

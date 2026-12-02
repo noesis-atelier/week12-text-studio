@@ -1,19 +1,19 @@
-# Week 12 · Modern LLM & Reading Studio
+# Week 12 · Do Machines Understand Language?
 
-Bilingual (**English + 中文**) SOTA **Zensical** multi-page learning studio, **Readest EPUB3** book, Modern LLM Foundations, and interactive `p5.js` + `ml5.js` sandbox for **NYU ITP ICM Week 12 (`Homework-Mimi-04`)**.
+**Live Front Page (`/`):** A serene **Tufte + Distill.pub Explorable Publication** (`week12-studio.html`) in **Obsidian Darkroom** + **Warm Editorial Paper** modes, featuring right-margin `中文` sidenotes & researcher citations, 8 inline explorable SVG plates (interactive Scramble/Markov, live word-order syntax arcs, live `"not"` cue-scrub slopegraph, inline BPE tokenizer), tap-to-mark marginalia, and zero external dependencies.
 
-## One Single HTML Source of Truth & Clean Sealed Manifest
+## Direct Live Links (Mac, iPad & iPhone)
 
-- **[Open Single-HTML Editorial Manifest (`week12-studio.html` · 1-File Source of Truth)](https://noesis-atelier.github.io/week12-text-studio/week12-studio.html)** — Zero external scripts/CSS, zero dashboard clutter. Single-column linear Editorial Manifest centered on the full bilingual **`§1–§5` Homework Reading Guide** + Modern LLM Foundations, collapsible offline micro-labs, 14 dark SVGs, 4 text corpora, and Wiki exporter (works live via HTTPS, iPhone/iPad, and AirDrop).
-- **[Clean Sealed Manifest (`MANIFEST.json`)](https://noesis-atelier.github.io/week12-text-studio/MANIFEST.json)** — Machine-verified SHA-256 catalog (`week12.master-manifest.v1`) pinning `week12-studio.html`, every companion output, SVG, corpus, and SOTA tool version.
+- **[Open Live Front Page · Tufte + Distill Reading Manifest (`/` & `week12-studio.html`)](https://noesis-atelier.github.io/week12-text-studio/)** *(identical single-file copy at [`week12-studio.html`](https://noesis-atelier.github.io/week12-text-studio/week12-studio.html))*
+- **[Clean Sealed Manifest (`MANIFEST.json`)](https://noesis-atelier.github.io/week12-text-studio/MANIFEST.json)** — Machine-verified SHA-256 catalog (`week12.master-manifest.v1`) pinning `week12-studio.html`, every companion format, SVG, corpus, and SOTA tool version.
 
-## Companion Views & Offline Downloads (Mac, iPad & iPhone)
+## Companion Multi-Page Portal & Offline Study Editions
 
-- **[Open Live Zensical SOTA Portal (Organized Sidebar + Search + EN/中文 Tabs)](https://noesis-atelier.github.io/week12-text-studio/)** — Multi-page chapter portal (`§1`–`§5` *Quanta* guide, **Modern LLM Foundations**, Understand-Anything Mermaid knowledge graph, SOTA Open-Source Stack, and 5-step homework roadmap)
+- **[Multi-Page Zensical SOTA Portal (`/portal/`)](https://noesis-atelier.github.io/week12-text-studio/portal/)** — Searchable chapter edition (`§1`–`§5`, Modern LLM Foundations, Understand-Anything Mermaid graph, SOTA Open-Source Stack)
 - **[1-Tap Download: Readest EPUB3 Book (`week12-modern-llm-guide.epub`)](https://noesis-atelier.github.io/week12-text-studio/downloads/week12-modern-llm-guide.epub)** — Open directly in **Readest** (Mac / iPhone / iPad) for TTS audio, highlights, TOC, 14 embedded dark SVGs, and adaptive themes
 - **[1-Tap Download: Typst Print/iPad PDF Handout (`week12-modern-llm-handout.pdf`)](https://noesis-atelier.github.io/week12-text-studio/downloads/week12-modern-llm-handout.pdf)** — Clean printable & Apple Pencil study sheet with Modern LLM Foundations and EN + 中文 key
 - **[1-Tap Download: Anki FSRS-6 Deck (`week12-modern-llm-cards.apkg`)](https://noesis-atelier.github.io/week12-text-studio/downloads/week12-modern-llm-cards.apkg)** — 24 active-recall & cloze flashcards spanning *Quanta* reading, BPE `"strawberry"`, `Q/K/V`, `RLHF`, and `ml5.js`
-- **[Open Interactive p5.js + ml5.js Studio + Tab 5 Modern LLM Lab](https://noesis-atelier.github.io/week12-text-studio/studio.html)** · **[5-Step Homework Hub](https://noesis-atelier.github.io/week12-text-studio/homework.html)** · **[Classic Reader](https://noesis-atelier.github.io/week12-text-studio/reader.html)** · **[Portable Copy](https://noesis-atelier.github.io/week12-text-studio/portable.html)**
+- **[Open Interactive p5.js + ml5.js Webcam Studio](https://noesis-atelier.github.io/week12-text-studio/studio.html)** · **[5-Step Homework Hub](https://noesis-atelier.github.io/week12-text-studio/homework.html)** · **[Classic Reader](https://noesis-atelier.github.io/week12-text-studio/reader.html)** · **[Portable Copy](https://noesis-atelier.github.io/week12-text-studio/portable.html)**
 
 ![GLUE Benchmark Jump](diagrams/sec1-glue-leap-chart.svg)
 

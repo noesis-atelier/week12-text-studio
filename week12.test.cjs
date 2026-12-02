@@ -13,7 +13,7 @@ const readerApp = require(path.join(ROOT_DIR, "reader-app.js"));
 const homeworkApp = require(path.join(ROOT_DIR, "homework-app.js"));
 const { buildAll } = require(path.join(ROOT_DIR, "scripts", "build.cjs"));
 
-test("build.cjs emits dist/ companion routes and standalone offline portable.html without clobbering Zensical portal", () => {
+test("build.cjs promotes week12-studio.html to dist/index.html alongside Zensical dist/portal/ without clobbering", () => {
   const res = buildAll();
   assert.ok(res.portableBytes > 100000, "portable.html must inline assets cleanly");
   for (const rel of [
@@ -23,6 +23,7 @@ test("build.cjs emits dist/ companion routes and standalone offline portable.htm
     "dist/index.html",
     "dist/week12-studio.html",
     "dist/MANIFEST.json",
+    "dist/portal/index.html",
     "dist/reader.html",
     "dist/homework.html",
     "dist/homework-app.js",
@@ -37,21 +38,26 @@ test("build.cjs emits dist/ companion routes and standalone offline portable.htm
   ]) {
     assert.equal(fs.existsSync(path.join(ROOT_DIR, rel)), true, `Missing build artifact: ${rel}`);
   }
+  assert.equal(
+    fs.readFileSync(path.join(ROOT_DIR, "dist", "index.html"), "utf8"),
+    fs.readFileSync(path.join(ROOT_DIR, "week12-studio.html"), "utf8"),
+    "dist/index.html front page must match week12-studio.html"
+  );
 });
 
-test("Zensical SOTA portal builds cleanly into dist/ with bilingual tabs, LLM Foundations & EPUB3", () => {
+test("Zensical SOTA portal builds cleanly into dist/portal/ with bilingual tabs, LLM Foundations & EPUB3", () => {
   assert.equal(fs.existsSync(path.join(ROOT_DIR, "zensical.toml")), true, "Missing zensical.toml");
-  const zensicalHome = fs.readFileSync(path.join(ROOT_DIR, "dist", "index.html"), "utf8");
-  assert.ok(zensicalHome.includes("md-sidebar"), "dist/index.html must be Zensical SOTA multi-page portal");
-  assert.ok(zensicalHome.includes("Modern LLM"), "dist/index.html must include Modern LLM navigation");
-  assert.ok(zensicalHome.includes("中文 Reading Helper"), "dist/index.html must include bilingual 中文 tab");
+  const zensicalHome = fs.readFileSync(path.join(ROOT_DIR, "dist", "portal", "index.html"), "utf8");
+  assert.ok(zensicalHome.includes("md-sidebar"), "dist/portal/index.html must be Zensical SOTA multi-page portal");
+  assert.ok(zensicalHome.includes("Modern LLM"), "dist/portal/index.html must include Modern LLM navigation");
+  assert.ok(zensicalHome.includes("中文 Reading Helper"), "dist/portal/index.html must include bilingual 中文 tab");
 
-  const llmIndex = path.join(ROOT_DIR, "dist", "llm-foundations", "index.html");
-  const sec1Index = path.join(ROOT_DIR, "dist", "reading", "sec1-glue-leap", "index.html");
-  const sotaStackIndex = path.join(ROOT_DIR, "dist", "tools", "sota-stack", "index.html");
-  assert.equal(fs.existsSync(llmIndex), true, "Missing dist/llm-foundations/index.html");
-  assert.equal(fs.existsSync(sec1Index), true, "Missing dist/reading/sec1-glue-leap/index.html");
-  assert.equal(fs.existsSync(sotaStackIndex), true, "Missing dist/tools/sota-stack/index.html");
+  const llmIndex = path.join(ROOT_DIR, "dist", "portal", "llm-foundations", "index.html");
+  const sec1Index = path.join(ROOT_DIR, "dist", "portal", "reading", "sec1-glue-leap", "index.html");
+  const sotaStackIndex = path.join(ROOT_DIR, "dist", "portal", "tools", "sota-stack", "index.html");
+  assert.equal(fs.existsSync(llmIndex), true, "Missing dist/portal/llm-foundations/index.html");
+  assert.equal(fs.existsSync(sec1Index), true, "Missing dist/portal/reading/sec1-glue-leap/index.html");
+  assert.equal(fs.existsSync(sotaStackIndex), true, "Missing dist/portal/tools/sota-stack/index.html");
 
   const epubPath = path.join(ROOT_DIR, "downloads", "week12-modern-llm-guide.epub");
   assert.equal(fs.existsSync(epubPath), true, "Missing Readest EPUB3 book");
@@ -150,8 +156,8 @@ test("homework.html and homework-app.js embed §1-§5 Reading Helper, sync, and 
   const hwHtml = fs.readFileSync(path.join(ROOT_DIR, "homework.html"), "utf8");
   const swText = fs.readFileSync(path.join(ROOT_DIR, "sw.js"), "utf8");
 
-  assert.ok(swText.includes("week12-text-studio-v8"), "sw.js must bump cache to v8");
-  assert.ok(swText.includes("./week12-studio.html") && swText.includes("./MANIFEST.json"), "sw.js must precache week12-studio.html & MANIFEST.json");
+  assert.ok(swText.includes("week12-text-studio-v9"), "sw.js must bump cache to v9");
+  assert.ok(swText.includes("./portal/") && swText.includes("./week12-studio.html") && swText.includes("./MANIFEST.json"), "sw.js must precache portal & SSOT");
   assert.ok(
     swText.indexOf("fetch(event.request)") < swText.indexOf("caches.match(event.request)"),
     "sw.js must use network-first fetch before falling back to cache"
@@ -291,7 +297,7 @@ function stableJsonStringify(value) {
   return JSON.stringify(value);
 }
 
-test("Single-HTML SSOT (week12-studio.html) and sealed MANIFEST.json match SHA-256 and embed all assets", () => {
+test("Tufte + Distill SSOT (week12-studio.html) and sealed MANIFEST.json verify hashes and SOTA design", () => {
   const manifestPath = path.join(ROOT_DIR, "MANIFEST.json");
   const ssotPath = path.join(ROOT_DIR, "week12-studio.html");
   assert.equal(fs.existsSync(manifestPath), true, "Missing MANIFEST.json");
@@ -300,8 +306,9 @@ test("Single-HTML SSOT (week12-studio.html) and sealed MANIFEST.json match SHA-2
   const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
   assert.equal(manifest.schema_version, "week12.master-manifest.v1");
   assert.equal(manifest.single_html_ssot.path, "week12-studio.html");
-  assert.equal(manifest.single_html_ssot.layout, "linear-editorial-manifest");
-  assert.equal(manifest.single_html_ssot.embedded_svgs, 14);
+  assert.equal(manifest.single_html_ssot.layout, "tufte-distill-explorable-manifest");
+  assert.deepEqual(manifest.single_html_ssot.themes, ["dark", "paper"]);
+  assert.equal(manifest.single_html_ssot.inline_plates, 8);
   assert.equal(manifest.single_html_ssot.embedded_corpora, 4);
   assert.equal(manifest.single_html_ssot.offline_zero_external_deps, true);
   assert.equal(manifest.single_html_ssot.sha256, sha256File(ssotPath));
@@ -323,14 +330,19 @@ test("Single-HTML SSOT (week12-studio.html) and sealed MANIFEST.json match SHA-2
   assert.ok(ssotHtml.includes('data-ssot="true"'));
   assert.ok(ssotHtml.includes('data-portable="true"'));
   assert.ok(ssotHtml.includes('data-manifest-doc="true"'));
+  assert.ok(ssotHtml.includes('data-philosophy="tufte-distill-explorable"'));
+  assert.ok(ssotHtml.includes('data-theme="dark"'));
+  assert.ok(ssotHtml.includes("#0f1012") && ssotHtml.includes("#f7f4ec"), "Must define both Darkroom and Warm Paper themes");
+  assert.ok(ssotHtml.includes('class="tufte-row"') && ssotHtml.includes('class="sidenote'));
   assert.equal(
     /<(?:script|link)\b[^>]*(?:src|href)=["']https?:\/\//i.test(ssotHtml),
     false,
     "week12-studio.html must have zero external script or link URLs"
   );
-  // Prove it is NOT a hidden-tab dashboard
+  // Prove it is NOT a hidden-tab dashboard or docs-sidebar page
   assert.equal(ssotHtml.includes('role="tablist"'), false, "week12-studio.html must not contain dashboard tablist");
   assert.equal(ssotHtml.includes('class="view-tabs"'), false, "week12-studio.html must not contain dashboard view-tabs");
+  assert.equal(ssotHtml.includes("toc-rail"), false, "Tufte design uses right-margin sidenotes, not a docs sidebar");
   assert.equal(ssotHtml.includes("data-helper-panel="), false, "§1-§5 reading sections must remain linearly visible without data-helper-panel hiding");
 
   for (const secId of [
@@ -348,32 +360,18 @@ test("Single-HTML SSOT (week12-studio.html) and sealed MANIFEST.json match SHA-2
   ]) {
     assert.ok(ssotHtml.includes(`id="${secId}"`), `Missing linear manifest section #${secId}`);
   }
-  assert.ok(ssotHtml.includes("lang-en") && ssotHtml.includes("lang-zh") && ssotHtml.includes("中文"));
   assert.ok(ssotHtml.includes("window.__W12_CORPORA__"));
   assert.ok(ssotHtml.includes("bpeToyTokenize") && ssotHtml.includes("computeSyntaxAttention") && ssotHtml.includes("simulateCueScrub"));
   assert.ok(ssotHtml.includes("formatWeek12BlogPost"));
-  const embeddedSvgCount = (ssotHtml.match(/<img[^>]+src="data:image\/svg\+xml;base64,/g) || []).length;
-  assert.equal(embeddedSvgCount, 14, `Expected 14 base64-inlined SVGs in week12-studio.html, found ${embeddedSvgCount}`);
+  assert.equal((ssotHtml.match(/<figure\b[^>]*class="full-plate"/g) || []).length, 8, "Expected 8 Tufte/Distill full-bleed plates");
 
-  // Verify zero legacy D2 / #1E1E2E in decoded embedded SVGs
-  const svgMatches = [...ssotHtml.matchAll(/src="data:image\/svg\+xml;base64,([^"]+)"/g)];
-  for (const m of svgMatches) {
-    const decoded = Buffer.from(m[1], "base64").toString("utf8");
-    assert.equal(decoded.includes("#1E1E2E"), false, "Embedded SVG must not contain #1E1E2E");
-    assert.equal(decoded.includes("data-d2-version"), false, "Embedded SVG must not contain data-d2-version");
-    assert.equal(decoded.includes("@font-face"), false, "Embedded SVG must not contain @font-face");
+  // Verify §1-§5 reading prose articles contain ZERO inline <button> controls
+  for (const secArt of ["sec-1", "sec-2", "sec-3", "sec-4", "sec-5"]) {
+    const m = ssotHtml.match(new RegExp(`<article id="${secArt}"[\\s\\S]*?<\\/article>`));
+    assert.ok(m, `Missing reading article #${secArt}`);
+    assert.equal(/<button\b/i.test(m[0]), false, `#${secArt} reading prose must contain zero inline <button> controls`);
   }
 
-  // Verify Part II main reading prose has ZERO inline .term-chip / .pick-strip buttons
-  const part2Start = ssotHtml.indexOf('id="part-2-main-reading"');
-  const part3Start = ssotHtml.indexOf('id="part-3-modern-llms"');
-  assert.ok(part2Start !== -1 && part3Start > part2Start);
-  const part2Slice = ssotHtml.slice(part2Start, part3Start);
-  assert.equal(part2Slice.includes("term-chip"), false, "Part II reading must not contain .term-chip buttons");
-  assert.equal(part2Slice.includes("pick-strip"), false, "Part II reading must not contain .pick-strip action bars");
-  assert.equal(/<button\b/i.test(part2Slice), false, "Part II reading must contain zero inline <button> controls");
-
-  // Verify ALL Homework-Mimi-04 resource links are present
   for (const urlFrag of [
     "ITPNYU/ICM-2026-Media/blob/master/weeks/05_text.md",
     "developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String",
@@ -395,8 +393,7 @@ test("Single-HTML SSOT (week12-studio.html) and sealed MANIFEST.json match SHA-2
     assert.ok(ssotHtml.includes(urlFrag), `week12-studio.html missing Homework-Mimi-04 link: ${urlFrag}`);
   }
 
-  // Verify bilingual .zh-note coverage across Parts I-VI and collapsed <details> drawers
-  const partMarkers = [
+  const partOrder = [
     "part-1-before-reading",
     "sec-1",
     "sec-2",
@@ -408,12 +405,12 @@ test("Single-HTML SSOT (week12-studio.html) and sealed MANIFEST.json match SHA-2
     "part-5-homework-notes",
     "part-6-manifest",
   ];
-  for (let i = 0; i < partMarkers.length; i++) {
-    const start = ssotHtml.indexOf(`id="${partMarkers[i]}"`);
-    const end = i + 1 < partMarkers.length ? ssotHtml.indexOf(`id="${partMarkers[i + 1]}"`) : ssotHtml.length;
+  for (let i = 0; i < partOrder.length; i += 1) {
+    const start = ssotHtml.indexOf(`id="${partOrder[i]}"`);
+    const end = i + 1 < partOrder.length ? ssotHtml.indexOf(`id="${partOrder[i + 1]}"`) : ssotHtml.length;
+    assert.ok(start !== -1 && end > start, `Invalid section slice for #${partOrder[i]}`);
     const chunk = ssotHtml.slice(start, end);
-    assert.ok(chunk.includes("zh-note"), `Missing bilingual .zh-note in #${partMarkers[i]}`);
+    assert.ok(chunk.includes("zh-sidenote"), `Missing bilingual .zh-sidenote inside #${partOrder[i]}`);
   }
-  assert.ok(ssotHtml.includes('<details class="appendix-drawer">'), "Part V interactive exporter must be inside closed <details class=\"appendix-drawer\">");
-  assert.equal((ssotHtml.match(/<details class="appendix-lab">/g) || []).length, 4, "Expected 4 closed <details class=\"appendix-lab\"> micro-labs");
+  assert.ok(ssotHtml.includes('<details id="hw-drawer" class="editorial-fold">'), "Part V interactive exporter must sit inside collapsed <details id=\"hw-drawer\">");
 });
