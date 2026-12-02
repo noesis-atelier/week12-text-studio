@@ -3,13 +3,14 @@
 
 from __future__ import annotations
 
+import posixpath
 import re
 import shutil
 import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 PORTAL_DIR = ROOT_DIR / "portal"
@@ -38,6 +39,13 @@ ORDERED_CHAPTERS: tuple[str, ...] = (
     "tools/index.md",
     "tools/glossary-and-facts.md",
     "tools/sota-stack.md",
+)
+
+CHAPTER_TO_XHTML: dict[str, str] = {
+    rel: f"ch{idx:03d}.xhtml" for idx, rel in enumerate(ORDERED_CHAPTERS, start=1)
+}
+ROOT_TOOLS: frozenset[str] = frozenset(
+    {"week12-studio.html", "MANIFEST.json", "homework.html", "studio.html", "reader.html", "portable.html"}
 )
 
 
@@ -72,32 +80,59 @@ def _dedent_block(lines: list[str], start_idx: int) -> tuple[list[str], int]:
     return body, i
 
 
-def _transform_chapter(raw_md: str) -> str:
+def _rewrite_md_link(match: re.Match[str], base_dir: PurePosixPath) -> str:
+    raw_href = match.group(1)
+    if raw_href.startswith(("http://", "https://", "mailto:", "data:", "#")):
+        return f"]({raw_href})"
+
+    path_part, has_hash, frag = raw_href.partition("#")
+    frag_suffix = f"#{frag}" if has_hash and frag else ""
+
+    base_str = "." if base_dir == PurePosixPath(".") else base_dir.as_posix()
+    resolved = posixpath.normpath(posixpath.join(base_str, path_part)) if path_part else "."
+
+    if resolved.startswith("assets/diagrams/"):
+        return f"]({resolved.removeprefix('assets/diagrams/')})"
+
+    if resolved in ("..", "../index.html") or (path_part.endswith("../") and resolved == ".."):
+        return f"]({BASE_PAGES_URL}{frag_suffix})"
+
+    if resolved == "." and (path_part in (".", "./", "../") or path_part.endswith("/")):
+        return f"]({CHAPTER_TO_XHTML['index.md']}{frag_suffix})"
+
+    if resolved.startswith("../downloads/"):
+        dl_name = resolved.removeprefix("../downloads/")
+        return f"]({BASE_PAGES_URL}downloads/{dl_name}{frag_suffix})"
+
+    if resolved.startswith("../"):
+        root_rel = resolved.removeprefix("../")
+        if root_rel in ROOT_TOOLS:
+            return f"]({BASE_PAGES_URL}{root_rel}{frag_suffix})"
+
+    if resolved.endswith(".md"):
+        if resolved in CHAPTER_TO_XHTML:
+            return f"]({CHAPTER_TO_XHTML[resolved]}{frag_suffix})"
+        if (PORTAL_DIR / resolved).is_file():
+            if resolved == "index.md":
+                route = ""
+            elif resolved.endswith("/index.md"):
+                route = resolved.removesuffix("/index.md") + "/"
+            else:
+                route = resolved.removesuffix(".md") + "/"
+            return f"]({BASE_PAGES_URL}portal/{route}{frag_suffix})"
+
+    return f"]({raw_href})"
+
+
+def _transform_chapter(raw_md: str, rel: str = "index.md") -> str:
     text = _strip_frontmatter(raw_md).replace("\r\n", "\n")
 
     # Strip Zensical button attribute lists and EPUB self-download buttons.
     text = re.sub(r"^\[[^\]]*Download Readest EPUB3[^\]]*\]\([^\)]+\)\{[^\}]*\}\s*\n?", "", text, flags=re.MULTILINE)
     text = re.sub(r"\{[^\}\n]*\.md-button[^\}\n]*\}", "", text)
 
-    # Point interactive standalone HTML and download links to the live HTTPS Pages studio.
-    for tool in ("week12-studio.html", "MANIFEST.json", "homework.html", "studio.html", "reader.html", "portable.html"):
-        text = re.sub(rf"\((?:\.\./|\./)*{re.escape(tool)}\)", f"({BASE_PAGES_URL}{tool})", text)
-    text = re.sub(r"\(\.\./\)", f"({BASE_PAGES_URL})", text)
-    text = re.sub(
-        r"\((?:\.\./|\./)*downloads/([^)\s]+)\)",
-        rf"({BASE_PAGES_URL}downloads/\1)",
-        text,
-    )
-
-    # Point internal .md links to live Pages URLs cleanly so EPUB contains zero dead relative file links.
-    text = re.sub(
-        r"\((?:\.\./|\./)*([a-z0-9_-]+(?:/[a-z0-9_-]+)*)\.md\)",
-        lambda m: f"({BASE_PAGES_URL}{'' if m.group(1) == 'index' else m.group(1).removesuffix('/index') + '/'})",
-        text,
-    )
-
-    # Resolve SVG diagram paths cleanly against diagrams/.
-    text = re.sub(r"\((?:\.\./|\./)*assets/diagrams/([^)\s]+)\)", r"(\1)", text)
+    base_dir = PurePosixPath(rel).parent
+    text = re.sub(r"\]\(([^)\s]+)\)", lambda m: _rewrite_md_link(m, base_dir), text)
 
     lines = text.splitlines()
     out: list[str] = []
@@ -148,12 +183,71 @@ def _transform_chapter(raw_md: str) -> str:
     return "\n".join(out).strip() + "\n"
 
 
+def _reconcile_epub_fragments(epub_path: Path) -> None:
+    """Reconcile Zensical-numbered heading fragments (e.g. #1-foo) to Pandoc EPUB IDs (#foo)."""
+    with zipfile.ZipFile(epub_path, "r") as zf:
+        entries: list[tuple[zipfile.ZipInfo, bytes]] = []
+        ids_by_member: dict[str, set[str]] = {}
+        for info in zf.infolist():
+            data = zf.read(info.filename)
+            entries.append((info, data))
+            if info.filename.endswith(".xhtml"):
+                doc = ET.fromstring(data)
+                ids_by_member[info.filename] = {el.get("id") for el in doc.iter() if el.get("id")}
+
+    updated_entries: list[tuple[zipfile.ZipInfo, bytes]] = []
+    changed = False
+    for info, data in entries:
+        if info.filename.startswith("EPUB/text/") and info.filename.endswith(".xhtml"):
+            text = data.decode("utf-8")
+            doc = ET.fromstring(data)
+            replacements: dict[str, str] = {}
+            for el in doc.iter():
+                href = el.get("href")
+                if not href or href.startswith(("http://", "https://", "mailto:", "data:")):
+                    continue
+                clean, has_frag, frag = href.partition("#")
+                if not has_frag or not frag:
+                    continue
+                target_member = posixpath.normpath(posixpath.join(posixpath.dirname(info.filename), clean)) if clean else info.filename
+                target_ids = ids_by_member.get(target_member)
+                if target_ids is None or frag in target_ids:
+                    continue
+                stripped = re.sub(r"^\d+-", "", frag)
+                if stripped in target_ids:
+                    new_href = f"{clean}#{stripped}" if clean else f"#{stripped}"
+                    replacements[href] = new_href
+                else:
+                    raise AssertionError(f"Unresolved EPUB fragment #{frag} in {info.filename} -> {target_member}")
+            if replacements:
+                for old_href, new_href in replacements.items():
+                    text = text.replace(f'href="{old_href}"', f'href="{new_href}"')
+                data = text.encode("utf-8")
+                changed = True
+        updated_entries.append((info, data))
+
+    if not changed:
+        return
+
+    with tempfile.NamedTemporaryFile(suffix=".epub", dir=epub_path.parent, delete=False) as tmp_f:
+        tmp_name = tmp_f.name
+    with zipfile.ZipFile(tmp_name, "w") as out_zf:
+        for info, data in updated_entries:
+            new_info = zipfile.ZipInfo(info.filename, date_time=info.date_time)
+            new_info.compress_type = info.compress_type
+            new_info.external_attr = info.external_attr
+            out_zf.writestr(new_info, data)
+    shutil.move(tmp_name, epub_path)
+
+
 def validate_epub(epub_path: Path) -> dict[str, int]:
-    """Verify EPUB3 ZIP structure, mimetype storage, XHTML parsing, SVGs, and bilingual text."""
+    """Verify EPUB3 ZIP structure, mimetype storage, XHTML parsing, SVGs, links, and bilingual text."""
     assert epub_path.is_file(), f"Missing EPUB file: {epub_path}"
     svg_count = 0
     xhtml_count = 0
     all_text_chunks: list[str] = []
+    xhtml_docs: dict[str, ET.Element] = {}
+    ids_by_member: dict[str, set[str]] = {}
 
     with zipfile.ZipFile(epub_path, "r") as zf:
         infos = zf.infolist()
@@ -173,15 +267,54 @@ def validate_epub(epub_path: Path) -> dict[str, int]:
                 svg_count += 1
                 ET.fromstring(raw)
             elif name.endswith(".xhtml") or name.endswith(".opf") or name.endswith(".xml"):
-                ET.fromstring(raw)
+                parsed = ET.fromstring(raw)
                 if name.endswith(".xhtml"):
                     xhtml_count += 1
                     all_text_chunks.append(raw.decode("utf-8", errors="ignore"))
+                    xhtml_docs[name] = parsed
+                    ids_by_member[name] = {el.get("id") for el in parsed.iter() if el.get("id")}
+
+    dist_dir = ROOT_DIR / "dist"
+    for member, doc in xhtml_docs.items():
+        for el in doc.iter():
+            href = el.get("href")
+            if not href:
+                continue
+            path_only = href.split("#")[0].split("?")[0]
+            if not href.startswith(("http://", "https://")) or href.startswith(BASE_PAGES_URL):
+                assert not path_only.lower().endswith(".md"), f"Leftover .md href in {member}: {href}"
+            if href.startswith(BASE_PAGES_URL):
+                rel_url = href.removeprefix(BASE_PAGES_URL).split("#")[0]
+                if rel_url == "":
+                    assert (ROOT_DIR / "index.html").is_file() or (ROOT_DIR / "week12-studio.html").is_file()
+                elif rel_url.startswith("portal/"):
+                    portal_sub = rel_url.removeprefix("portal/").rstrip("/")
+                    portal_exists = (
+                        (portal_sub == "" and (PORTAL_DIR / "index.md").is_file())
+                        or (PORTAL_DIR / f"{portal_sub}.md").is_file()
+                        or (PORTAL_DIR / portal_sub / "index.md").is_file()
+                    )
+                    assert portal_exists, f"Dead portal Pages URL in {member}: {href}"
+                    if dist_dir.is_dir():
+                        dist_target = dist_dir / rel_url / ("index.html" if rel_url.endswith("/") else "")
+                        assert dist_target.is_file(), f"Missing dist/ portal target for {member}: {href}"
+                else:
+                    assert (ROOT_DIR / rel_url).is_file(), f"Dead Pages URL in {member}: {href}"
+                    if dist_dir.is_dir():
+                        assert (dist_dir / rel_url).is_file(), f"Missing dist/ target for {member}: {href}"
+            elif not href.startswith(("http://", "https://", "mailto:", "data:")):
+                clean, has_frag, frag = href.partition("#")
+                target_member = posixpath.normpath(posixpath.join(posixpath.dirname(member), clean)) if clean else member
+                assert target_member in names, f"Broken relative EPUB href in {member}: {href} -> {target_member}"
+                if has_frag and frag and target_member.endswith(".xhtml"):
+                    assert frag in ids_by_member.get(target_member, set()), (
+                        f"Broken EPUB fragment #{frag} in {member} -> {target_member}"
+                    )
 
     joined = "\n".join(all_text_chunks)
     assert svg_count >= 12, f"Expected >= 12 embedded SVG diagrams in EPUB, got {svg_count}"
     assert xhtml_count >= 10, f"Expected >= 10 XHTML documents in EPUB, got {xhtml_count}"
-    for required_term in ("中文", "Tokenization", "Self-Attention", "RLHF", "Clever Hans"):
+    for required_term in ("中文", "Tokenization", "Self-Attention", "RLHF", "Clever Hans", "Homework-Mimi-04", "Teachable Machine"):
         assert required_term in joined, f"EPUB missing expected bilingual/LLM term: {required_term}"
 
     return {"svg_count": svg_count, "xhtml_count": xhtml_count, "bytes": epub_path.stat().st_size}
@@ -198,7 +331,7 @@ def build_epub() -> dict[str, int]:
     for rel in ORDERED_CHAPTERS:
         src = PORTAL_DIR / rel
         assert src.is_file(), f"Missing chapter source: {src}"
-        combined_parts.append(_transform_chapter(src.read_text(encoding="utf-8")))
+        combined_parts.append(_transform_chapter(src.read_text(encoding="utf-8"), rel))
 
     combined_md = "\n\n---\n\n".join(combined_parts)
     with tempfile.NamedTemporaryFile("w", suffix=".md", encoding="utf-8", delete=False) as tmp:
@@ -228,6 +361,7 @@ def build_epub() -> dict[str, int]:
     finally:
         tmp_path.unlink(missing_ok=True)
 
+    _reconcile_epub_fragments(OUT_EPUB)
     shutil.copy2(OUT_EPUB, PORTAL_EPUB)
     return validate_epub(OUT_EPUB)
 

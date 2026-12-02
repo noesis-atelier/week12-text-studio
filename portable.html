@@ -131,6 +131,7 @@ html[data-lang-mode="both"] .zh-main-prose { display: none !important; }
 
 html[data-lang-mode="zh"] .en-main-prose { display: none !important; }
 html[data-lang-mode="zh"] .zh-sidenote { display: none !important; }
+html[data-lang-mode="zh"] .lang-en { display: none !important; }
 
 .skip-link {
   position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden;
@@ -277,6 +278,10 @@ html[data-lang-mode="zh"] .zh-sidenote { display: none !important; }
   padding: 18px 0 14px;
   border-top: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
+}
+
+.tufte-row > .tufte-row {
+  grid-column: 1 / -1;
 }
 
 /* Typography Hierarchy */
@@ -786,6 +791,95 @@ input:focus, select:focus, textarea:focus {
 }
 .hw-swatch-dot { width: 9px; height: 9px; border-radius: 50%; }
 
+/* Essential Concept Notes, Walkthroughs, Checklists & Bilingual Starters */
+.concept-note {
+  margin: 18px 0;
+  padding: 13px 16px;
+  background: var(--wash);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 4px 4px 0;
+}
+.concept-note.is-amber { border-left-color: var(--amber); }
+.concept-note.is-blue { border-left-color: var(--blue); }
+.concept-note-title {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.concept-note.is-amber .concept-note-title { color: var(--amber); }
+.concept-note.is-blue .concept-note-title { color: var(--blue); }
+.concept-note p:last-child { margin-bottom: 0; }
+.code-walkthrough {
+  margin: 14px 0;
+  padding: 12px 14px;
+  background: var(--wash);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+  line-height: 1.56;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+pre.code-walkthrough code { background: transparent; border: none; padding: 0; font-size: inherit; }
+.guide-checklist {
+  list-style: none;
+  margin: 12px 0 16px;
+  padding: 0 0 0 14px;
+  border-left: 1px solid var(--hairline-strong);
+}
+.guide-checklist li {
+  margin: 7px 0;
+  font-size: 0.94rem;
+  color: var(--ink-2);
+}
+.starter-box {
+  margin: 18px 0;
+  padding: 14px 16px;
+  background: var(--wash);
+  border: 1px dashed var(--hairline-strong);
+  border-radius: 4px;
+}
+.starter-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 6px;
+}
+.starter-field-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-3);
+  margin: 8px 0 4px;
+}
+.starter-textarea {
+  margin-bottom: 8px;
+  font-size: 0.86rem;
+  background: var(--bg);
+}
+.starter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.starter-status {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
 .reading-sec { scroll-margin-top: 58px; }
 .colophon {
   margin-top: 48px;
@@ -1073,10 +1167,50 @@ input:focus, select:focus, textarea:focus {
         要让生成的词串开始“像人话”，最核心的改进假说就是<strong>引入马尔可夫转移链（<code>word_chain</code>）</strong>：为每个出现过的词记录“原文紧跟在它后面的真实候选词”。哪怕只往前看 1 到 2 个词并保留句号边界，语法连贯度就会立刻提升——而这正是大语言模型“预测下一个词”的思想源头。
       </p>
     </div>
+
+    <div class="concept-note en-main-prose">
+      <span class="concept-note-title">Step-by-Step Pre-Reading Checklist</span>
+      <ul class="guide-checklist">
+        <li><strong>1. Inspect <code>cgHx2OeKd</code>:</strong> Trace <code>async setup()</code> → <code>await loadStrings('turkey.txt', process)</code> → <code>splitTokens(line)</code> → <code>random(words)</code>.</li>
+        <li><strong>2. Compare in Plate I below:</strong> Toggle between <code>virgeon.txt</code> and <code>turkey.txt</code> under <em>Unigram</em> vs. <em>Markov Chain</em> vs. <em>2-Word Window</em>.</li>
+        <li><strong>3. Formulate a 2–3 sentence theory:</strong> Explain why unigram bag-of-words breaks grammar and how memory (Markov pairs, punctuation stops, or subject–verb roles) makes output more "sensical."</li>
+      </ul>
+    </div>
+    <div class="concept-note zh-main-prose">
+      <span class="concept-note-title">读前步骤清单（无需改代码）</span>
+      <ul class="guide-checklist">
+        <li><strong>1. 读懂 <code>cgHx2OeKd</code>：</strong> 跟踪 <code>async setup()</code> → <code>await loadStrings('turkey.txt', process)</code> → <code>splitTokens(line)</code> → <code>random(words)</code> 的数据流。</li>
+        <li><strong>2. 在下方图版 I 对照实验：</strong> 切换 <code>virgeon.txt</code> 与 <code>turkey.txt</code>，对比 Unigram、Markov 链与双词窗口的连贯度差异。</li>
+        <li><strong>3. 写出 2–3 句改进假说：</strong> 指出“无记忆词袋”为什么失真，并说明如何用紧邻转移、句末标点或句法角色让序列更自然。</li>
+      </ul>
+    </div>
+
+    <div class="starter-box" aria-label="Pre-Reading Hypothesis Editable Starter">
+      <span class="starter-badge">[Editable Starter · EN / 中文] · Pre-Reading Hypothesis</span>
+      <div class="lang-en">
+        <label class="starter-field-label" for="inline-theory-en">English Starter (syncs with Step 1 Notebook — edit into your own voice)</label>
+        <textarea id="inline-theory-en" class="starter-textarea" rows="3" data-sync-hw-field="theory" data-starter-lang="en"></textarea>
+        <div class="starter-actions">
+          <button type="button" class="distill-inline-btn" data-apply-starter="theory" data-starter-lang="en">Sync EN Hypothesis to Notebook</button>
+          <span class="starter-status" data-starter-status="theory-en" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="lang-zh">
+        <label class="starter-field-label" for="inline-theory-zh">中文可编辑草稿（自动同步至作业手记 Step 1）</label>
+        <textarea id="inline-theory-zh" class="starter-textarea" rows="3" data-sync-hw-field="theory" data-starter-lang="zh"></textarea>
+        <div class="starter-actions">
+          <button type="button" class="distill-inline-btn" data-apply-starter="theory" data-starter-lang="zh">同步中文假说到手记</button>
+          <span class="starter-status" data-starter-status="theory-zh" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="margin-col">
     <p class="sidenote zh-sidenote">
       <span class="zh-tag">I · 课前算法假设</span><code>Random Word Scramble</code> 相当于“零记忆词袋”。改成 <strong>Markov 链</strong>（跟踪紧邻后继词）和 <strong>双词窗口</strong> 后，词语衔接自然很多；现代 Transformer 更进一步，在整句话范围内对齐主谓宾关系。
+    </p>
+    <p class="sidenote fact-sidenote">
+      <span class="fact-tag">No Code Edit Needed</span> Step 1 asks only for your conceptual diagnosis and 2–3 sentence hypothesis—you do not need to rewrite <code>cgHx2OeKd</code> yet.
     </p>
     <p class="sidenote fact-sidenote">
       <span class="fact-tag">1913 Origin</span> Andrey Markov invented Markov chains in 1913 by tallying vowel-to-consonant transitions across 20,000 letters of Pushkin's <em>Eugene Onegin</em> by hand.
@@ -1919,6 +2053,90 @@ input:focus, select:focus, textarea:focus {
     <strong>Plate V · Interactive Adversarial Filter:</strong> Slide from <code>0%</code> (<em>spurious cues intact</em>) to <code>100%</code> (<em>cues scrubbed</em>) to watch BERT drop 24 points while human comprehension remains flat — illustrating why Tal Linzen's <strong>HANS</strong> and Yejin Choi's adversarial filtering matter.
   </figcaption>
 </figure>
+
+  <div id="part-2-understanding-guide" class="tufte-row">
+    <div class="prose-col">
+      <div class="concept-note is-amber en-main-prose">
+        <span class="concept-note-title">Essential Concept Notes · What Does It Mean to Understand?</span>
+        <p>
+          Synthesizing §1–§5 gives four concrete tests that separate <strong>statistical pattern-matching</strong> from <strong>genuine comprehension</strong>:
+        </p>
+        <ul class="guide-checklist">
+          <li><strong>1. John Searle's Chinese Room (Syntax vs. Semantics):</strong> Manipulating symbols by formal rules can pass surface fluency checks without grounding words in real-world meaning or intent.</li>
+          <li><strong>2. Clever Hans Effect (<code>77 → 53</code>):</strong> When accidental cues such as <code>"not"</code> were scrubbed from the Argument Reasoning Comprehension Task, BERT fell from <code>77</code> to near-chance <code>53</code> while humans stayed at <code>80</code>.</li>
+          <li><strong>3. Tal Linzen's Role-Binding (<code>HANS</code>):</strong> Bag-of-words embeddings collapse <code>"a man bit the dog"</code> and <code>"a dog bit the man"</code>; true comprehension tracks who acted on whom even under reversed phrasing.</li>
+          <li><strong>4. Goodhart's Law:</strong> Once a benchmark score (GLUE <code>80.5+</code>) becomes the optimization target, systems overfit dataset artifacts unless checked by adversarial filtering and <code>SuperGLUE</code>.</li>
+        </ul>
+      </div>
+      <div class="concept-note is-amber zh-main-prose">
+        <span class="concept-note-title">核心概念笔记 · “理解”究竟意味着什么？</span>
+        <p>
+          综合 §1–§5，可以用四个标尺区分<strong>表面统计拟合</strong>与<strong>真正理解</strong>：
+        </p>
+        <ul class="guide-checklist">
+          <li><strong>1. John Searle“中文屋”（句法 ≠ 语义）：</strong> 仅按形式规则搬运符号，即使输出流畅，也未必理解词语指向的现实世界对象与意图。</li>
+          <li><strong>2. 聪明汉斯效应（<code>77 → 53</code>）：</strong> 论证推理任务中清除 <code>"not"</code> 等偶然线索后，BERT 准确率从 <code>77</code> 暴跌至接近猜硬币的 <code>53</code>，而人类仍稳在 <code>80</code>。</li>
+          <li><strong>3. Tal Linzen 句法角色测试（<code>HANS</code>）：</strong> 词袋模型分不清“人咬狗”和“狗咬人”；真正理解必须在词序反转后依然分清施事与受事。</li>
+          <li><strong>4. 古德哈特定律：</strong> 当排行榜分数成为目标时，模型往往靠数据集捷径刷分，必须靠对抗过滤与 <code>SuperGLUE</code> 才能检验真能力。</li>
+        </ul>
+      </div>
+
+      <div class="concept-note en-main-prose">
+        <span class="concept-note-title">NYU Shared Google Doc (1✓ / 1?) Non-Duplication Checklist</span>
+        <ul class="guide-checklist">
+          <li><strong>Step A:</strong> Open the <a href="https://docs.google.com/document/d/1WF1rGVh9t6jCggUFQTteHmirTyC9Mp_6ZT8v11VmlbI/edit?usp=sharing" target="_blank" rel="noopener noreferrer">NYU Shared Google Doc&nbsp;↗</a> and scan existing classmate highlights first (most peers cluster in §1—try §3–§5 or Plate II–V).</li>
+          <li><strong>Step B:</strong> Highlight <strong>1 thing you understand (<code>1✓</code>)</strong> on an unclaimed passage and add a short comment explaining <em>why</em> it clicked.</li>
+          <li><strong>Step C:</strong> Highlight <strong>1 thing you don't understand (<code>1?</code>)</strong> and pose one concrete question rather than a vague "I'm confused."</li>
+          <li><strong>Step D:</strong> Summarize your answer to <em>"What does it mean to understand something?"</em> in your blog reflection.</li>
+        </ul>
+      </div>
+      <div class="concept-note zh-main-prose">
+        <span class="concept-note-title">NYU 共享 Google Doc（1✓ / 1?）防撞车清单</span>
+        <ul class="guide-checklist">
+          <li><strong>步骤 A：</strong> 打开共享文档先浏览同学已批注的位置（多数人集中在 §1，建议优先挑选 §3–§5 段落）。</li>
+          <li><strong>步骤 B：</strong> 挑选尚未被占用的句子标记 <strong>1✓（我理解的点）</strong>，并用 1–2 句话写清理由。</li>
+          <li><strong>步骤 C：</strong> 标记 <strong>1?（我的疑问）</strong>，提出可讨论的具体问题，避免笼统写“没看懂”。</li>
+          <li><strong>步骤 D：</strong> 结合“聪明汉斯”与“中文屋”，写下你对“什么是理解”的个人回答。</li>
+        </ul>
+      </div>
+
+      <div class="starter-box" aria-label="Reading 1 Check 1 Question and Meaning Editable Starters">
+        <span class="starter-badge">[Editable Starter · EN / 中文] · 1✓ Understand, 1? Question &amp; Meaning (Do Not Copy Classmates Verbatim)</span>
+        <div class="lang-en">
+          <label class="starter-field-label" for="inline-understand-en">1✓ Thing I Understand (EN Starter)</label>
+          <textarea id="inline-understand-en" class="starter-textarea" rows="2" data-sync-hw-field="understandHighlight" data-starter-lang="en"></textarea>
+          <label class="starter-field-label" for="inline-question-en">1? Thing I Don't Understand (EN Starter)</label>
+          <textarea id="inline-question-en" class="starter-textarea" rows="2" data-sync-hw-field="questionHighlight" data-starter-lang="en"></textarea>
+          <label class="starter-field-label" for="inline-meaning-en">What Does It Mean to Understand? (EN Starter)</label>
+          <textarea id="inline-meaning-en" class="starter-textarea" rows="2" data-sync-hw-field="meaningAnswer" data-starter-lang="en"></textarea>
+          <div class="starter-actions">
+            <button type="button" class="distill-inline-btn" data-apply-starter="reading" data-starter-lang="en">Sync EN Reading Starters to Notebook</button>
+            <span class="starter-status" data-starter-status="reading-en" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="lang-zh">
+          <label class="starter-field-label" for="inline-understand-zh">1✓ 我理解的要点（中文草稿）</label>
+          <textarea id="inline-understand-zh" class="starter-textarea" rows="2" data-sync-hw-field="understandHighlight" data-starter-lang="zh"></textarea>
+          <label class="starter-field-label" for="inline-question-zh">1? 我想深究的问题（中文草稿）</label>
+          <textarea id="inline-question-zh" class="starter-textarea" rows="2" data-sync-hw-field="questionHighlight" data-starter-lang="zh"></textarea>
+          <label class="starter-field-label" for="inline-meaning-zh">理解意味着什么？（中文草稿）</label>
+          <textarea id="inline-meaning-zh" class="starter-textarea" rows="2" data-sync-hw-field="meaningAnswer" data-starter-lang="zh"></textarea>
+          <div class="starter-actions">
+            <button type="button" class="distill-inline-btn" data-apply-starter="reading" data-starter-lang="zh">同步中文阅读笔记到手记</button>
+            <span class="starter-status" data-starter-status="reading-zh" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="margin-col">
+      <p class="sidenote zh-sidenote">
+        <span class="zh-tag">II · 共享文档提示</span>NYU <code>1WF1r</code> 共享文档需登录学校账号；尽量挑选 §3–§5 段落做 <code>1✓</code> 与 <code>1?</code>，既避免与同学重复，也更容易写出深刻对比。
+      </p>
+      <p class="sidenote fact-sidenote">
+        <span class="fact-tag">Pro Tip</span> Remember that you can still tap any paragraph in §1–§5 above to mark <code>✓</code> or <code>?</code> directly into your Notebook.
+      </p>
+    </div>
+  </div>
 </section>
     <section id="part-3-modern-llms" class="tufte-row">
   <div class="prose-col">
@@ -1940,10 +2158,37 @@ input:focus, select:focus, textarea:focus {
         BERT 属于左右双向通看的<strong>编码器（Encoder）</strong>，而对话大模型采用遮挡未来词、从左往右逐词生成的<strong>解码器（Decoder）</strong>，经过<strong>海量预训练 → 监督微调（SFT）→ 人类偏好对齐（RLHF）</strong>三步蜕变为智能助手。正因其底层仍是“概率预测下一个最像真的词”，脱离外部工具核查时仍会自信“幻觉”，宛如现代版的聪明汉斯。
       </p>
     </div>
+
+    <div class="concept-note is-blue en-main-prose">
+      <span class="concept-note-title">Offline Concept Bridge · Optional Transformer Reading (<code>b.terryjack</code>)</span>
+      <p>
+        The syllabus optional essay (<a href="https://medium.com/@b.terryjack/deep-learning-the-transformer-9ae5e9c5a190" target="_blank" rel="noopener noreferrer"><em>What is a transformer?</em>&nbsp;↗</a>) is frequently Cloudflare-gated (<code>403</code>). Everything needed to grasp the Transformer architecture is synthesized below:
+      </p>
+      <ul class="guide-checklist">
+        <li><strong>1. Why RNN / Seq2Seq Hit a Bottleneck:</strong> Recurrent networks read token-by-token, squeezing an entire long paragraph into one fixed hidden vector where early clauses fade out.</li>
+        <li><strong>2. Scaled Dot-Product Attention (<code>Q, K, V</code>):</strong> Every token projects a <em>Query</em> (what it seeks), <em>Key</em> (what it advertises), and <em>Value</em> (what content it passes) via <code>Attention(Q, K, V) = softmax(Q · Kᵀ / √d_k) · V</code>. Dividing by <code>√d_k</code> prevents dot products from saturating Softmax (e.g., resolving whether <code>she</code> refers to <code>student</code> or <code>book</code>).</li>
+        <li><strong>3. Multi-Head Attention &amp; Positional Encoding (<code>RoPE</code> / Sinusoidal):</strong> Multiple parallel heads track syntax, coreference, and tone at once; because pure attention is permutation-invariant, <strong>Positional Encoding</strong> injects word order so <code>"man bit dog"</code> never collapses into <code>"dog bit man"</code>.</li>
+        <li><strong>4. Residual Connections (<code>x + Sublayer(x)</code>) + <code>LayerNorm</code>:</strong> Skip pathways and per-token normalization keep gradients healthy across dozens of stacked Transformer blocks.</li>
+        <li><strong>5. Encoder vs. Decoder, Chinchilla Scaling, Sycophancy &amp; Reversal Curse:</strong> Encoders (<code>BERT</code>) mask blanks bidirectionally; Decoders (<code>GPT/Claude/Gemini</code>) apply causal masks left-to-right. <strong>Chinchilla</strong> (~20 training tokens per parameter) showed models need data balanced with size; <strong>RLHF</strong> can introduce <em>sycophancy</em> (agreeing with wrong user premises), and causal training causes the <em>Reversal Curse</em> (knowing <code>A is B</code> without generalizing to <code>B is A</code>).</li>
+      </ul>
+    </div>
+    <div class="concept-note is-blue zh-main-prose">
+      <span class="concept-note-title">离线概念桥 · 选读《What is a transformer?》核心精讲</span>
+      <p>
+        由于原 Medium 文章（<code>b.terryjack</code>）常受 Cloudflare 拦截（<code>403</code>），下面直接用完整双语笔记补齐 Transformer 的五大核心机制：
+      </p>
+      <ul class="guide-checklist">
+        <li><strong>1. 为何 RNN / Seq2Seq 遇瓶颈：</strong> 循环网络只能逐词顺序读取，被迫把长句压缩进单个隐藏状态向量，前文信息极易遗忘。</li>
+        <li><strong>2. 缩放点积自注意力（<code>Q, K, V</code>）：</strong> 每个词生成查询 <code>Q</code>、键 <code>K</code>、值 <code>V</code>，按 <code>softmax(Q · Kᵀ / √d_k) · V</code> 并行计算全句关联；除以 <code>√d_k</code> 防止点积过大导致梯度消失（例如精准把代词 <code>she</code> 连向主语而非名词干扰项）。</li>
+        <li><strong>3. 多头注意力与位置编码（<code>RoPE</code> / 正弦编码）：</strong> 多头注意力同时捕获主谓宾、指代与语气；由于纯注意力本身无视顺序，必须注入 <strong>Positional Encoding</strong> 区分“人咬狗”与“狗咬人”。</li>
+        <li><strong>4. 残差连接（<code>x + Sublayer(x)</code>）与 <code>LayerNorm</code>：</strong> 跳跃连接与层归一化让几十甚至上百层的深度网络保持梯度稳定。</li>
+        <li><strong>5. 编码器 vs. 解码器、Chinchilla 缩放与失败模式：</strong> 编码器（<code>BERT</code>）双向完形填空，解码器（<code>GPT/Claude/Gemini</code>）单向自回归生成；<strong>Chinchilla 定律</strong>指出约每参数需配 <code>20</code> 个训练 token；<code>RLHF</code> 会带来迎合谬误（<em>Sycophancy</em>），单向预测会造成<em>反转诅咒</em>（<code>A is B</code> 推不出 <code>B is A</code>）。</li>
+      </ul>
+    </div>
   </div>
   <div class="margin-col">
     <p class="sidenote zh-sidenote">
-      <span class="zh-tag">III · 现代大模型</span><code>"strawberry"</code> 数不对字母，是因为分词器送进神经网络的是 3 个子词 ID 而非 10 个单独字母。Decoder 加 SFT/RLHF 造就了现代对话能力，仍需工具校验防幻觉。
+      <span class="zh-tag">III · 离线 Transformer 桥</span><code>b.terryjack</code> 选读受限时直接看这里：<code>Q/K/V</code> 解决长距离依赖，<strong>Positional Encoding</strong> 守住词序，<strong>Residual + LayerNorm</strong> 稳住深层训练，<strong>Chinchilla</strong> 平衡算力与数据量。
     </p>
     <p class="sidenote fact-sidenote">
       <span class="fact-tag">6-Year Scale</span> BERT (2018) had a <code>512</code>-token window (~1 page); modern decoders attend across <code>1,000,000+</code> tokens using KV caching.
@@ -2135,7 +2380,7 @@ input:focus, select:focus, textarea:focus {
             <strong>Main Reading:</strong> <a href="https://docs.google.com/document/d/1WF1rGVh9t6jCggUFQTteHmirTyC9Mp_6ZT8v11VmlbI/edit?usp=sharing" target="_blank" rel="noopener noreferrer">NYU Shared Google <span class="no-orphan">Doc&nbsp;↗</span></a> (<a href="https://www.quantamagazine.org/machines-beat-humans-on-a-reading-test-but-do-they-understand-20191017/" target="_blank" rel="noopener noreferrer">Quanta <span class="no-orphan">Essay&nbsp;↗</span></a>) ·
             <strong>Optional:</strong> <a href="https://medium.com/@b.terryjack/deep-learning-the-transformer-9ae5e9c5a190" target="_blank" rel="noopener noreferrer">What is a <span class="no-orphan">transformer?&nbsp;↗</span></a> ·
             <strong>Watch:</strong> <a href="https://www.youtube.com/watch?v=kwcillcWOg0" target="_blank" rel="noopener noreferrer">Teachable Machine: Image <span class="no-orphan">Classification&nbsp;↗</span></a> ·
-            <strong>Extra:</strong> <a href="https://editor.p5js.org/ml5/collections/pUzWMkdmE" target="_blank" rel="noopener noreferrer">More ml5 <span class="no-orphan">Examples&nbsp;↗</span></a> | <a href="https://github.com/ml5js/ml5-next-gen/blob/main/documentation.md" target="_blank" rel="noopener noreferrer"><span class="no-orphan">Documentation&nbsp;↗</span></a>
+            <strong>Extra:</strong> <a href="https://editor.p5js.org/ml5/collections/pUzWMkdmE" target="_blank" rel="noopener noreferrer">More ml5 <span class="no-orphan">Examples&nbsp;↗</span></a> | <a href="https://github.com/ml5js/ml5-next-gen/blob/main/documentation.md" target="_blank" rel="noopener noreferrer"><span class="no-orphan">Documentation&nbsp;↗</span></a> (<a href="https://docs.ml5js.org/reference/image-classifier-tm" target="_blank" rel="noopener noreferrer">Live <span class="no-orphan">docs.ml5js.org&nbsp;↗</span></a>)
           </td>
         </tr>
         <tr>
@@ -2170,7 +2415,7 @@ input:focus, select:focus, textarea:focus {
             <strong>主阅读：</strong> <a href="https://docs.google.com/document/d/1WF1rGVh9t6jCggUFQTteHmirTyC9Mp_6ZT8v11VmlbI/edit?usp=sharing" target="_blank" rel="noopener noreferrer">NYU <span class="no-orphan">共享文档&nbsp;↗</span></a> (<a href="https://www.quantamagazine.org/machines-beat-humans-on-a-reading-test-but-do-they-understand-20191017/" target="_blank" rel="noopener noreferrer">Quanta <span class="no-orphan">原文&nbsp;↗</span></a>) ·
             <strong>选读：</strong> <a href="https://medium.com/@b.terryjack/deep-learning-the-transformer-9ae5e9c5a190" target="_blank" rel="noopener noreferrer">What is a <span class="no-orphan">transformer?&nbsp;↗</span></a> ·
             <strong>观看：</strong> <a href="https://www.youtube.com/watch?v=kwcillcWOg0" target="_blank" rel="noopener noreferrer">Teachable Machine: Image <span class="no-orphan">Classification&nbsp;↗</span></a> ·
-            <strong>扩展：</strong> <a href="https://editor.p5js.org/ml5/collections/pUzWMkdmE" target="_blank" rel="noopener noreferrer">More ml5 <span class="no-orphan">Examples&nbsp;↗</span></a> | <a href="https://github.com/ml5js/ml5-next-gen/blob/main/documentation.md" target="_blank" rel="noopener noreferrer"><span class="no-orphan">Documentation&nbsp;↗</span></a>
+            <strong>扩展：</strong> <a href="https://editor.p5js.org/ml5/collections/pUzWMkdmE" target="_blank" rel="noopener noreferrer">More ml5 <span class="no-orphan">Examples&nbsp;↗</span></a> | <a href="https://github.com/ml5js/ml5-next-gen/blob/main/documentation.md" target="_blank" rel="noopener noreferrer"><span class="no-orphan">Documentation&nbsp;↗</span></a>（<a href="https://docs.ml5js.org/reference/image-classifier-tm" target="_blank" rel="noopener noreferrer">新版在线文档 <span class="no-orphan">docs.ml5js.org&nbsp;↗</span></a>）
           </td>
         </tr>
         <tr>
@@ -2182,10 +2427,46 @@ input:focus, select:focus, textarea:focus {
         </tr>
       </tbody>
     </table>
+
+    <div class="concept-note en-main-prose">
+      <span class="concept-note-title">All 8 Class Resources · Concept Notes &amp; Code Walkthrough</span>
+      <ul class="guide-checklist">
+        <li><strong>1. <code>05_text.md</code>:</strong> Guiding studio question — <em>"To what extent can we deconstruct language and put it back together again?"</em> (Note: older Coding Train videos use <code>var</code>; modern p5.js uses <code>let</code> and <code>async setup()</code>.)</li>
+        <li><strong>2. MDN <code>String</code> + 3. Regex101 Substitution:</strong> Master <code>length</code>, <code>charAt()</code>, <code>indexOf()</code>, <code>substring()</code>, and <code>replace()</code>. Strip punctuation cleanly with <code>word.replace(/[-_:;.,!?()]/g, "").toLowerCase().trim()</code>.</li>
+        <li><strong>4. Display Strings (<code>Bx95ZWp2z</code>):</strong> Iterates <code>"Ted fed Fred bread. Fred fed Ted bread."</code> char-by-char using <code>st.charAt(floor(c))</code>, horizontal advance <code>textWidth(character) + 5</code>, vertical line wrap <code>textAscent() + textDescent()</code>, and wraparound <code>c %= st.length</code>.</li>
+        <li><strong>5. Random Word Scramble (<code>cgHx2OeKd</code>) &amp; 6. Text Samples (<code>corpora/*.txt</code>):</strong> Loads <code>turkey.txt</code>, <code>america.txt</code>, <code>virgeon.txt</code>, or <code>bang.txt</code> inside <code>async function setup()</code> via <code>await loadStrings(...)</code>, splits tokens with <code>splitTokens(line)</code>, and appends <code>random(words)</code> every <code>frameCount % 30 == 1</code>.</li>
+        <li><strong>7. Count Words (<code>-mE9aOLiU</code>):</strong> Reads <code>america.txt</code> and tallies <code>word_count[word] = (word_count[word] || 0) + 1</code>, mapping frequency directly to typography size via <code>textSize(word_count[word] * 10)</code>.</li>
+        <li><strong>8. Simple Markov (<code>gqA1THrae</code>):</strong> Sets <code>randomSeed(20)</code> on <code>virgeon.txt</code>, records successor lists <code>word_chain[word].push(next_word)</code> (wrapping <code>last_word</code> back to <code>[first_word]</code>), and walks transitions via <code>random(word_chain[current_word])</code>.</li>
+      </ul>
+      <pre class="code-walkthrough"><code>// Core Week 12 Pipeline (p5.js 2.x · cgHx2OeKd / -mE9aOLiU / gqA1THrae)
+async function setup() &#123;
+  await loadStrings("virgeon.txt", (lines) =&gt; &#123;
+    for (let line of lines) words.push(...splitTokens(line));
+    for (let i = words.length - 1; i &gt;= 0; i--) &#123;
+      words[i] = words[i].replace(/[-_:;.,!?()]/g, "").toLowerCase().trim();
+      if (words[i].length &lt; 1) words.splice(i, 1);
+    &#125;
+  &#125;);
+&#125;</code></pre>
+    </div>
+    <div class="concept-note zh-main-prose">
+      <span class="concept-note-title">课堂全部 8 项资源 · 概念笔记与代码精讲</span>
+      <ul class="guide-checklist">
+        <li><strong>1. <code>05_text.md</code>：</strong> 核心创作问题——“我们能在多大程度上把语言拆解开，再重新拼装回去？”（老教程用 <code>var</code>，新版 p5 推荐 <code>let</code> 与 <code>async setup()</code>。）</li>
+        <li><strong>2. MDN <code>String</code> 与 3. Regex101 正则替换：</strong> 掌握 <code>length</code>、<code>charAt()</code>、<code>indexOf()</code>、<code>substring()</code>、<code>replace()</code>，并用 <code>.replace(/[-_:;.,!?()]/g, "").toLowerCase().trim()</code> 清洗标点与大小写。</li>
+        <li><strong>4. Display Strings（<code>Bx95ZWp2z</code>）：</strong> 逐字渲染 <code>"Ted fed Fred bread..."</code>：用 <code>st.charAt(floor(c))</code> 取字符、<code>textWidth(character) + 5</code> 算字宽、<code>textAscent() + textDescent()</code> 算换行行高，并用 <code>c %= st.length</code> 循环。</li>
+        <li><strong>5. Random Word Scramble（<code>cgHx2OeKd</code>）与 6. 文本语料（<code>corpora/*.txt</code>）：</strong> 在 <code>async function setup()</code> 中用 <code>await loadStrings('turkey.txt', process)</code> 读取文本，经 <code>splitTokens(line)</code> 切词后每隔 30 帧随机抽取 <code>random(words)</code>。</li>
+        <li><strong>7. Count Words（<code>-mE9aOLiU</code>）：</strong> 读取 <code>america.txt</code> 统计词频表 <code>word_count[word]</code>，并用 <code>textSize(word_count[word] * 10)</code> 把出现次数变成字号。</li>
+        <li><strong>8. Simple Markov（<code>gqA1THrae</code>）：</strong> 对 <code>virgeon.txt</code> 设 <code>randomSeed(20)</code>，建立 <code>word_chain[word].push(next_word)</code>（末词回绕到首词），每 30 帧按 <code>random(word_chain[current_word])</code> 跳转。</li>
+      </ul>
+    </div>
   </div>
   <div class="margin-col">
     <p class="sidenote zh-sidenote">
-      <span class="zh-tag">IV · 代码与资源</span>按原作业结构完整收录 <em>Resources from Class</em>、<em>Optional / Watch / Extra</em> 与 <em>Worksheet</em> 等全部官方链接。
+      <span class="zh-tag">IV · 代码与资源</span>按原作业结构完整收录全部 8 项课堂资源与 4 个 p5 2.x 范例代码差异：<code>Bx95ZWp2z</code> 管逐字排版，<code>cgHx2OeKd</code> 管随机词袋，<code>-mE9aOLiU</code> 管词频统计，<code>gqA1THrae</code> 管马尔可夫词链。
+    </p>
+    <p class="sidenote fact-sidenote">
+      <span class="fact-tag">Corpus Files</span> All 4 bundled corpora (<code>turkey.txt</code>, <code>america.txt</code>, <code>virgeon.txt</code>, <code>bang.txt</code>) are embedded offline in Plate I and <code>corpora/</code>.
     </p>
   </div>
 
@@ -2235,6 +2516,114 @@ input:focus, select:focus, textarea:focus {
   </figcaption>
 </figure>
 </section>
+
+<section id="part-4-ml5-worksheet" class="tufte-row">
+    <div class="prose-col">
+      <div class="concept-note is-blue en-main-prose">
+        <span class="concept-note-title">Teachable Machine (<code>kwcillcWOg0</code>) + <code>ml5.js 1.x</code> 5-Step Walkthrough</span>
+        <p>
+          <strong>Version Bridge:</strong> Coding Train video <code>kwcillcWOg0</code> was recorded on legacy <code>ml5 0.x</code> (<code>preload()</code>, <code>classifier.classify()</code>, error-first <code>gotResults(error, results)</code>). Current NYU <code>p5.js 2.x</code> + <code>ml5.js 1.x</code> (<a href="https://editor.p5js.org/ml5/collections/pUzWMkdmE" target="_blank" rel="noopener noreferrer"><code>pUzWMkdmE</code>&nbsp;↗</a> · <a href="https://docs.ml5js.org/reference/image-classifier-tm" target="_blank" rel="noopener noreferrer"><code>docs.ml5js.org</code>&nbsp;↗</a>) uses five clean steps:
+        </p>
+        <ul class="guide-checklist">
+          <li><strong>Step 1 — Train &amp; Export:</strong> Train 2+ image classes on Teachable Machine and copy your hosted <code>model.json</code> URL.</li>
+          <li><strong>Step 2 — Async Setup:</strong> Load the model inside <code>async function setup()</code> using <code>classifier = await ml5.imageClassifier(modelURL + "model.json", &#123; flipped: true &#125;);</code>.</li>
+          <li><strong>Step 3 — Mirror-Flip Gotcha:</strong> Pass <code>&#123; flipped: true &#125;</code> to <code>createCapture(VIDEO, &#123; flipped: true &#125;)</code> because Teachable Machine mirrors webcam training frames by default; unflipped inference lowers accuracy on left/right gestures.</li>
+          <li><strong>Step 4 — Continuous Stream:</strong> Call <code>classifier.classifyStart(video, gotResult);</code> instead of recursive <code>classify()</code> loops.</li>
+          <li><strong>Step 5 — Results-First Callback:</strong> Define <code>function gotResult(results)</code> (results come first, sorted by <code>confidence</code>) and display <code>results[0].label</code> + <code>nf(results[0].confidence, 1, 2)</code>.</li>
+        </ul>
+        <pre class="code-walkthrough"><code>// ml5.js 1.x + p5.js 2.x Teachable Machine Pattern
+let classifier, video, label = "loading...";
+async function setup() &#123;
+  createCanvas(640, 480);
+  classifier = await ml5.imageClassifier(modelURL + "model.json", &#123; flipped: true &#125;);
+  video = createCapture(VIDEO, &#123; flipped: true &#125;);
+  video.hide();
+  classifier.classifyStart(video, gotResult);
+&#125;
+function gotResult(results) &#123;
+  if (results &amp;&amp; results[0]) label = results[0].label;
+&#125;</code></pre>
+      </div>
+      <div class="concept-note is-blue zh-main-prose">
+        <span class="concept-note-title">Teachable Machine 与 <code>ml5.js 1.x</code> 五步实操（含镜像坑提醒）</span>
+        <p>
+          <strong>版本对照：</strong> Coding Train 视频 <code>kwcillcWOg0</code> 录于旧版 <code>ml5 0.x</code>（使用 <code>preload()</code> 与错误优先回调 <code>gotResults(error, results)</code>）。新版 <code>p5 2.x + ml5 1.x</code> 只需五步：
+        </p>
+        <ul class="guide-checklist">
+          <li><strong>第 1 步（训练导出）：</strong> 在 Teachable Machine 训练至少 2 类样本并复制 <code>model.json</code> 链接。</li>
+          <li><strong>第 2 步（异步加载）：</strong> 在 <code>async function setup()</code> 中用 <code>await ml5.imageClassifier(modelURL + "model.json", &#123; flipped: true &#125;)</code> 加载模型。</li>
+          <li><strong>第 3 步（镜像翻转避坑）：</strong> <code>createCapture(VIDEO, &#123; flipped: true &#125;)</code> 务必加 <code>flipped: true</code>，否则摄像头与 Teachable Machine 训练时的左右镜像方向不一致。</li>
+          <li><strong>第 4 步（持续识别）：</strong> 用 <code>classifier.classifyStart(video, gotResult)</code> 替代旧版递归调用。</li>
+          <li><strong>第 5 步（结果回调）：</strong> <code>gotResult(results)</code> 第一个参数直接是按置信度排序的数组，读取 <code>results[0].label</code> 与 <code>results[0].confidence</code> 即可。</li>
+        </ul>
+      </div>
+
+      <div class="starter-box" aria-label="ml5 Takeaway Editable Starter">
+        <span class="starter-badge">[Editable Starter · EN / 中文] · Step 3 Teachable Machine &amp; ml5.js Note</span>
+        <div class="lang-en">
+          <label class="starter-field-label" for="inline-ml5-en">English Starter (syncs with Step 3 Notebook)</label>
+          <textarea id="inline-ml5-en" class="starter-textarea" rows="2" data-sync-hw-field="ml5Takeaway" data-starter-lang="en"></textarea>
+          <div class="starter-actions">
+            <button type="button" class="distill-inline-btn" data-apply-starter="ml5" data-starter-lang="en">Sync EN ml5 Note to Notebook</button>
+            <span class="starter-status" data-starter-status="ml5-en" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="lang-zh">
+          <label class="starter-field-label" for="inline-ml5-zh">中文可编辑草稿（自动同步至 Step 3）</label>
+          <textarea id="inline-ml5-zh" class="starter-textarea" rows="2" data-sync-hw-field="ml5Takeaway" data-starter-lang="zh"></textarea>
+          <div class="starter-actions">
+            <button type="button" class="distill-inline-btn" data-apply-starter="ml5" data-starter-lang="zh">同步中文 ml5 笔记到手记</button>
+            <span class="starter-status" data-starter-status="ml5-zh" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="concept-note en-main-prose">
+        <span class="concept-note-title">NYU Worksheet (<code>16xsTwD2</code>) Completion Checklist</span>
+        <ul class="guide-checklist">
+          <li><strong>1. Sign In &amp; Copy:</strong> Open the <a href="https://docs.google.com/document/d/16xsTwD2CBUP5Te9x__YleCrIHl8PmCXa/edit?usp=sharing&amp;ouid=109387785994057335338&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">NYU Worksheet&nbsp;↗</a> with your NYU Google account and choose <em>File → Make a copy</em> (never edit the shared master).</li>
+          <li><strong>2. Apply <code>05_text.md</code> Skills:</strong> Trace MDN <code>String</code> methods (<code>length</code>, <code>charAt</code>, <code>indexOf</code>, <code>substring</code>, <code>replace</code>), <code>splitTokens()</code>, regex punctuation removal, <code>word_count</code> frequency dictionaries, and <code>word_chain</code> Markov pairs.</li>
+          <li><strong>3. Record One Takeaway:</strong> Capture one thing that surprised you about string parsing or probability transitions for your blog post.</li>
+        </ul>
+      </div>
+      <div class="concept-note zh-main-prose">
+        <span class="concept-note-title">NYU Worksheet（<code>16xsTwD2</code>）完成清单</span>
+        <ul class="guide-checklist">
+          <li><strong>1. 登录并建立个人副本：</strong> 用 NYU 账号打开 Worksheet 文档，点击<em>文件 → 创建副本</em>后作答。</li>
+          <li><strong>2. 演练 <code>05_text.md</code> 核心方法：</strong> 逐题对照字符串切片、<code>splitTokens()</code>、正则去标点、<code>word_count</code> 词频表与 <code>word_chain</code> 马尔可夫链逻辑。</li>
+          <li><strong>3. 总结一条实验收获：</strong> 把练习中发现的切词或概率边界现象记入下方手记，方便写入博文。</li>
+        </ul>
+      </div>
+
+      <div class="starter-box" aria-label="Worksheet Notes Editable Starter">
+        <span class="starter-badge">[Editable Starter · EN / 中文] · Step 4 Worksheet Takeaways</span>
+        <div class="lang-en">
+          <label class="starter-field-label" for="inline-worksheet-en">English Worksheet Starter (syncs with Step 4 Notebook)</label>
+          <textarea id="inline-worksheet-en" class="starter-textarea" rows="2" data-sync-hw-field="worksheetNotes" data-starter-lang="en"></textarea>
+          <div class="starter-actions">
+            <button type="button" class="distill-inline-btn" data-apply-starter="worksheet" data-starter-lang="en">Sync EN Worksheet Note</button>
+            <span class="starter-status" data-starter-status="worksheet-en" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="lang-zh">
+          <label class="starter-field-label" for="inline-worksheet-zh">中文 Worksheet 可编辑草稿（自动同步至 Step 4）</label>
+          <textarea id="inline-worksheet-zh" class="starter-textarea" rows="2" data-sync-hw-field="worksheetNotes" data-starter-lang="zh"></textarea>
+          <div class="starter-actions">
+            <button type="button" class="distill-inline-btn" data-apply-starter="worksheet" data-starter-lang="zh">同步中文 Worksheet 笔记</button>
+            <span class="starter-status" data-starter-status="worksheet-zh" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="margin-col">
+      <p class="sidenote zh-sidenote">
+        <span class="zh-tag">IV · ml5 1.x 与练习表</span>旧视频里的 <code>gotResults(err, res)</code> 在新版 <code>ml5 1.x</code> 已改为 <code>gotResult(results)</code>；记得同时在模型和摄像头上开启 <code>&#123; flipped: true &#125;</code>。
+      </p>
+      <p class="sidenote fact-sidenote">
+        <span class="fact-tag">Auth-Gated Doc</span> <code>16xsTwD2</code> requires NYU Google login (<code>401</code> publicly); this checklist mirrors only the public syllabus skills without fabricating doc prompts.
+      </p>
+    </div>
+</section>
     <section id="part-5-homework-notes" class="tufte-row">
   <div class="prose-col">
     <span class="part-numeral">Part V · Final Project Seeds, Wiki Submission &amp; Quiet Notebook Sheet</span>
@@ -2262,11 +2651,123 @@ input:focus, select:focus, textarea:focus {
       </p>
     </div>
 
+    <div class="concept-note en-main-prose">
+      <span class="concept-note-title">Final Project 6-Bucket Gathering Guide &amp; Checklist</span>
+      <table class="manifest-index" aria-label="Final Project Six Material Buckets">
+        <thead><tr><th>Bucket</th><th>Creative Coding Prompt &amp; Starter Example</th></tr></thead>
+        <tbody>
+          <tr><td class="step-num">1. Questions</td><td>One driving question (e.g., <em>"How can Markov word transitions drive live visual &amp; sound feedback?"</em>).</td></tr>
+          <tr><td class="step-num">2. Code Samples</td><td>Working p5/ml5 prototypes (<code>cgHx2OeKd</code>, <code>gqA1THrae</code>, <code>ml5.imageClassifier</code>, Week 9–11 labs).</td></tr>
+          <tr><td class="step-num">3. Images</td><td>Reference stills, sprites, or labeled Teachable Machine webcam snapshots.</td></tr>
+          <tr><td class="step-num">4. Sounds</td><td>Voice lines, ambient field recordings, or p5.sound synth loops synced to punctuation.</td></tr>
+          <tr><td class="step-num">5. Colors</td><td>A calibrated 3–5 hex palette (e.g., <code>#111214, #5fb8a6, #d9a45b, #7aa7d9</code>).</td></tr>
+          <tr><td class="step-num">6. Text</td><td>Clean <code>.txt</code> corpora (<code>virgeon.txt</code>, <code>bang.txt</code>, personal interviews, or poetry).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="concept-note zh-main-prose">
+      <span class="concept-note-title">期末项目 6 类素材收集清单</span>
+      <table class="manifest-index" aria-label="期末项目六类素材清单">
+        <thead><tr><th>素材类别</th><th>收集指南与示例</th></tr></thead>
+        <tbody>
+          <tr><td class="step-num">1. Questions（问题）</td><td>提炼一个想探索的核心问题（如“如何让词链概率实时驱动声音与视觉节奏？”）。</td></tr>
+          <tr><td class="step-num">2. Code Samples（代码）</td><td>收集可混剪的原型代码（<code>cgHx2OeKd</code>、<code>gqA1THrae</code>、<code>ml5.imageClassifier</code>、第 9–11 周实验）。</td></tr>
+          <tr><td class="step-num">3. Images（图像）</td><td>参考剧照、视觉素材或 Teachable Machine 摄像头分类样本。</td></tr>
+          <tr><td class="step-num">4. Sounds（声音）</td><td>人声采样、环境录音或随句末标点触发的合成器铺底音色。</td></tr>
+          <tr><td class="step-num">5. Colors（配色）</td><td>3–5 个十六进制主色（如 <code>#111214, #5fb8a6, #d9a45b, #7aa7d9</code>）。</td></tr>
+          <tr><td class="step-num">6. Text（文本）</td><td>干净的 <code>.txt</code> 语料库（<code>virgeon.txt</code>、<code>bang.txt</code>、访谈记录或诗歌）。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="starter-box" aria-label="Final Project Six Buckets Editable Starter">
+      <span class="starter-badge">[Editable Starter · EN / 中文] · Final Project 6-Bucket Inventory</span>
+      <div class="lang-en">
+        <div class="hw-form-grid">
+          <label class="starter-field-label">1. Questions <input type="text" data-sync-hw-field="fpQuestions" data-starter-lang="en"></label>
+          <label class="starter-field-label">2. Code Samples <input type="text" data-sync-hw-field="fpCodeSamples" data-starter-lang="en"></label>
+          <label class="starter-field-label">3. Images <input type="text" data-sync-hw-field="fpImages" data-starter-lang="en"></label>
+          <label class="starter-field-label">4. Sounds <input type="text" data-sync-hw-field="fpSounds" data-starter-lang="en"></label>
+          <label class="starter-field-label">5. Colors <input type="text" data-sync-hw-field="fpColors" data-starter-lang="en"></label>
+          <label class="starter-field-label">6. Text <input type="text" data-sync-hw-field="fpText" data-starter-lang="en"></label>
+        </div>
+        <div class="starter-actions">
+          <button type="button" class="distill-inline-btn" data-apply-starter="project" data-starter-lang="en">Sync EN 6-Bucket Inventory to Notebook</button>
+          <span class="starter-status" data-starter-status="project-en" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="lang-zh">
+        <div class="hw-form-grid">
+          <label class="starter-field-label">1. Questions（问题） <input type="text" data-sync-hw-field="fpQuestions" data-starter-lang="zh"></label>
+          <label class="starter-field-label">2. Code Samples（代码） <input type="text" data-sync-hw-field="fpCodeSamples" data-starter-lang="zh"></label>
+          <label class="starter-field-label">3. Images（图像） <input type="text" data-sync-hw-field="fpImages" data-starter-lang="zh"></label>
+          <label class="starter-field-label">4. Sounds（声音） <input type="text" data-sync-hw-field="fpSounds" data-starter-lang="zh"></label>
+          <label class="starter-field-label">5. Colors（配色） <input type="text" data-sync-hw-field="fpColors" data-starter-lang="zh"></label>
+          <label class="starter-field-label">6. Text（文本） <input type="text" data-sync-hw-field="fpText" data-starter-lang="zh"></label>
+        </div>
+        <div class="starter-actions">
+          <button type="button" class="distill-inline-btn" data-apply-starter="project" data-starter-lang="zh">同步中文 6 类素材到手记</button>
+          <span class="starter-status" data-starter-status="project-zh" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-note is-amber en-main-prose">
+      <span class="concept-note-title">Blog Post Reflection Template &amp; Siyin / Yuyuan Wiki Checklist</span>
+      <ul class="guide-checklist">
+        <li><strong>5-Part Blog Outline:</strong> (1) Scramble improvement theory (<code>cgHx2OeKd</code>) → (2) Quanta <code>1✓</code> / <code>1?</code> &amp; "What does understanding mean?" → (3) Teachable Machine + <code>ml5.js 1.x</code> (<code>{ flipped: true }</code>) → (4) Worksheet &amp; 6-bucket Final Project seeds → (5) Canonical Wiki link.</li>
+        <li><strong>Wiki Syntax Check:</strong> Paste <code>Your Name -- [Title of Blog Post](Link to Blog Post)</code> under <code>Homework Links</code>.</li>
+        <li><strong>Avoid Siyin's Pitfall:</strong> In <code>Homework-Mimi-04</code>, <code>Siyin-- [blog post] (https://...)</code> has a space between <code>]</code> and <code>(</code>, which breaks the Markdown hyperlink—keep <code>](</code> tightly joined!</li>
+        <li><strong>Check Permissions Like Yuyuan:</strong> Yuyuan's entry <code>Yuyuan--[Week12](https://app.notion.com/...)</code> keeps <code>](</code> tight; also verify your Google Doc ("Anyone with the link can view") or Notion page is publicly readable before saving the Wiki.</li>
+      </ul>
+    </div>
+    <div class="concept-note is-amber zh-main-prose">
+      <span class="concept-note-title">博文结构模板与 Siyin / Yuyuan Wiki 提交避坑清单</span>
+      <ul class="guide-checklist">
+        <li><strong>博文五段结构：</strong> （1）词袋改进理论 → （2）Quanta <code>1✓</code> / <code>1?</code> 与“理解”反思 → （3）Teachable Machine + <code>ml5 1.x</code>（<code>flipped: true</code>）→ （4）Worksheet 与 6 类期末素材 → （5）Wiki 提交行。</li>
+        <li><strong>标准语法：</strong> 严格按 <code>Your Name -- [Title of Blog Post](Link to Blog Post)</code> 粘贴到 <code>Homework Links</code> 下。</li>
+        <li><strong>避开 Siyin 常见笔误：</strong> <code>[blog post] (https://...)</code> 在 <code>]</code> 与 <code>(</code> 之间多了一个空格，会导致 Markdown 超链接失效，务必写成 <code>](</code>。</li>
+        <li><strong>对齐 Yuyuan 规范并查权限：</strong> 确保 <code>](</code> 紧连无空格，并将 Google Doc（设为知道链接即可查看）或 Notion 设为公开可读后再提交。</li>
+      </ul>
+    </div>
+
+    <div class="starter-box" aria-label="Blog Post Template Preview">
+      <span class="starter-badge">[Editable Starter · EN / 中文] · Complete Blog Post Outline &amp; Wiki Draft</span>
+      <div class="lang-en">
+        <pre class="code-walkthrough"><code># Week 12: Text Deconstruction, Understanding &amp; ml5.js
+## 1. Before Reading: Improving Random Word Scramble
+- Why uniform random(words) fails &amp; how 1-word Markov word_chain[w] + punctuation stops restore grammar.
+## 2. Quanta Reading: What Does It Mean to Understand?
+- Contrast Clever Hans (77 -&gt; 53) &amp; Searle's Chinese Room; include your 1✓ and 1? without repeating classmates.
+## 3. Teachable Machine &amp; ml5.js 1.x
+- model.json -&gt; async setup() -&gt; createCapture(VIDEO, { flipped: true }) -&gt; classifyStart(video, gotResult).
+## 4. Worksheet &amp; 6-Bucket Final Project Seeds
+- String / Regex / word_count / word_chain + Questions, Code Samples, Images, Sounds, Colors, Text.
+## 5. Wiki Line
+Your Name -- [Week 12 Reflection](https://link-to-your-blog-post)</code></pre>
+      </div>
+      <div class="lang-zh">
+        <pre class="code-walkthrough"><code># 第 12 周作业：文本解构、语言理解与 ml5.js
+## 1. 读前思考：如何改进 Random Word Scramble
+- 说明无记忆 random(words) 为何破碎，以及一阶马尔可夫 word_chain[w] 与标点句界如何改善语法。
+## 2. Quanta 阅读：什么是“理解”？
+- 结合聪明汉斯（77 -&gt; 53）与中文屋谈理解；附上你的 1✓ 与 1?（勿与同学重复）。
+## 3. Teachable Machine 与 ml5.js 1.x 要点
+- model.json -&gt; async setup() -&gt; createCapture(VIDEO, { flipped: true }) -&gt; classifyStart(video, gotResult)。
+## 4. Worksheet 与期末项目 6 类素材
+- String / 正则 / word_count / word_chain 体会 + Questions/Code Samples/Images/Sounds/Colors/Text。
+## 5. Wiki 提交行
+Your Name -- [第 12 周作业反思](https://link-to-your-blog-post)</code></pre>
+      </div>
+    </div>
+
     <details id="hw-drawer" class="editorial-fold">
       <summary>Open 5-Step Homework Notebook &amp; Wiki Exporter (<span id="hw-overall-pill" class="metric">0 / 5 done · 0%</span>)</summary>
       <div class="fold-body notebook-sheet">
         <div class="distill-inline-controls" style="margin-bottom:10px;">
           <button type="button" id="hw-autofill-btn" class="distill-inline-btn">Auto-Fill Concise Draft</button>
+          <span class="distill-sep" aria-hidden="true">·</span>
+          <button type="button" id="hw-autofill-zh-btn" class="distill-inline-btn">Auto-Fill 中文 Draft</button>
           <span class="distill-sep" aria-hidden="true">·</span>
           <button type="button" id="hw-reset-btn" class="distill-inline-btn">Reset</button>
         </div>
@@ -2336,6 +2837,11 @@ input:focus, select:focus, textarea:focus {
 
         <div id="step-5" class="notebook-step">
           <span class="notebook-step-title">Step 5 · Export Post &amp; Wiki Link</span>
+          <div class="distill-inline-controls" style="margin-bottom:8px;">
+            <button type="button" class="distill-inline-btn" data-blog-lang="en" aria-pressed="true">Preview EN</button>
+            <span class="distill-sep" aria-hidden="true">·</span>
+            <button type="button" class="distill-inline-btn" data-blog-lang="zh" aria-pressed="false">切换 中文 模板</button>
+          </div>
           <div class="hw-form-grid">
             <label class="field">Your Name <input id="hw-student-name" type="text" placeholder="Your Name"></label>
             <label class="field">Post Title <input id="hw-post-title" type="text" placeholder="Week 12 Reflection"></label>
@@ -2376,7 +2882,7 @@ input:focus, select:focus, textarea:focus {
         <a href="https://noesis-atelier.github.io/week12-text-studio/portal/">Multi-Page Zensical Portal (<code>/portal/</code>)</a> ·
         <a href="https://noesis-atelier.github.io/week12-text-studio/downloads/week12-modern-llm-guide.epub">Readest EPUB3</a> ·
         <a href="https://noesis-atelier.github.io/week12-text-studio/downloads/week12-modern-llm-handout.pdf">Typst PDF</a> ·
-        <a href="https://noesis-atelier.github.io/week12-text-studio/downloads/week12-modern-llm-cards.apkg">Anki FSRS-6 (24 cards)</a> ·
+        <a href="https://noesis-atelier.github.io/week12-text-studio/downloads/week12-modern-llm-cards.apkg">Anki FSRS-6 (32 cards)</a> ·
         <a href="https://noesis-atelier.github.io/week12-text-studio/studio.html">p5/ml5 Webcam Studio</a> ·
         <a href="https://noesis-atelier.github.io/week12-text-studio/MANIFEST.json">Sealed <code>MANIFEST.json</code></a>
       </p>
@@ -2390,7 +2896,7 @@ input:focus, select:focus, textarea:focus {
         <a href="https://noesis-atelier.github.io/week12-text-studio/portal/">Zensical 多页导览（<code>/portal/</code>）</a> ·
         <a href="https://noesis-atelier.github.io/week12-text-studio/downloads/week12-modern-llm-guide.epub">Readest EPUB3 电子书</a> ·
         <a href="https://noesis-atelier.github.io/week12-text-studio/downloads/week12-modern-llm-handout.pdf">Typst PDF 讲义</a> ·
-        <a href="https://noesis-atelier.github.io/week12-text-studio/downloads/week12-modern-llm-cards.apkg">Anki FSRS-6 记忆卡（24 张）</a> ·
+        <a href="https://noesis-atelier.github.io/week12-text-studio/downloads/week12-modern-llm-cards.apkg">Anki FSRS-6 记忆卡（32 张）</a> ·
         <a href="https://noesis-atelier.github.io/week12-text-studio/studio.html">p5/ml5 摄像头实验台</a> ·
         <a href="https://noesis-atelier.github.io/week12-text-studio/MANIFEST.json">校验清单 <code>MANIFEST.json</code></a>
       </p>
@@ -3005,17 +3511,23 @@ input:focus, select:focus, textarea:focus {
     {
       id: "markov-1",
       label: "1-Word Markov Chain (Follow Real Pairs)",
+      labelZh: "一阶马尔可夫链（跟随真实词对）",
       text: "Instead of picking words completely at random out of a bag, track which words actually follow each word in the text (a 1-word Markov chain) so every adjacent pair keeps natural grammar and rhythm.",
+      textZh: "与其从词袋里完全随机抽词，不如统计每个词后面实际常接哪些词（一阶马尔可夫链），让相邻词对保留自然的语法搭配与节奏。",
     },
     {
       id: "window-2",
       label: "2-Word Context + Sentence Punctuation",
+      labelZh: "双词上下文 + 句末标点边界",
       text: "Look at the previous 2 words instead of just 1, and respect periods and commas as sentence boundaries so phrases finish cleanly instead of drifting mid-clause.",
+      textZh: "参考前两个词而不是只看前一个词，并把句号、逗号作为句子边界约束，让短语能够完整收尾，而不会在半截飘走。",
     },
     {
       id: "syntax-role",
       label: "Grammar Roles + Word Memory",
+      labelZh: "句法角色 + 长程词序记忆",
       text: "Group words by grammatical role (subject, verb, object) and track longer phrase memory so the generator distinguishes 'a man bit the dog' from 'a dog bit the man' instead of scrambling identical tokens.",
+      textZh: "按主语、谓语、宾语等句法角色组织词汇并保留更长上下文记忆，让生成器区分“人咬狗”和“狗咬人”，而不是把相同词袋混在一起。",
     },
   ];
 
@@ -3025,40 +3537,60 @@ input:focus, select:focus, textarea:focus {
       label: "§1 GLUE Leap",
       understand:
         "Sam Bowman designed GLUE to expose weak machine reading comprehension, yet BERT jumped from 69 to 80.5 in six months — showing how fast statistical models adapt to benchmark format.",
+      understandZh:
+        "Sam Bowman 创建 GLUE 本意是暴露机器阅读理解的短板，但 BERT 在半年内就从 69 跃升至 80.5——说明统计模型极快就能适应基准测试的题型结构。",
       question:
         "When a system beats human GLUE baselines so quickly, what diagnostic checks prove genuine comprehension rather than Clever Hans test cues?",
+      questionZh:
+        "当模型这么快就超越人类 GLUE 基线时，我们用什么诊断实验才能证明它是真理解，而不是靠“聪明汉斯”式的表面线索？",
     },
     {
       id: "sec-2",
       label: "§2 Word Order",
       understand:
         "Tal Linzen's example ('a man bit the dog' vs. 'a dog bit the man') makes clear why pre-2018 word embeddings fail at sentence meaning even when vocabulary matches are accurate.",
+      understandZh:
+        "Tal Linzen 用“人咬狗”对比“狗咬人”，直观解释了 2018 年前的词向量即使能找准相似词，也会因为忽略词序而丢失整句意义。",
       question:
         "How much sentence structure emerges purely from predicting the next word across billions of sentences without explicit grammar rules?",
+      questionZh:
+        "在不提供显式语法规则的前提下，仅靠海量句子上的“预测下一词”预训练究竟能自发涌现出多少句法结构？",
     },
     {
       id: "sec-3",
       label: "§3 BERT Recipe",
       understand:
         "BERT combines pretrained language modeling, non-sequential Transformer attention linking distant words like syntax trees, and two-way Mad-Libs masking in one reusable recipe.",
+      understandZh:
+        "BERT 把深度预训练语言模型、像句法树一样跨距离连词的 Transformer 自注意力，以及双向完形填空掩码整合成可复用的配方。",
       question:
         "In treelike attention layers, how do multiple parallel attention heads specialize on syntax links versus broader topic context?",
+      questionZh:
+        "在树状注意力层中，多个并行的注意力头究竟是如何自动分工：有的追踪主谓宾，有的抓取全局主题语境？",
     },
     {
       id: "sec-4",
       label: "§4 Recipe vs. Science",
       understand:
         "Refining BERT into RoBERTa/ALBERT is like perfecting a pie crust: scaling data and compute improves leaderboard rank, even without explaining core linguistic understanding.",
+      understandZh:
+        "把 BERT 打磨成 RoBERTa/ALBERT 就像不断微调派皮配方：堆算力和数据能刷高榜单名次，却未必回答语言理解的科学本质。",
       question:
         "How can benchmarks reward models that solve underlying reasoning puzzles rather than rewarding sheer pretraining scale?",
+      questionZh:
+        "评测基准该如何设计，才能奖励真正解开推理机制的模型，而不只是奖励更大的预训练规模？",
     },
     {
       id: "sec-5",
       label: "§5 Clever Hans",
       understand:
         "Scrubbing accidental cue words like 'not' dropped BERT from 77 to 53 (coin-flip guessing), proving neural models readily exploit surface dataset shortcuts unless adversarially filtered.",
+      understandZh:
+        "一旦清洗掉数据集中“not”等偶然线索词，BERT 的准确率就从 77 跌至 53（接近抛硬币），证明模型很容易走数据集捷径。",
       question:
         "If every dataset contains subtle human collection patterns, can static benchmarks like SuperGLUE ever fully rule out Clever Hans shortcuts?",
+      questionZh:
+        "既然任何人工标注数据集都难免残留细微统计习惯，静态基准（哪怕是 SuperGLUE）是否永远无法彻底杜绝“聪明汉斯”捷径？",
     },
   ];
 
@@ -3066,17 +3598,23 @@ input:focus, select:focus, textarea:focus {
     {
       id: "causal-test",
       label: "Resists Cue Scrubbing",
+      labelZh: "抗线索清洗验证",
       text: "True understanding holds up when surface hints or phrasing shortcuts are removed: you can invert roles ('man bit dog' vs 'dog bit man'), answer novel edge cases, and explain why — unlike Clever Hans guessing.",
+      textZh: "真正的理解在剥离表面提示与套路词后依然成立：你能调换角色（“人咬狗”对“狗咬人”）、应对新边界样本并解释因果，而不是像“聪明汉斯”那样靠猜线索过关。",
     },
     {
       id: "generalize",
       label: "Generalizes Beyond One Test",
+      labelZh: "跨数据集泛化能力",
       text: "To understand means building a transferable mental model that works outside the specific worksheet or dataset you trained on, not memorizing accidental word cues.",
+      textZh: "理解意味着建立可迁移的心智模型：离开当前练习题或单一测试集后仍然有效，而不是死记数据集里的偶然词频规律。",
     },
     {
       id: "grounding",
       label: "Connects Form to Meaning",
+      labelZh: "把符号形式连接到真实语义",
       text: "The Chinese Room follows syntax rules without knowing what words refer to in the world; real understanding connects word relationships to intent, consequences, and lived context.",
+      textZh: "“中文屋”只按符号规则搬运字符却不知所指；真正的理解能把词句关系连接到现实世界中的意图、后果与具体语境。",
     },
   ];
 
@@ -3086,6 +3624,80 @@ input:focus, select:focus, textarea:focus {
     { label: "Week 11 Sound Lab", snippet: "week11-sound-lab (Markov composition)" },
     { label: "Week 12 Text & ml5", snippet: "cgHx2OeKd + gqA1THrae + ml5.imageClassifier" },
   ];
+
+  const ML5_STARTERS = {
+    en: "Record labeled classes in Teachable Machine, export the model.json URL, await ml5.imageClassifier(modelURL + 'model.json', { flipped: true }) inside async setup(), pass { flipped: true } to createCapture(VIDEO) to match mirrored training images, and stream predictions via classifyStart(video, gotResult).",
+    zh: "在 Teachable Machine 录制分类样本并复制 model.json 链接；在 p5 2.x 的 async setup() 中用 await ml5.imageClassifier(modelURL + 'model.json', { flipped: true }) 加载模型，同时给 createCapture(VIDEO, { flipped: true }) 匹配镜像训练画面，再用 classifyStart(video, gotResult) 连续输出 results[0].label。",
+  };
+
+  const WORKSHEET_STARTERS = {
+    en: "Completed a personal copy of the NYU Week 12 Worksheet: traced MDN String methods (length, charAt, indexOf, substring, replace), stripped punctuation via /[-_:;.,!?()]/g, counted frequencies into word_count, and built Markov transitions via word_chain.",
+    zh: "已建立个人 NYU 第 12 周 Worksheet 副本：依次梳理 MDN String 方法（length、charAt、indexOf、substring、replace）、用 /[-_:;.,!?()]/g 清洗标点、用 word_count 统计词频并构建 word_chain 马尔可夫转移表。",
+  };
+
+  const FINAL_PROJECT_STARTERS = {
+    en: {
+      fpQuestions: "How can text sentiment or word transitions drive live visual and sonic feedback?",
+      fpCodeSamples: "week11-sound-lab (Markov composition), cgHx2OeKd + gqA1THrae + ml5.imageClassifier",
+      fpImages: "Clean dark editorial typography frames & camera classifier states",
+      fpSounds: "Warm generative synth pads synced to phrase boundaries",
+      fpColors: "#111214, #5fb8a6, #d9a45b, #7aa7d9",
+      fpText: "virgeon.txt, bang.txt, Quanta reflection notes",
+    },
+    zh: {
+      fpQuestions: "文本情感或马尔可夫词链转移如何实时驱动视觉排版与声音合成反馈？",
+      fpCodeSamples: "week11-sound-lab（马尔可夫作曲）、cgHx2OeKd + gqA1THrae + ml5.imageClassifier",
+      fpImages: "高对比暗室排版静帧与 Teachable Machine 摄像头分类状态图",
+      fpSounds: "随句末标点与词链节奏触发的温暖合成器铺底音色",
+      fpColors: "#111214, #5fb8a6, #d9a45b, #7aa7d9",
+      fpText: "virgeon.txt、bang.txt 与 Quanta 阅读反思文本",
+    },
+  };
+
+  const BLOG_POST_STARTERS = {
+    en: [
+      "# Week 12: Text Deconstruction, Understanding & ml5.js",
+      "",
+      "## 1. Before Reading: Improving Random Word Scramble",
+      STARTER_THEORIES[0].text,
+      "",
+      "## 2. Quanta Reading: What Does It Mean to Understand Something?",
+      UNDERSTANDING_STARTERS[0].text,
+      `- 1✓ Understood: ${SECTION_HIGHLIGHT_OPTIONS[4].understand}`,
+      `- 1? Question: ${SECTION_HIGHLIGHT_OPTIONS[4].question}`,
+      "",
+      "## 3. Teachable Machine & ml5.js 1.x Notes",
+      ML5_STARTERS.en,
+      "",
+      "## 4. Worksheet & 6-Bucket Final Project Seeds",
+      `- Worksheet: ${WORKSHEET_STARTERS.en}`,
+      `- Questions / Code / Images / Sounds / Colors / Text ready.`,
+      "",
+      "## 5. Wiki Submission Line",
+      "Your Name -- [Week 12: Text Deconstruction, Understanding & ml5.js](https://link-to-your-blog-post)",
+    ].join("\n"),
+    zh: [
+      "# 第 12 周作业：文本解构、语言理解与 ml5.js",
+      "",
+      "## 1. 读前思考：如何改进 Random Word Scramble",
+      STARTER_THEORIES[0].textZh,
+      "",
+      "## 2. Quanta 阅读笔记：什么才是“理解”？",
+      UNDERSTANDING_STARTERS[0].textZh,
+      `- 1✓ 已理解：${SECTION_HIGHLIGHT_OPTIONS[4].understandZh}`,
+      `- 1? 疑问：${SECTION_HIGHLIGHT_OPTIONS[4].questionZh}`,
+      "",
+      "## 3. Teachable Machine 与 ml5.js 1.x 要点",
+      ML5_STARTERS.zh,
+      "",
+      "## 4. Worksheet 与期末项目 6 类素材库",
+      `- Worksheet 总结：${WORKSHEET_STARTERS.zh}`,
+      "- 已整理 Questions、Code Samples、Images、Sounds、Colors、Text 六类素材。",
+      "",
+      "## 5. Wiki 提交格式",
+      "Your Name -- [第 12 周：文本解构、理解与 ml5.js](https://link-to-your-blog-post)",
+    ].join("\n"),
+  };
 
   const DEFAULT_STARTER_DRAFT = {
     studentName: "Noeron",
@@ -3098,18 +3710,40 @@ input:focus, select:focus, textarea:focus {
     meaningAnswer: UNDERSTANDING_STARTERS[0].text,
     gdocHighlighted: false,
     watchedMl5: false,
-    ml5Takeaway:
-      "Record labeled classes in Teachable Machine, await ml5.imageClassifier(modelURL + 'model.json') inside async setup(), and stream predictions via classifyStart(video, gotResult).",
+    ml5Takeaway: ML5_STARTERS.en,
     worksheetDone: false,
-    worksheetNotes:
-      "String deconstruction (splitTokens + regex cleaning) strips punctuation to count frequencies (word_count) and build Markov transition chains (word_chain).",
-    fpQuestions: "How can text sentiment or word transitions drive live visual and sonic feedback?",
-    fpCodeSamples: "week11-sound-lab (Markov composition), cgHx2OeKd + gqA1THrae + ml5.imageClassifier",
-    fpImages: "Clean dark editorial typography frames & camera classifier states",
-    fpSounds: "Warm generative synth pads synced to phrase boundaries",
-    fpColors: "#111214, #5fb8a6, #d9a45b, #7aa7d9",
-    fpText: "virgeon.txt, bang.txt, Quanta reflection notes",
+    worksheetNotes: WORKSHEET_STARTERS.en,
+    fpQuestions: FINAL_PROJECT_STARTERS.en.fpQuestions,
+    fpCodeSamples: FINAL_PROJECT_STARTERS.en.fpCodeSamples,
+    fpImages: FINAL_PROJECT_STARTERS.en.fpImages,
+    fpSounds: FINAL_PROJECT_STARTERS.en.fpSounds,
+    fpColors: FINAL_PROJECT_STARTERS.en.fpColors,
+    fpText: FINAL_PROJECT_STARTERS.en.fpText,
     wikiPosted: false,
+  };
+
+  const DEFAULT_STARTER_DRAFT_ZH = {
+    studentName: "Noeron",
+    postTitle: "Week 12：文本解构、语言理解与 ml5.js",
+    blogUrl: "",
+    theory: STARTER_THEORIES[0].textZh,
+    activeHighlightSection: "sec-5",
+    understandHighlight: SECTION_HIGHLIGHT_OPTIONS[4].understandZh,
+    questionHighlight: SECTION_HIGHLIGHT_OPTIONS[4].questionZh,
+    meaningAnswer: UNDERSTANDING_STARTERS[0].textZh,
+    gdocHighlighted: false,
+    watchedMl5: false,
+    ml5Takeaway: ML5_STARTERS.zh,
+    worksheetDone: false,
+    worksheetNotes: WORKSHEET_STARTERS.zh,
+    fpQuestions: FINAL_PROJECT_STARTERS.zh.fpQuestions,
+    fpCodeSamples: FINAL_PROJECT_STARTERS.zh.fpCodeSamples,
+    fpImages: FINAL_PROJECT_STARTERS.zh.fpImages,
+    fpSounds: FINAL_PROJECT_STARTERS.zh.fpSounds,
+    fpColors: FINAL_PROJECT_STARTERS.zh.fpColors,
+    fpText: FINAL_PROJECT_STARTERS.zh.fpText,
+    wikiPosted: false,
+    blogLang: "zh",
   };
 
   function emptyState() {
@@ -3134,6 +3768,7 @@ input:focus, select:focus, textarea:focus {
       fpColors: "",
       fpText: "",
       wikiPosted: false,
+      blogLang: "en",
     };
   }
 
@@ -3215,10 +3850,56 @@ input:focus, select:focus, textarea:focus {
     return `${name} -- [${title}](${url})`;
   }
 
-  function formatWeek12BlogPost(state) {
+  function formatWeek12BlogPost(state, options) {
     const s = Object.assign({}, emptyState(), state || {});
+    const lang = options && options.lang ? options.lang : (s.blogLang === "zh" ? "zh" : "en");
     const name = String(s.studentName || "Your Name").trim() || "Your Name";
-    const title = String(s.postTitle || "Week 12: Text Deconstruction, Understanding & ml5.js").trim();
+    const defaultTitle = lang === "zh"
+      ? "Week 12：文本解构、语言理解与 ml5.js"
+      : "Week 12: Text Deconstruction, Understanding & ml5.js";
+    const title = String(s.postTitle || defaultTitle).trim();
+
+    if (lang === "zh") {
+      const lines = [
+        `# ${title}`,
+        "",
+        `*作者：${name} · NYU ITP ICM · 第 12 周 (Homework-Mimi-04)*`,
+        "",
+        "## 1. 读前思考：改进 Random Word Scramble",
+        "",
+        String(s.theory || "_请填写你对 Random Word Scramble（cgHx2OeKd）的 2–3 句改进假设。_").trim(),
+        "",
+        "## 2. Quanta 阅读笔记：理解究竟意味着什么？",
+        "",
+        String(s.meaningAnswer || "_对比真正理解与“聪明汉斯”式表面统计捷径。_").trim(),
+        "",
+        `- **1✓ 我理解的要点：** ${String(s.understandHighlight || "_待选择_").trim()}`,
+        `- **1? 我仍困惑的问题：** ${String(s.questionHighlight || "_待选择_").trim()}`,
+        `- **班级共享 Google Doc 状态：** ${s.gdocHighlighted ? "已在不重复同学的前提下完成 1✓ / 1? 批注" : "待在共享 Google Doc 标记"}`,
+        "",
+        "## 3. Coding Train 与 ml5.js 1.x 图像分类笔记",
+        "",
+        String(s.ml5Takeaway || "_总结 Teachable Machine model.json -> async setup() -> { flipped: true } -> classifyStart(video, gotResult)。_").trim(),
+        "",
+        "## 4. Worksheet 与期末项目 6 类素材整理",
+        "",
+        `- **Worksheet 要点：** ${String(s.worksheetNotes || "_补充 String / Regex / word_count / word_chain 练习体会。_").trim()}`,
+        `- **Questions（问题）：** ${String(s.fpQuestions || "_待补充_").trim()}`,
+        `- **Code Samples（代码样本）：** ${String(s.fpCodeSamples || "_待补充_").trim()}`,
+        `- **Images（图像）：** ${String(s.fpImages || "_待补充_").trim()}`,
+        `- **Sounds（声音）：** ${String(s.fpSounds || "_待补充_").trim()}`,
+        `- **Colors（配色）：** ${String(s.fpColors || "_待补充_").trim()}`,
+        `- **Text（文本语料）：** ${String(s.fpText || "_待补充_").trim()}`,
+        "",
+        "## 5. Wiki 提交行",
+        "",
+        "```markdown",
+        formatWikiLink(s),
+        "```",
+      ];
+      return lines.join("\n");
+    }
+
     const lines = [
       `# ${title}`,
       "",
@@ -3416,8 +4097,11 @@ input:focus, select:focus, textarea:focus {
 
       const preview = document.getElementById("hw-blog-preview");
       if (preview) {
-        preview.value = formatWeek12BlogPost(state);
+        preview.value = formatWeek12BlogPost(state, { lang: state.blogLang === "zh" ? "zh" : "en" });
       }
+      document.querySelectorAll("[data-blog-lang]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.blogLang === (state.blogLang === "zh" ? "zh" : "en")));
+      });
       const wikiEl = document.getElementById("hw-wiki-preview");
       if (wikiEl) {
         wikiEl.textContent = formatWikiLink(state);
@@ -3446,11 +4130,24 @@ input:focus, select:focus, textarea:focus {
         state = Object.assign(emptyState(), DEFAULT_STARTER_DRAFT, {
           studentName: state.studentName || DEFAULT_STARTER_DRAFT.studentName,
           blogUrl: state.blogUrl || "",
+          blogLang: "en",
         });
         saveState();
         syncInputsFromState();
         renderDashboard();
-        flashStatus("Starter draft populated across Steps 1–5 — personalize and copy when ready.");
+        flashStatus("EN starter draft populated across Steps 1–5 — personalize and copy when ready.");
+      });
+
+      document.getElementById("hw-autofill-zh-btn")?.addEventListener("click", () => {
+        state = Object.assign(emptyState(), DEFAULT_STARTER_DRAFT_ZH, {
+          studentName: state.studentName || DEFAULT_STARTER_DRAFT_ZH.studentName,
+          blogUrl: state.blogUrl || "",
+          blogLang: "zh",
+        });
+        saveState();
+        syncInputsFromState();
+        renderDashboard();
+        flashStatus("已填入第 1–5 步中文可编辑草稿 — 请根据自己的思考修改后复制提交。");
       });
 
       document.getElementById("hw-reset-btn")?.addEventListener("click", () => {
@@ -3465,11 +4162,54 @@ input:focus, select:focus, textarea:focus {
         btn.addEventListener("click", () => {
           const picked = STARTER_THEORIES.find((item) => item.id === btn.dataset.theoryId);
           if (!picked) return;
-          state.theory = picked.text;
+          const lang = btn.dataset.starterLang || "en";
+          state.theory = lang === "zh" && picked.textZh ? picked.textZh : picked.text;
           saveState();
           syncInputsFromState();
           renderDashboard();
-          flashStatus(`Loaded theory starter: ${picked.label}.`);
+          flashStatus(`Loaded theory starter: ${lang === "zh" && picked.labelZh ? picked.labelZh : picked.label}.`);
+        });
+      });
+
+      document.querySelectorAll("[data-ml5-starter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const lang = btn.dataset.ml5Starter === "zh" ? "zh" : "en";
+          state.ml5Takeaway = ML5_STARTERS[lang];
+          saveState();
+          syncInputsFromState();
+          renderDashboard();
+          flashStatus(lang === "zh" ? "已填入 ml5.js 1.x 中文笔记草稿。" : "Loaded EN ml5.js 1.x starter note.");
+        });
+      });
+
+      document.querySelectorAll("[data-worksheet-starter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const lang = btn.dataset.worksheetStarter === "zh" ? "zh" : "en";
+          state.worksheetNotes = WORKSHEET_STARTERS[lang];
+          saveState();
+          syncInputsFromState();
+          renderDashboard();
+          flashStatus(lang === "zh" ? "已填入 Worksheet 中文笔记草稿。" : "Loaded EN Worksheet starter note.");
+        });
+      });
+
+      document.querySelectorAll("[data-fp-starter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const lang = btn.dataset.fpStarter === "zh" ? "zh" : "en";
+          Object.assign(state, FINAL_PROJECT_STARTERS[lang]);
+          saveState();
+          syncInputsFromState();
+          renderDashboard();
+          flashStatus(lang === "zh" ? "已填入期末项目 6 类中文素材草稿。" : "Loaded EN 6-bucket Final Project starter.");
+        });
+      });
+
+      document.querySelectorAll("[data-blog-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.blogLang = btn.dataset.blogLang === "zh" ? "zh" : "en";
+          saveState();
+          renderDashboard();
+          flashStatus(state.blogLang === "zh" ? "已切换为中文博文模板预览。" : "Switched blog preview to English.");
         });
       });
 
@@ -3659,8 +4399,13 @@ input:focus, select:focus, textarea:focus {
           reloading = true;
           window.location.reload();
         });
+        const swUrl = window.location.pathname.includes("/studies/week12/")
+          ? "../../sw.js"
+          : window.location.pathname.includes("/portal/")
+            ? "../sw.js"
+            : "./sw.js";
         navigator.serviceWorker
-          .register("./sw.js", { updateViaCache: "none" })
+          .register(swUrl, { updateViaCache: "none" })
           .then((reg) => {
             if (!reg) return;
             if (reg.update) reg.update().catch(() => undefined);
@@ -3682,7 +4427,12 @@ input:focus, select:focus, textarea:focus {
     SECTION_HIGHLIGHT_OPTIONS,
     UNDERSTANDING_STARTERS,
     CODE_SEED_OPTIONS,
+    ML5_STARTERS,
+    WORKSHEET_STARTERS,
+    FINAL_PROJECT_STARTERS,
+    BLOG_POST_STARTERS,
     DEFAULT_STARTER_DRAFT,
+    DEFAULT_STARTER_DRAFT_ZH,
     computeHomeworkProgress,
     mergeReaderToHomework,
     formatWikiLink,
@@ -3923,6 +4673,275 @@ input:focus, select:focus, textarea:focus {
     update();
   }
 
+  function initInlineStarterSync() {
+    const hw = window.Week12Homework;
+    if (!hw) return;
+
+    const INLINE_LANG_KEY = "week12-text-studio:inline-lang:v1";
+    const fieldToHwId = {
+      theory: "hw-theory-input",
+      understandHighlight: "hw-understand-input",
+      questionHighlight: "hw-question-input",
+      meaningAnswer: "hw-meaning-input",
+      ml5Takeaway: "hw-ml5-input",
+      worksheetNotes: "hw-worksheet-input",
+      fpQuestions: "hw-fp-questions",
+      fpCodeSamples: "hw-fp-code",
+      fpImages: "hw-fp-images",
+      fpSounds: "hw-fp-sounds",
+      fpColors: "hw-fp-colors",
+      fpText: "hw-fp-text",
+    };
+
+    const enDraft = hw.DEFAULT_STARTER_DRAFT || {};
+    const zhDraft = hw.DEFAULT_STARTER_DRAFT_ZH || enDraft;
+    const prevHwValue = {};
+    let isSyncing = false;
+
+    function readInlineLangMap() {
+      try {
+        const raw = window.localStorage.getItem(INLINE_LANG_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch (_e) {
+        return {};
+      }
+    }
+
+    let inlineLangMap = readInlineLangMap();
+
+    function writeInlineLang(field, lang) {
+      inlineLangMap[field] = lang === "zh" ? "zh" : "en";
+      try {
+        window.localStorage.setItem(INLINE_LANG_KEY, JSON.stringify(inlineLangMap));
+      } catch (_e) {}
+    }
+
+    function clearInlineLangMap() {
+      inlineLangMap = {};
+      try {
+        window.localStorage.removeItem(INLINE_LANG_KEY);
+      } catch (_e) {}
+    }
+
+    function hasCjk(val) {
+      return /[\u4e00-\u9fff]/.test(String(val || ""));
+    }
+
+    function getInlineEls(field) {
+      return {
+        enEl: document.querySelector(`[data-sync-hw-field="${field}"][data-starter-lang="en"]`),
+        zhEl: document.querySelector(`[data-sync-hw-field="${field}"][data-starter-lang="zh"]`),
+      };
+    }
+
+    function resolveTargetLang(field, value, opts) {
+      const options = opts || {};
+      if (options.preferredLang === "en" || options.preferredLang === "zh") {
+        return options.preferredLang;
+      }
+      if (value && value === zhDraft[field] && zhDraft[field] !== enDraft[field]) {
+        return "zh";
+      }
+      if (value && value === enDraft[field] && zhDraft[field] !== enDraft[field]) {
+        return "en";
+      }
+      const mode = document.documentElement.dataset.langMode || "both";
+      if (mode === "zh") return "zh";
+      if (mode === "en") return "en";
+      if (hasCjk(value)) return "zh";
+      const { enEl, zhEl } = getInlineEls(field);
+      if (options.fromHwInput && prevHwValue[field]) {
+        if (zhEl && zhEl.value === prevHwValue[field] && (!enEl || enEl.value !== prevHwValue[field])) {
+          return "zh";
+        }
+        if (enEl && enEl.value === prevHwValue[field] && (!zhEl || zhEl.value !== prevHwValue[field])) {
+          return "en";
+        }
+      }
+      if (inlineLangMap[field] === "zh" || inlineLangMap[field] === "en") {
+        return inlineLangMap[field];
+      }
+      return "en";
+    }
+
+    function syncFieldFromHw(field, opts) {
+      const options = opts || {};
+      const hwEl = document.getElementById(fieldToHwId[field]);
+      const { enEl, zhEl } = getInlineEls(field);
+      const raw = hwEl ? String(hwEl.value || "") : "";
+
+      if (!raw.trim()) {
+        if (enEl && enDraft[field] !== undefined) enEl.value = enDraft[field];
+        if (zhEl && zhDraft[field] !== undefined) zhEl.value = zhDraft[field];
+        prevHwValue[field] = "";
+        return;
+      }
+
+      const targetLang = resolveTargetLang(field, raw, options);
+      if (targetLang === "zh") {
+        if (zhEl) zhEl.value = raw;
+        if (enEl && (!String(enEl.value || "").trim() || options.preferredLang === "zh") && enDraft[field] !== undefined) {
+          enEl.value = enDraft[field];
+        }
+      } else {
+        if (enEl) enEl.value = raw;
+        if (zhEl && (!String(zhEl.value || "").trim() || options.preferredLang === "en") && zhDraft[field] !== undefined) {
+          zhEl.value = zhDraft[field];
+        }
+      }
+      prevHwValue[field] = raw;
+      if (options.persistLang !== false) {
+        writeInlineLang(field, targetLang);
+      }
+    }
+
+    function syncAllFromHw(opts) {
+      Object.keys(fieldToHwId).forEach((field) => syncFieldFromHw(field, opts));
+    }
+
+    // Initial load hydration (after Week12Homework has populated #hw-* from localStorage)
+    syncAllFromHw({ persistLang: false });
+
+    // Forward sync: [data-sync-hw-field] -> #hw-*
+    document.querySelectorAll("[data-sync-hw-field]").forEach((el) => {
+      const field = el.dataset.syncHwField;
+      const lang = el.dataset.starterLang === "zh" ? "zh" : "en";
+      el.addEventListener("input", () => {
+        if (isSyncing) return;
+        const hwEl = document.getElementById(fieldToHwId[field]);
+        if (!hwEl) return;
+        isSyncing = true;
+        try {
+          hwEl.value = el.value;
+          prevHwValue[field] = el.value;
+          writeInlineLang(field, lang);
+          hwEl.dispatchEvent(new Event("input", { bubbles: true }));
+        } finally {
+          isSyncing = false;
+        }
+      });
+    });
+
+    // Reverse sync: #hw-* -> matching [data-sync-hw-field]
+    Object.entries(fieldToHwId).forEach(([field, hwId]) => {
+      const hwEl = document.getElementById(hwId);
+      if (!hwEl) return;
+      hwEl.addEventListener("input", () => {
+        if (isSyncing) return;
+        isSyncing = true;
+        try {
+          syncFieldFromHw(field, { fromHwInput: true });
+        } finally {
+          isSyncing = false;
+        }
+      });
+    });
+
+    // Programmatic #hw-* button updates inside #hw-drawer (after homework-app.js click handlers)
+    document.getElementById("hw-autofill-btn")?.addEventListener("click", () => {
+      if (isSyncing) return;
+      isSyncing = true;
+      try {
+        syncAllFromHw({ preferredLang: "en" });
+      } finally {
+        isSyncing = false;
+      }
+    });
+
+    document.getElementById("hw-autofill-zh-btn")?.addEventListener("click", () => {
+      if (isSyncing) return;
+      isSyncing = true;
+      try {
+        syncAllFromHw({ preferredLang: "zh" });
+      } finally {
+        isSyncing = false;
+      }
+    });
+
+    document.getElementById("hw-reset-btn")?.addEventListener("click", () => {
+      if (isSyncing) return;
+      isSyncing = true;
+      try {
+        clearInlineLangMap();
+        syncAllFromHw({ persistLang: false });
+      } finally {
+        isSyncing = false;
+      }
+    });
+
+    document.querySelectorAll("[data-theory-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (isSyncing) return;
+        isSyncing = true;
+        try {
+          syncFieldFromHw("theory");
+        } finally {
+          isSyncing = false;
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-understanding-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (isSyncing) return;
+        isSyncing = true;
+        try {
+          syncFieldFromHw("meaningAnswer");
+        } finally {
+          isSyncing = false;
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-code-seed]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (isSyncing) return;
+        isSyncing = true;
+        try {
+          syncFieldFromHw("fpCodeSamples");
+        } finally {
+          isSyncing = false;
+        }
+      });
+    });
+
+    const applyGroupFields = {
+      theory: ["theory"],
+      reading: ["understandHighlight", "questionHighlight", "meaningAnswer"],
+      ml5: ["ml5Takeaway"],
+      worksheet: ["worksheetNotes"],
+      project: ["fpQuestions", "fpCodeSamples", "fpImages", "fpSounds", "fpColors", "fpText"],
+    };
+
+    document.querySelectorAll("[data-apply-starter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const group = btn.dataset.applyStarter;
+        const lang = btn.dataset.starterLang === "zh" ? "zh" : "en";
+        const fields = applyGroupFields[group] || [];
+        isSyncing = true;
+        try {
+          fields.forEach((field) => {
+            const inlineEl = document.querySelector(`[data-sync-hw-field="${field}"][data-starter-lang="${lang}"]`);
+            const hwEl = document.getElementById(fieldToHwId[field]);
+            if (inlineEl && hwEl) {
+              hwEl.value = inlineEl.value;
+              prevHwValue[field] = inlineEl.value;
+              writeInlineLang(field, lang);
+              hwEl.dispatchEvent(new Event("input", { bubbles: true }));
+            }
+          });
+        } finally {
+          isSyncing = false;
+        }
+        const statusEl = document.querySelector(`[data-starter-status="${group}-${lang}"]`);
+        if (statusEl) {
+          statusEl.textContent = lang === "zh" ? "已同步至底部作业手记 ✓" : "Synced to Homework Notebook ✓";
+        }
+      });
+    });
+  }
+
   window.addEventListener("DOMContentLoaded", () => {
     try {
       const t = window.localStorage.getItem(THEME_KEY);
@@ -4019,6 +5038,7 @@ input:focus, select:focus, textarea:focus {
 
     initTapToMarkMarginalia();
     initProgressHairline();
+    initInlineStarterSync();
 
     if (
       !window.__W12_SW_BOOTSTRAPPED__ &&
@@ -4035,7 +5055,11 @@ input:focus, select:focus, textarea:focus {
         reloading = true;
         window.location.reload();
       });
-      const swUrl = window.location.pathname.includes("/portal/") ? "../sw.js" : "./sw.js";
+      const swUrl = window.location.pathname.includes("/studies/week12/")
+        ? "../../sw.js"
+        : window.location.pathname.includes("/portal/")
+          ? "../sw.js"
+          : "./sw.js";
       navigator.serviceWorker
         .register(swUrl, { updateViaCache: "none" })
         .then((reg) => {

@@ -22,7 +22,7 @@ Choose whichever screen fits your moment — **everything stays clean, dark, ill
 |---|---|---|---|
 | **Readest EPUB3 Book** | Pandoc `3.14` → Readest | Full bilingual (`EN + 中文`) book with 14 dark SVGs, `<details>` recall checks & TTS voice audio | [`week12-modern-llm-guide.epub`](../../downloads/week12-modern-llm-guide.epub) |
 | **Typst Print / iPad PDF** | Typst `0.15.1` + CeTZ | Crisp printable & Apple Pencil handout covering `§1–§5`, Modern LLM Foundations & EN/中文 key | [`week12-modern-llm-handout.pdf`](../../downloads/week12-modern-llm-handout.pdf) |
-| **Anki FSRS-6 Card Deck** | `genanki` + `py-fsrs` (`FSRS-6`) | 24 active-recall & cloze flashcards spanning *Quanta* reading, BPE `"strawberry"`, `Q/K/V`, `RLHF` & `ml5.js` | [`week12-modern-llm-cards.apkg`](../../downloads/week12-modern-llm-cards.apkg) |
+| **Anki FSRS-6 Card Deck** | `genanki` + `py-fsrs` (`FSRS-6`) | 32 active-recall & cloze flashcards spanning *Quanta* reading, BPE `"strawberry"`, `Q/K/V`, `RLHF` & `ml5.js` | [`week12-modern-llm-cards.apkg`](../../downloads/week12-modern-llm-cards.apkg) |
 
 ---
 
@@ -32,7 +32,7 @@ Choose whichever screen fits your moment — **everything stays clean, dark, ill
         - Includes all bilingual chapters (`EN + 中文`), embedded dark SVG diagrams, `<details>` self-checks, and TOC navigation.
     2. **Typst Print/iPad PDF (`week12-modern-llm-handout.pdf`) & Anki FSRS-6 Deck (`week12-modern-llm-cards.apkg`):**
         - Print or annotate the **Typst** handout on iPad alongside the reading.
-        - Double-click the `.apkg` file (or AirDrop to AnkiMobile) to import all **24 FSRS-6 flashcards** into Anki.
+        - Double-click the `.apkg` file (or AirDrop to AnkiMobile) to import all **32 FSRS-6 flashcards** into Anki.
     3. **Interactive Playgrounds (`Tab 5 Modern LLM Lab` + `p5.js` + `ml5.js`):**
         - **[p5.js + ml5.js Studio · Tab 5 Modern LLM Lab](../../studio.html):** Test BPE subword slicing (`"strawberry"`), Q·K word-order attention (`"a man bit the dog"` vs. `"a dog bit the man"`), Clever Hans `"not"` cue scrubbing (`77 → 53`), Random Scramble vs. Markov Chains, and `ml5.imageClassifier`.
         - **[5-Step Homework Draft Exporter](../../homework.html):** Auto-fill & export your formatted Markdown blog post and GitHub Wiki line.
@@ -46,7 +46,7 @@ Choose whichever screen fits your moment — **everything stays clean, dark, ill
         - 在 Mac 上直接用 **`Readest.app`** 打开，在 iPhone/iPad 上通过 **共享 → 在 Readest / 图书中打开**，即可享受目录跳转、TTS 语音朗读、双语高亮与夜间主题。
     2. **Typst 打印/iPad 讲义 PDF & Anki FSRS-6 记忆卡包：**
         - 下载 [`week12-modern-llm-handout.pdf`](../../downloads/week12-modern-llm-handout.pdf) 用于打印或 iPad 手写批注。
-        - 下载 [`week12-modern-llm-cards.apkg`](../../downloads/week12-modern-llm-cards.apkg) 导入 **Anki**，内置 **24 张 FSRS-6 间隔记忆卡片**（含 `"strawberry"` BPE、Q/K/V、Encoder vs Decoder、RLHF 与 `ml5.js`）。
+        - 下载 [`week12-modern-llm-cards.apkg`](../../downloads/week12-modern-llm-cards.apkg) 导入 **Anki**，内置 **32 张 FSRS-6 间隔记忆卡片**（含 `"strawberry"` BPE、Q/K/V、Encoder vs Decoder、RLHF 与 `ml5.js`）。
     3. **配套交互工具（新增 Tab 5 现代大模型实验室）：**
         - **[p5.js + ml5.js Studio（含 Tab 5 Modern LLM Lab）](../../studio.html)：** 互动体验 BPE 子词切分、词序注意力对比与“聪明汉斯”线索擦除实验，同时保留随机抽词、马尔可夫链与 `ml5` 图像分类器。
         - **[五步作业一键生成台](../../homework.html)：** 一键汇总笔记，生成完整博客文章与课程 Wiki 链接。

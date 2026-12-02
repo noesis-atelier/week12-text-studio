@@ -45,17 +45,23 @@
     {
       id: "markov-1",
       label: "1-Word Markov Chain (Follow Real Pairs)",
+      labelZh: "一阶马尔可夫链（跟随真实词对）",
       text: "Instead of picking words completely at random out of a bag, track which words actually follow each word in the text (a 1-word Markov chain) so every adjacent pair keeps natural grammar and rhythm.",
+      textZh: "与其从词袋里完全随机抽词，不如统计每个词后面实际常接哪些词（一阶马尔可夫链），让相邻词对保留自然的语法搭配与节奏。",
     },
     {
       id: "window-2",
       label: "2-Word Context + Sentence Punctuation",
+      labelZh: "双词上下文 + 句末标点边界",
       text: "Look at the previous 2 words instead of just 1, and respect periods and commas as sentence boundaries so phrases finish cleanly instead of drifting mid-clause.",
+      textZh: "参考前两个词而不是只看前一个词，并把句号、逗号作为句子边界约束，让短语能够完整收尾，而不会在半截飘走。",
     },
     {
       id: "syntax-role",
       label: "Grammar Roles + Word Memory",
+      labelZh: "句法角色 + 长程词序记忆",
       text: "Group words by grammatical role (subject, verb, object) and track longer phrase memory so the generator distinguishes 'a man bit the dog' from 'a dog bit the man' instead of scrambling identical tokens.",
+      textZh: "按主语、谓语、宾语等句法角色组织词汇并保留更长上下文记忆，让生成器区分“人咬狗”和“狗咬人”，而不是把相同词袋混在一起。",
     },
   ];
 
@@ -65,40 +71,60 @@
       label: "§1 GLUE Leap",
       understand:
         "Sam Bowman designed GLUE to expose weak machine reading comprehension, yet BERT jumped from 69 to 80.5 in six months — showing how fast statistical models adapt to benchmark format.",
+      understandZh:
+        "Sam Bowman 创建 GLUE 本意是暴露机器阅读理解的短板，但 BERT 在半年内就从 69 跃升至 80.5——说明统计模型极快就能适应基准测试的题型结构。",
       question:
         "When a system beats human GLUE baselines so quickly, what diagnostic checks prove genuine comprehension rather than Clever Hans test cues?",
+      questionZh:
+        "当模型这么快就超越人类 GLUE 基线时，我们用什么诊断实验才能证明它是真理解，而不是靠“聪明汉斯”式的表面线索？",
     },
     {
       id: "sec-2",
       label: "§2 Word Order",
       understand:
         "Tal Linzen's example ('a man bit the dog' vs. 'a dog bit the man') makes clear why pre-2018 word embeddings fail at sentence meaning even when vocabulary matches are accurate.",
+      understandZh:
+        "Tal Linzen 用“人咬狗”对比“狗咬人”，直观解释了 2018 年前的词向量即使能找准相似词，也会因为忽略词序而丢失整句意义。",
       question:
         "How much sentence structure emerges purely from predicting the next word across billions of sentences without explicit grammar rules?",
+      questionZh:
+        "在不提供显式语法规则的前提下，仅靠海量句子上的“预测下一词”预训练究竟能自发涌现出多少句法结构？",
     },
     {
       id: "sec-3",
       label: "§3 BERT Recipe",
       understand:
         "BERT combines pretrained language modeling, non-sequential Transformer attention linking distant words like syntax trees, and two-way Mad-Libs masking in one reusable recipe.",
+      understandZh:
+        "BERT 把深度预训练语言模型、像句法树一样跨距离连词的 Transformer 自注意力，以及双向完形填空掩码整合成可复用的配方。",
       question:
         "In treelike attention layers, how do multiple parallel attention heads specialize on syntax links versus broader topic context?",
+      questionZh:
+        "在树状注意力层中，多个并行的注意力头究竟是如何自动分工：有的追踪主谓宾，有的抓取全局主题语境？",
     },
     {
       id: "sec-4",
       label: "§4 Recipe vs. Science",
       understand:
         "Refining BERT into RoBERTa/ALBERT is like perfecting a pie crust: scaling data and compute improves leaderboard rank, even without explaining core linguistic understanding.",
+      understandZh:
+        "把 BERT 打磨成 RoBERTa/ALBERT 就像不断微调派皮配方：堆算力和数据能刷高榜单名次，却未必回答语言理解的科学本质。",
       question:
         "How can benchmarks reward models that solve underlying reasoning puzzles rather than rewarding sheer pretraining scale?",
+      questionZh:
+        "评测基准该如何设计，才能奖励真正解开推理机制的模型，而不只是奖励更大的预训练规模？",
     },
     {
       id: "sec-5",
       label: "§5 Clever Hans",
       understand:
         "Scrubbing accidental cue words like 'not' dropped BERT from 77 to 53 (coin-flip guessing), proving neural models readily exploit surface dataset shortcuts unless adversarially filtered.",
+      understandZh:
+        "一旦清洗掉数据集中“not”等偶然线索词，BERT 的准确率就从 77 跌至 53（接近抛硬币），证明模型很容易走数据集捷径。",
       question:
         "If every dataset contains subtle human collection patterns, can static benchmarks like SuperGLUE ever fully rule out Clever Hans shortcuts?",
+      questionZh:
+        "既然任何人工标注数据集都难免残留细微统计习惯，静态基准（哪怕是 SuperGLUE）是否永远无法彻底杜绝“聪明汉斯”捷径？",
     },
   ];
 
@@ -106,17 +132,23 @@
     {
       id: "causal-test",
       label: "Resists Cue Scrubbing",
+      labelZh: "抗线索清洗验证",
       text: "True understanding holds up when surface hints or phrasing shortcuts are removed: you can invert roles ('man bit dog' vs 'dog bit man'), answer novel edge cases, and explain why — unlike Clever Hans guessing.",
+      textZh: "真正的理解在剥离表面提示与套路词后依然成立：你能调换角色（“人咬狗”对“狗咬人”）、应对新边界样本并解释因果，而不是像“聪明汉斯”那样靠猜线索过关。",
     },
     {
       id: "generalize",
       label: "Generalizes Beyond One Test",
+      labelZh: "跨数据集泛化能力",
       text: "To understand means building a transferable mental model that works outside the specific worksheet or dataset you trained on, not memorizing accidental word cues.",
+      textZh: "理解意味着建立可迁移的心智模型：离开当前练习题或单一测试集后仍然有效，而不是死记数据集里的偶然词频规律。",
     },
     {
       id: "grounding",
       label: "Connects Form to Meaning",
+      labelZh: "把符号形式连接到真实语义",
       text: "The Chinese Room follows syntax rules without knowing what words refer to in the world; real understanding connects word relationships to intent, consequences, and lived context.",
+      textZh: "“中文屋”只按符号规则搬运字符却不知所指；真正的理解能把词句关系连接到现实世界中的意图、后果与具体语境。",
     },
   ];
 
@@ -126,6 +158,80 @@
     { label: "Week 11 Sound Lab", snippet: "week11-sound-lab (Markov composition)" },
     { label: "Week 12 Text & ml5", snippet: "cgHx2OeKd + gqA1THrae + ml5.imageClassifier" },
   ];
+
+  const ML5_STARTERS = {
+    en: "Record labeled classes in Teachable Machine, export the model.json URL, await ml5.imageClassifier(modelURL + 'model.json', { flipped: true }) inside async setup(), pass { flipped: true } to createCapture(VIDEO) to match mirrored training images, and stream predictions via classifyStart(video, gotResult).",
+    zh: "在 Teachable Machine 录制分类样本并复制 model.json 链接；在 p5 2.x 的 async setup() 中用 await ml5.imageClassifier(modelURL + 'model.json', { flipped: true }) 加载模型，同时给 createCapture(VIDEO, { flipped: true }) 匹配镜像训练画面，再用 classifyStart(video, gotResult) 连续输出 results[0].label。",
+  };
+
+  const WORKSHEET_STARTERS = {
+    en: "Completed a personal copy of the NYU Week 12 Worksheet: traced MDN String methods (length, charAt, indexOf, substring, replace), stripped punctuation via /[-_:;.,!?()]/g, counted frequencies into word_count, and built Markov transitions via word_chain.",
+    zh: "已建立个人 NYU 第 12 周 Worksheet 副本：依次梳理 MDN String 方法（length、charAt、indexOf、substring、replace）、用 /[-_:;.,!?()]/g 清洗标点、用 word_count 统计词频并构建 word_chain 马尔可夫转移表。",
+  };
+
+  const FINAL_PROJECT_STARTERS = {
+    en: {
+      fpQuestions: "How can text sentiment or word transitions drive live visual and sonic feedback?",
+      fpCodeSamples: "week11-sound-lab (Markov composition), cgHx2OeKd + gqA1THrae + ml5.imageClassifier",
+      fpImages: "Clean dark editorial typography frames & camera classifier states",
+      fpSounds: "Warm generative synth pads synced to phrase boundaries",
+      fpColors: "#111214, #5fb8a6, #d9a45b, #7aa7d9",
+      fpText: "virgeon.txt, bang.txt, Quanta reflection notes",
+    },
+    zh: {
+      fpQuestions: "文本情感或马尔可夫词链转移如何实时驱动视觉排版与声音合成反馈？",
+      fpCodeSamples: "week11-sound-lab（马尔可夫作曲）、cgHx2OeKd + gqA1THrae + ml5.imageClassifier",
+      fpImages: "高对比暗室排版静帧与 Teachable Machine 摄像头分类状态图",
+      fpSounds: "随句末标点与词链节奏触发的温暖合成器铺底音色",
+      fpColors: "#111214, #5fb8a6, #d9a45b, #7aa7d9",
+      fpText: "virgeon.txt、bang.txt 与 Quanta 阅读反思文本",
+    },
+  };
+
+  const BLOG_POST_STARTERS = {
+    en: [
+      "# Week 12: Text Deconstruction, Understanding & ml5.js",
+      "",
+      "## 1. Before Reading: Improving Random Word Scramble",
+      STARTER_THEORIES[0].text,
+      "",
+      "## 2. Quanta Reading: What Does It Mean to Understand Something?",
+      UNDERSTANDING_STARTERS[0].text,
+      `- 1✓ Understood: ${SECTION_HIGHLIGHT_OPTIONS[4].understand}`,
+      `- 1? Question: ${SECTION_HIGHLIGHT_OPTIONS[4].question}`,
+      "",
+      "## 3. Teachable Machine & ml5.js 1.x Notes",
+      ML5_STARTERS.en,
+      "",
+      "## 4. Worksheet & 6-Bucket Final Project Seeds",
+      `- Worksheet: ${WORKSHEET_STARTERS.en}`,
+      `- Questions / Code / Images / Sounds / Colors / Text ready.`,
+      "",
+      "## 5. Wiki Submission Line",
+      "Your Name -- [Week 12: Text Deconstruction, Understanding & ml5.js](https://link-to-your-blog-post)",
+    ].join("\n"),
+    zh: [
+      "# 第 12 周作业：文本解构、语言理解与 ml5.js",
+      "",
+      "## 1. 读前思考：如何改进 Random Word Scramble",
+      STARTER_THEORIES[0].textZh,
+      "",
+      "## 2. Quanta 阅读笔记：什么才是“理解”？",
+      UNDERSTANDING_STARTERS[0].textZh,
+      `- 1✓ 已理解：${SECTION_HIGHLIGHT_OPTIONS[4].understandZh}`,
+      `- 1? 疑问：${SECTION_HIGHLIGHT_OPTIONS[4].questionZh}`,
+      "",
+      "## 3. Teachable Machine 与 ml5.js 1.x 要点",
+      ML5_STARTERS.zh,
+      "",
+      "## 4. Worksheet 与期末项目 6 类素材库",
+      `- Worksheet 总结：${WORKSHEET_STARTERS.zh}`,
+      "- 已整理 Questions、Code Samples、Images、Sounds、Colors、Text 六类素材。",
+      "",
+      "## 5. Wiki 提交格式",
+      "Your Name -- [第 12 周：文本解构、理解与 ml5.js](https://link-to-your-blog-post)",
+    ].join("\n"),
+  };
 
   const DEFAULT_STARTER_DRAFT = {
     studentName: "Noeron",
@@ -138,18 +244,40 @@
     meaningAnswer: UNDERSTANDING_STARTERS[0].text,
     gdocHighlighted: false,
     watchedMl5: false,
-    ml5Takeaway:
-      "Record labeled classes in Teachable Machine, await ml5.imageClassifier(modelURL + 'model.json') inside async setup(), and stream predictions via classifyStart(video, gotResult).",
+    ml5Takeaway: ML5_STARTERS.en,
     worksheetDone: false,
-    worksheetNotes:
-      "String deconstruction (splitTokens + regex cleaning) strips punctuation to count frequencies (word_count) and build Markov transition chains (word_chain).",
-    fpQuestions: "How can text sentiment or word transitions drive live visual and sonic feedback?",
-    fpCodeSamples: "week11-sound-lab (Markov composition), cgHx2OeKd + gqA1THrae + ml5.imageClassifier",
-    fpImages: "Clean dark editorial typography frames & camera classifier states",
-    fpSounds: "Warm generative synth pads synced to phrase boundaries",
-    fpColors: "#111214, #5fb8a6, #d9a45b, #7aa7d9",
-    fpText: "virgeon.txt, bang.txt, Quanta reflection notes",
+    worksheetNotes: WORKSHEET_STARTERS.en,
+    fpQuestions: FINAL_PROJECT_STARTERS.en.fpQuestions,
+    fpCodeSamples: FINAL_PROJECT_STARTERS.en.fpCodeSamples,
+    fpImages: FINAL_PROJECT_STARTERS.en.fpImages,
+    fpSounds: FINAL_PROJECT_STARTERS.en.fpSounds,
+    fpColors: FINAL_PROJECT_STARTERS.en.fpColors,
+    fpText: FINAL_PROJECT_STARTERS.en.fpText,
     wikiPosted: false,
+  };
+
+  const DEFAULT_STARTER_DRAFT_ZH = {
+    studentName: "Noeron",
+    postTitle: "Week 12：文本解构、语言理解与 ml5.js",
+    blogUrl: "",
+    theory: STARTER_THEORIES[0].textZh,
+    activeHighlightSection: "sec-5",
+    understandHighlight: SECTION_HIGHLIGHT_OPTIONS[4].understandZh,
+    questionHighlight: SECTION_HIGHLIGHT_OPTIONS[4].questionZh,
+    meaningAnswer: UNDERSTANDING_STARTERS[0].textZh,
+    gdocHighlighted: false,
+    watchedMl5: false,
+    ml5Takeaway: ML5_STARTERS.zh,
+    worksheetDone: false,
+    worksheetNotes: WORKSHEET_STARTERS.zh,
+    fpQuestions: FINAL_PROJECT_STARTERS.zh.fpQuestions,
+    fpCodeSamples: FINAL_PROJECT_STARTERS.zh.fpCodeSamples,
+    fpImages: FINAL_PROJECT_STARTERS.zh.fpImages,
+    fpSounds: FINAL_PROJECT_STARTERS.zh.fpSounds,
+    fpColors: FINAL_PROJECT_STARTERS.zh.fpColors,
+    fpText: FINAL_PROJECT_STARTERS.zh.fpText,
+    wikiPosted: false,
+    blogLang: "zh",
   };
 
   function emptyState() {
@@ -174,6 +302,7 @@
       fpColors: "",
       fpText: "",
       wikiPosted: false,
+      blogLang: "en",
     };
   }
 
@@ -255,10 +384,56 @@
     return `${name} -- [${title}](${url})`;
   }
 
-  function formatWeek12BlogPost(state) {
+  function formatWeek12BlogPost(state, options) {
     const s = Object.assign({}, emptyState(), state || {});
+    const lang = options && options.lang ? options.lang : (s.blogLang === "zh" ? "zh" : "en");
     const name = String(s.studentName || "Your Name").trim() || "Your Name";
-    const title = String(s.postTitle || "Week 12: Text Deconstruction, Understanding & ml5.js").trim();
+    const defaultTitle = lang === "zh"
+      ? "Week 12：文本解构、语言理解与 ml5.js"
+      : "Week 12: Text Deconstruction, Understanding & ml5.js";
+    const title = String(s.postTitle || defaultTitle).trim();
+
+    if (lang === "zh") {
+      const lines = [
+        `# ${title}`,
+        "",
+        `*作者：${name} · NYU ITP ICM · 第 12 周 (Homework-Mimi-04)*`,
+        "",
+        "## 1. 读前思考：改进 Random Word Scramble",
+        "",
+        String(s.theory || "_请填写你对 Random Word Scramble（cgHx2OeKd）的 2–3 句改进假设。_").trim(),
+        "",
+        "## 2. Quanta 阅读笔记：理解究竟意味着什么？",
+        "",
+        String(s.meaningAnswer || "_对比真正理解与“聪明汉斯”式表面统计捷径。_").trim(),
+        "",
+        `- **1✓ 我理解的要点：** ${String(s.understandHighlight || "_待选择_").trim()}`,
+        `- **1? 我仍困惑的问题：** ${String(s.questionHighlight || "_待选择_").trim()}`,
+        `- **班级共享 Google Doc 状态：** ${s.gdocHighlighted ? "已在不重复同学的前提下完成 1✓ / 1? 批注" : "待在共享 Google Doc 标记"}`,
+        "",
+        "## 3. Coding Train 与 ml5.js 1.x 图像分类笔记",
+        "",
+        String(s.ml5Takeaway || "_总结 Teachable Machine model.json -> async setup() -> { flipped: true } -> classifyStart(video, gotResult)。_").trim(),
+        "",
+        "## 4. Worksheet 与期末项目 6 类素材整理",
+        "",
+        `- **Worksheet 要点：** ${String(s.worksheetNotes || "_补充 String / Regex / word_count / word_chain 练习体会。_").trim()}`,
+        `- **Questions（问题）：** ${String(s.fpQuestions || "_待补充_").trim()}`,
+        `- **Code Samples（代码样本）：** ${String(s.fpCodeSamples || "_待补充_").trim()}`,
+        `- **Images（图像）：** ${String(s.fpImages || "_待补充_").trim()}`,
+        `- **Sounds（声音）：** ${String(s.fpSounds || "_待补充_").trim()}`,
+        `- **Colors（配色）：** ${String(s.fpColors || "_待补充_").trim()}`,
+        `- **Text（文本语料）：** ${String(s.fpText || "_待补充_").trim()}`,
+        "",
+        "## 5. Wiki 提交行",
+        "",
+        "```markdown",
+        formatWikiLink(s),
+        "```",
+      ];
+      return lines.join("\n");
+    }
+
     const lines = [
       `# ${title}`,
       "",
@@ -456,8 +631,11 @@
 
       const preview = document.getElementById("hw-blog-preview");
       if (preview) {
-        preview.value = formatWeek12BlogPost(state);
+        preview.value = formatWeek12BlogPost(state, { lang: state.blogLang === "zh" ? "zh" : "en" });
       }
+      document.querySelectorAll("[data-blog-lang]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.blogLang === (state.blogLang === "zh" ? "zh" : "en")));
+      });
       const wikiEl = document.getElementById("hw-wiki-preview");
       if (wikiEl) {
         wikiEl.textContent = formatWikiLink(state);
@@ -486,11 +664,24 @@
         state = Object.assign(emptyState(), DEFAULT_STARTER_DRAFT, {
           studentName: state.studentName || DEFAULT_STARTER_DRAFT.studentName,
           blogUrl: state.blogUrl || "",
+          blogLang: "en",
         });
         saveState();
         syncInputsFromState();
         renderDashboard();
-        flashStatus("Starter draft populated across Steps 1–5 — personalize and copy when ready.");
+        flashStatus("EN starter draft populated across Steps 1–5 — personalize and copy when ready.");
+      });
+
+      document.getElementById("hw-autofill-zh-btn")?.addEventListener("click", () => {
+        state = Object.assign(emptyState(), DEFAULT_STARTER_DRAFT_ZH, {
+          studentName: state.studentName || DEFAULT_STARTER_DRAFT_ZH.studentName,
+          blogUrl: state.blogUrl || "",
+          blogLang: "zh",
+        });
+        saveState();
+        syncInputsFromState();
+        renderDashboard();
+        flashStatus("已填入第 1–5 步中文可编辑草稿 — 请根据自己的思考修改后复制提交。");
       });
 
       document.getElementById("hw-reset-btn")?.addEventListener("click", () => {
@@ -505,11 +696,54 @@
         btn.addEventListener("click", () => {
           const picked = STARTER_THEORIES.find((item) => item.id === btn.dataset.theoryId);
           if (!picked) return;
-          state.theory = picked.text;
+          const lang = btn.dataset.starterLang || "en";
+          state.theory = lang === "zh" && picked.textZh ? picked.textZh : picked.text;
           saveState();
           syncInputsFromState();
           renderDashboard();
-          flashStatus(`Loaded theory starter: ${picked.label}.`);
+          flashStatus(`Loaded theory starter: ${lang === "zh" && picked.labelZh ? picked.labelZh : picked.label}.`);
+        });
+      });
+
+      document.querySelectorAll("[data-ml5-starter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const lang = btn.dataset.ml5Starter === "zh" ? "zh" : "en";
+          state.ml5Takeaway = ML5_STARTERS[lang];
+          saveState();
+          syncInputsFromState();
+          renderDashboard();
+          flashStatus(lang === "zh" ? "已填入 ml5.js 1.x 中文笔记草稿。" : "Loaded EN ml5.js 1.x starter note.");
+        });
+      });
+
+      document.querySelectorAll("[data-worksheet-starter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const lang = btn.dataset.worksheetStarter === "zh" ? "zh" : "en";
+          state.worksheetNotes = WORKSHEET_STARTERS[lang];
+          saveState();
+          syncInputsFromState();
+          renderDashboard();
+          flashStatus(lang === "zh" ? "已填入 Worksheet 中文笔记草稿。" : "Loaded EN Worksheet starter note.");
+        });
+      });
+
+      document.querySelectorAll("[data-fp-starter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const lang = btn.dataset.fpStarter === "zh" ? "zh" : "en";
+          Object.assign(state, FINAL_PROJECT_STARTERS[lang]);
+          saveState();
+          syncInputsFromState();
+          renderDashboard();
+          flashStatus(lang === "zh" ? "已填入期末项目 6 类中文素材草稿。" : "Loaded EN 6-bucket Final Project starter.");
+        });
+      });
+
+      document.querySelectorAll("[data-blog-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.blogLang = btn.dataset.blogLang === "zh" ? "zh" : "en";
+          saveState();
+          renderDashboard();
+          flashStatus(state.blogLang === "zh" ? "已切换为中文博文模板预览。" : "Switched blog preview to English.");
         });
       });
 
@@ -699,8 +933,13 @@
           reloading = true;
           window.location.reload();
         });
+        const swUrl = window.location.pathname.includes("/studies/week12/")
+          ? "../../sw.js"
+          : window.location.pathname.includes("/portal/")
+            ? "../sw.js"
+            : "./sw.js";
         navigator.serviceWorker
-          .register("./sw.js", { updateViaCache: "none" })
+          .register(swUrl, { updateViaCache: "none" })
           .then((reg) => {
             if (!reg) return;
             if (reg.update) reg.update().catch(() => undefined);
@@ -722,7 +961,12 @@
     SECTION_HIGHLIGHT_OPTIONS,
     UNDERSTANDING_STARTERS,
     CODE_SEED_OPTIONS,
+    ML5_STARTERS,
+    WORKSHEET_STARTERS,
+    FINAL_PROJECT_STARTERS,
+    BLOG_POST_STARTERS,
     DEFAULT_STARTER_DRAFT,
+    DEFAULT_STARTER_DRAFT_ZH,
     computeHomeworkProgress,
     mergeReaderToHomework,
     formatWikiLink,

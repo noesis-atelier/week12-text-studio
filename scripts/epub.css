@@ -60,3 +60,11 @@ pre, code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.9em;
 }
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 0.65em 0.8em;
+  border: 1px solid #353c47;
+  border-radius: 4px;
+}

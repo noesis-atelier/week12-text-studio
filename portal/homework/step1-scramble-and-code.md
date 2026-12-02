@@ -14,14 +14,18 @@ title: Step 1 & 3 · Scramble Theory, p5.js & ml5.js
 
 ---
 
-## 1. Mimi's 4 Text Sketches (`Week 12 Code Walkthrough`)
+## 1. All 8 Class Resources (`Week 12 Code Walkthrough`)
 
-| Sketch | Class Code | Core Pattern | Interactive Link |
+| # | Resource | Core API / Pattern | Link |
 |---|---|---|---|
-| **1. Display Strings** | `Bx95ZWp2z` | `st.charAt(floor(c))`, `textWidth()`, automatic line wrapping | [p5 Editor ↗](https://editor.p5js.org/icm4.0/sketches/Bx95ZWp2z) |
-| **2. Random Scramble** | `cgHx2OeKd` | `async setup()`, `await loadStrings()`, `splitTokens()`, regex clean, `random(words)` | [Test Live in Studio →](../../studio.html) |
-| **3. Count Words** | `-mE9aOLiU` | Frequency dictionary `word_count[word]++` scales font size | [p5 Editor ↗](https://editor.p5js.org/icm4.0/sketches/-mE9aOLiU) |
-| **4. Simple Markov** | `gqA1THrae` | Builds transition map `word_chain[word] = [next_words...]` | [Compare Live in Studio →](../../studio.html) |
+| **1** | **`05_text.md`** | Studio question (*"To what extent can we deconstruct language..."*); modern `let` + `async setup()` | [Syllabus Notes ↗](https://github.com/ITPNYU/ICM-2026-Media/blob/master/weeks/05_text.md) |
+| **2** | **MDN `String`** | `.length`, `.charAt()`, `.indexOf()`, `.substring()`, `.replace()`, `.toLowerCase()`, `.trim()` | [MDN String ↗](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) |
+| **3** | **Regex101 Substitution** | Strip punctuation globally: `.replace(/[-_:;.,!?()]/g, "")` | [Regex101 ↗](https://regex101.com/substitution) |
+| **4** | **Display Strings (`Bx95ZWp2z`)** | `st.charAt(floor(c))`, `textWidth(character) + 5`, `textAscent() + textDescent()`, `c %= st.length` | [p5 Editor ↗](https://editor.p5js.org/icm4.0/sketches/Bx95ZWp2z) |
+| **5** | **Random Scramble (`cgHx2OeKd`)** | `async setup()`, `await loadStrings('turkey.txt', process)`, `splitTokens()`, `random(words)` | [Test Live in Studio →](../../studio.html) |
+| **6** | **Text Samples (`corpora/*.txt`)** | Bundled offline corpora: `turkey.txt`, `america.txt`, `virgeon.txt`, `bang.txt` | [Class Drive ↗](https://drive.google.com/drive/folders/11CFgDQy2kaVU-VzTbNnmZjMqIVT1Im-m?usp=sharing) |
+| **7** | **Count Words (`-mE9aOLiU`)** | `word_count[word] = (word_count[word] || 0) + 1` on `america.txt`, `textSize(word_count[word] * 10)` | [p5 Editor ↗](https://editor.p5js.org/icm4.0/sketches/-mE9aOLiU) |
+| **8** | **Simple Markov (`gqA1THrae`)** | `randomSeed(20)` on `virgeon.txt`, `word_chain[word].push(next_word)` + `last_word` wrap | [Compare Live in Studio →](../../studio.html) |
 
 ---
 
@@ -35,19 +39,55 @@ Why does `random(words)` sound absurd? Every draw forgets the previous word (`0`
 2. **N-gram Window (`2–3` words) + Punctuation Stops:** Track longer context and start/stop cleanly at `.` / `?` / `!`.
 3. **Grammar / Part-of-Speech Roles:** Keep Subject → Verb → Object structure intact (connecting straight back to **§2 & §3 Self-Attention**!).
 
+### `[Editable Starter · EN / 中文]` Pre-Reading Hypothesis
+
+=== "EN Editable Starter"
+    ```markdown
+    Instead of picking words completely at random out of a bag (0-word memory in cgHx2OeKd), track which words actually followed each word in the corpus (a 1-word Markov chain like gqA1THrae), then extend to a 2-word window with sentence-ending punctuation stops so clauses finish cleanly.
+    ```
+
+=== "中文 Editable Starter"
+    ```markdown
+    与其从词袋里毫无记忆地随机抽词（cgHx2OeKd），不如记录每个词在原文中的真实后继词（如 gqA1THrae 的一阶马尔可夫链 word_chain），再进一步扩展到双词上下文窗口并保留句号/问号边界，让短语自然收束成句。
+    ```
+
 ---
 
-## 3. Step 3: Coding Train Teachable Machine + `ml5.js 1.x`
+## 3. Step 3: Teachable Machine (`kwcillcWOg0`) + `ml5.js 1.x` 5-Step Walkthrough
 
-Three clean steps replace the old `p5.js 1.x` `preload()`:
+**Version Bridge (`0.x` video vs. `1.x` live runtime):** Coding Train's video (`kwcillcWOg0`) uses legacy `ml5 0.x` (`preload()`, `classifier.classify()`, and error-first `gotResults(error, results)`). Modern NYU `p5.js 2.x` + `ml5.js 1.x` ([`pUzWMkdmE` ↗](https://editor.p5js.org/ml5/collections/pUzWMkdmE) · [Live `docs.ml5js.org` Reference ↗](https://docs.ml5js.org/reference/image-classifier-tm) · [Syllabus `documentation.md` ↗](https://github.com/ml5js/ml5-next-gen/blob/main/documentation.md)) follows five steps:
+
+1. **Train & Export:** Train classes in Teachable Machine and copy your `model.json` URL.
+2. **Async Setup (`p5 2.x`):** Load inside `async function setup()` with `await ml5.imageClassifier(modelURL + "model.json", { flipped: true })`.
+3. **Mirror-Flip Gotcha (`{ flipped: true }`):** Teachable Machine mirrors webcam training images by default—pass `{ flipped: true }` to `createCapture(VIDEO, { flipped: true })` so inference matches training orientation!
+4. **Continuous Stream:** Start predictions with `classifier.classifyStart(video, gotResult)`.
+5. **Results-First Callback:** Read `results[0].label` and `results[0].confidence` in `function gotResult(results)` (no `error`-first parameter).
+
 ```js
-let classifier;
+let classifier, video, label = "loading...";
 async function setup() {
-  classifier = await ml5.imageClassifier(modelURL + "model.json");
-  classifier.classifyStart(video, gotResults);
+  createCanvas(640, 480);
+  classifier = await ml5.imageClassifier(modelURL + "model.json", { flipped: true });
+  video = createCapture(VIDEO, { flipped: true });
+  video.hide();
+  classifier.classifyStart(video, gotResult);
+}
+function gotResult(results) {
+  if (results && results[0]) label = results[0].label;
 }
 ```
-Notice the crucial modern syntax: **`async function setup()` + `await`** (never put `await` inside a synchronous `preload()`!).
+
+### `[Editable Starter · EN / 中文]` Teachable Machine & `ml5.js` Takeaway
+
+=== "EN Editable Starter"
+    ```markdown
+    Trained image classes in Teachable Machine, exported model.json, awaited ml5.imageClassifier() inside async setup(), passed { flipped: true } to createCapture(VIDEO) to match mirrored training frames, and read results[0].label via classifyStart(video, gotResult).
+    ```
+
+=== "中文 Editable Starter"
+    ```markdown
+    在 Teachable Machine 训练分类并导出 model.json 后，在 p5 2.x 的 async setup() 中用 await ml5.imageClassifier() 加载模型；同时给 createCapture(VIDEO, { flipped: true }) 开启镜像以对齐训练画面，再用 classifyStart(video, gotResult) 读取 results[0].label。
+    ```
 
 !!! info "Interesting Fact · 趣味冷知识"
     **Why did Markov invent chains in 1913?** Russian mathematician Andrey Markov created Markov Chains **strictly to prove a point against another mathematician** — applying probability step-by-step to *20,000 letters of Pushkin's poem "Eugene Onegin"*! Over a century later, that exact chain logic powers generative text warmups before Transformers!

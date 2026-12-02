@@ -684,8 +684,13 @@
         reloading = true;
         window.location.reload();
       });
+      const swUrl = window.location.pathname.includes("/studies/week12/")
+        ? "../../sw.js"
+        : window.location.pathname.includes("/portal/")
+          ? "../sw.js"
+          : "./sw.js";
       navigator.serviceWorker
-        .register("./sw.js", { updateViaCache: "none" })
+        .register(swUrl, { updateViaCache: "none" })
         .then((reg) => {
           if (!reg) return;
           if (reg.update) reg.update().catch(() => undefined);

@@ -53,6 +53,7 @@
 
       <div class="btn-row">
         <button type="button" id="hw-autofill-btn" class="btn btn-primary">Auto-Fill Concise Starter Draft</button>
+        <button type="button" id="hw-autofill-zh-btn" class="btn">Auto-Fill 中文 Draft</button>
         <a class="btn" href="./">Open Single-File Manifest (SSOT) &rarr;</a>
         <a class="btn" href="./MANIFEST.json">MANIFEST.json</a>
         <a class="btn" href="./portal/">Open SOTA Zensical Portal &rarr;</a>
@@ -129,9 +130,10 @@
         <button type="button" class="hw-chip" data-theory-id="markov-1">Use 1-Word Markov Pairs</button>
         <button type="button" class="hw-chip" data-theory-id="window-2">2-Word Context + Punctuation</button>
         <button type="button" class="hw-chip" data-theory-id="syntax-role">Track Subject/Verb Roles</button>
+        <button type="button" class="hw-chip" data-theory-id="markov-1" data-starter-lang="zh">中文草稿：一阶马尔可夫链</button>
       </div>
 
-      <label for="hw-theory-input"><strong>My Scramble Improvement Hypothesis:</strong></label>
+      <label for="hw-theory-input"><strong>My Scramble Improvement Hypothesis <span class="muted" style="font-weight:400;">[Editable Starter · EN / 中文]</span>:</strong></label>
       <textarea id="hw-theory-input" rows="3" style="margin-top:6px;" placeholder="Explain how to move from random bag-of-words picks to coherent word sequences..."></textarea>
     </article>
 
@@ -591,7 +593,7 @@
         <button type="button" class="hw-chip" data-understanding-id="grounding">Angle: Connects Form to Meaning</button>
       </div>
 
-      <label for="hw-meaning-input"><strong>What does it mean to understand something?</strong></label>
+      <label for="hw-meaning-input"><strong>What does it mean to understand something? <span class="muted" style="font-weight:400;">[Editable Starter · EN / 中文]</span></strong></label>
       <textarea id="hw-meaning-input" rows="3" style="margin-top:6px;" placeholder="Contrast genuine comprehension against Clever Hans surface shortcuts..."></textarea>
 
       <label class="hw-check-row">
@@ -607,7 +609,7 @@
         <span class="hw-step-badge" data-step-badge="3">To Do</span>
       </div>
       <p class="muted" style="margin-top:0;">
-        Watch Coding Train's <a href="https://www.youtube.com/watch?v=kwcillcWOg0" target="_blank" rel="noopener noreferrer">Teachable Machine: Image Classification &#8599;</a> (and optionally skim <a href="https://editor.p5js.org/ml5/collections/pUzWMkdmE" target="_blank" rel="noopener noreferrer">ml5 Examples &#8599;</a>). All you need is the 3-step `ml5.imageClassifier` pattern below.
+        Watch Coding Train's <a href="https://www.youtube.com/watch?v=kwcillcWOg0" target="_blank" rel="noopener noreferrer">Teachable Machine: Image Classification &#8599;</a> alongside <a href="https://editor.p5js.org/ml5/collections/pUzWMkdmE" target="_blank" rel="noopener noreferrer">ml5 Examples &#8599;</a> and the live <a href="https://docs.ml5js.org/reference/image-classifier-tm" target="_blank" rel="noopener noreferrer">docs.ml5js.org Reference &#8599;</a>. Note the <code>ml5 1.x</code> upgrade: load inside <code>async setup()</code>, pass <code>{ flipped: true }</code> to match Teachable Machine's mirrored webcam, and read <code>results[0].label</code> in <code>gotResult(results)</code> (no <code>error</code>-first param).
       </p>
 
       <figure id="fig-hw-ml5" class="editorial-figure">
@@ -637,7 +639,12 @@
         <figcaption>You can test this workflow offline right inside Tab 4 of the <a href="./studio.html">Interactive Studio</a>.</figcaption>
       </figure>
 
-      <label for="hw-ml5-input"><strong>Quick Video / Code Takeaway:</strong></label>
+      <div class="hw-chip-row" aria-label="ml5.js bilingual starters">
+        <button type="button" class="hw-chip" data-ml5-starter="en">Load EN ml5 1.x Starter</button>
+        <button type="button" class="hw-chip" data-ml5-starter="zh">填入 中文 ml5 1.x 笔记草稿</button>
+      </div>
+
+      <label for="hw-ml5-input"><strong>Quick Video / Code Takeaway <span class="muted" style="font-weight:400;">[Editable Starter · EN / 中文]</span>:</strong></label>
       <textarea id="hw-ml5-input" rows="2" style="margin-top:6px;" placeholder="How Teachable Machine connects a trained model.json to p5.js + ml5.js..."></textarea>
 
       <label class="hw-check-row">
@@ -688,7 +695,12 @@
         <figcaption>Collect at least 3 starter ingredients plus your worksheet takeaway to mark Step 4 complete.</figcaption>
       </figure>
 
-      <label for="hw-worksheet-input"><strong>Worksheet Notes &amp; String Method Takeaways:</strong></label>
+      <div class="hw-chip-row" aria-label="Worksheet bilingual starters">
+        <button type="button" class="hw-chip" data-worksheet-starter="en">Load EN Worksheet Starter</button>
+        <button type="button" class="hw-chip" data-worksheet-starter="zh">填入 中文 Worksheet 草稿</button>
+      </div>
+
+      <label for="hw-worksheet-input"><strong>Worksheet Notes &amp; String Method Takeaways <span class="muted" style="font-weight:400;">[Editable Starter · EN / 中文]</span>:</strong></label>
       <textarea id="hw-worksheet-input" rows="2" style="margin-top:6px;" placeholder="Key string/regex ideas (splitTokens, replace, word_count, word_chain) or worksheet notes..."></textarea>
 
       <div class="hw-chip-row" aria-label="Add existing studio code seeds" style="margin-top:14px;">
@@ -696,6 +708,8 @@
         <button type="button" class="hw-chip" data-code-seed="week10-sound-studio (p5.sound + FFT)">+ Week 10 Sound Studio</button>
         <button type="button" class="hw-chip" data-code-seed="week11-sound-lab (Markov composition)">+ Week 11 Sound Lab</button>
         <button type="button" class="hw-chip" data-code-seed="cgHx2OeKd + gqA1THrae + ml5.imageClassifier">+ Week 12 Text &amp; ml5</button>
+        <button type="button" class="hw-chip" data-fp-starter="en">6-Bucket Starter (EN)</button>
+        <button type="button" class="hw-chip" data-fp-starter="zh">填入 6 类素材草稿 (中文)</button>
       </div>
 
       <div class="project-grid">
@@ -721,8 +735,13 @@
         <span class="hw-step-badge" data-step-badge="5">To Do</span>
       </div>
       <p class="muted" style="margin-top:0;">
-        Enter your name + blog post link once below, copy your complete assembled post into Google Docs / Notion / Blog, and paste the generated Wiki line into <a href="https://github.com/ITPNYU/ICM-2026-Media/wiki/Homework-Mimi-04" target="_blank" rel="noopener noreferrer">Homework-Mimi-04 Wiki &#8599;</a>.
+        Enter your name + blog post link once below, copy your complete assembled post into Google Docs / Notion / Blog, and paste the generated Wiki line into <a href="https://github.com/ITPNYU/ICM-2026-Media/wiki/Homework-Mimi-04" target="_blank" rel="noopener noreferrer">Homework-Mimi-04 Wiki &#8599;</a>. Check formatting against classmates: keep <code>--</code> with zero space between <code>]</code> and <code>(</code> (avoid Siyin's broken <code>] (</code> typo) and verify public/NYU Doc or Notion permissions (like Yuyuan's Notion link).
       </p>
+
+      <div class="hw-chip-row" aria-label="Blog preview language" style="margin-bottom:12px;">
+        <button type="button" class="hw-chip" data-blog-lang="en" aria-pressed="true">Preview Blog in EN</button>
+        <button type="button" class="hw-chip" data-blog-lang="zh" aria-pressed="false">切换 中文 博文模板</button>
+      </div>
 
       <div class="project-grid" style="margin-bottom:14px;">
         <label>Your Name (for Wiki list) <input id="hw-student-name" type="text" placeholder="Your Name"></label>

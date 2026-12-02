@@ -36,6 +36,24 @@ With **Multi-Head Attention**, 32–128 attention heads run at once — one head
 
 ---
 
+## 3. Offline Concept Bridge · Optional Transformer Reading (`b.terryjack`)
+
+> **Why this bridge exists:** The optional syllabus reading (*What is a transformer?*, `medium.com/@b.terryjack/deep-learning-the-transformer-9ae5e9c5a190`) is frequently blocked by Cloudflare (`403`). Below is the complete self-contained EN + 中文 architecture guide covering every concept in that essay and beyond.
+
+=== "English"
+    1. **The RNN / Seq2Seq Bottleneck:** Older recurrent networks process tokens one-by-one from left to right, compressing long clauses into a single fixed hidden state where early subjects fade away.
+    2. **Scaled Dot-Product Attention (`Attention(Q, K, V) = softmax(Q · Kᵀ / √d_k) · V`):** Dividing by `√d_k` keeps logits from growing so large that Softmax gradients vanish.
+    3. **Positional Encoding (`Sinusoidal` / `RoPE`):** Pure self-attention treats a sentence like an unordered set, so Transformers add positional signals to every token embedding—keeping `"a man bit the dog"` distinct from `"a dog bit the man"`.
+    4. **Residual Connections (`x + Sublayer(x)`) & `LayerNorm`:** Every attention and feed-forward block wraps a skip pathway plus layer normalization so gradients flow cleanly through dozens of layers without exploding or vanishing.
+
+=== "中文 Reading Helper"
+    1. **RNN / Seq2Seq 长句瓶颈：** 传统循环网络必须逐词顺序读取，把整句话硬塞进单个隐藏向量，长距离主谓宾关系极易衰减遗忘。
+    2. **缩放点积注意力（`softmax(Q · Kᵀ / √d_k) · V`）：** 除以 `√d_k` 可避免向量维度变大后点积值极端化，从而防止 Softmax 梯度饱和。
+    3. **位置编码（`Sinusoidal` / `RoPE`）：** 纯自注意力本身无视顺序，必须为每个词注入位置信号，才能区分“人咬狗”和“狗咬人”。
+    4. **残差连接（`x + Sublayer(x)`）与 `LayerNorm`：** 跳跃通路与层归一化让深层 Transformer 在几十层堆叠下依然能够稳定反向传播训练。
+
+---
+
 !!! info "Interesting Fact · 趣味冷知识"
     **Context Windows Grew 2,000× in 6 Years:** Early **BERT (2018)** could only read **512 tokens** (~1 single page of a book) at once! Modern Transformer Decoders (using **KV Caching** and **FlashAttention**) can attend across **1,000,000+ tokens** — an entire multi-volume textbook or full software codebase in one single pass!
 

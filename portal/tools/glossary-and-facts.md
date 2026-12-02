@@ -24,6 +24,12 @@ Quick lookup for every term from *Quanta Magazine* + **Modern LLM Foundations** 
 | **Clever Hans (`聪明汉斯`)** | Statistical shortcuts exploiting dataset quirks (`"not"` cue) instead of genuine logic | 表面捷径效应：利用数据集规律得分而非真正懂题（`77 → 53`） |
 | **HANS / Adversarial Filtering** | Stress-test suites stripping cue giveaways to reveal shortcut reliance | 对抗性测试与清洗（把投机取巧的分数打回原形） |
 | **Chinese Room (`中文屋`)** | John Searle's thought experiment contrasting syntax rule-following vs. true understanding | 哲学思想实验：只会查规则表照搬语法，算得上“真正理解”吗？ |
+| **Regex Substitution (`正则替换`)** | Pattern cleanup such as `.replace(/[-_:;.,!?()]/g, "")` before token counting | 使用正则表达式批量清洗标点符号，便于词频与词链统计 |
+| **Positional Encoding (`RoPE`)** | Signal added to token embeddings so attention distinguishes word order (`man bit dog` vs. `dog bit man`) | 位置编码：为并行的自注意力注入词序信息，区分施事与受事 |
+| **Residual + `LayerNorm`** | Skip connections (`x + Sublayer(x)`) and normalization stabilizing deep Transformer gradients | 残差连接与层归一化：保障数十层 Transformer 稳定训练 |
+| **Chinchilla Scaling** | Compute-optimal ratio (~20 training tokens per model parameter, Hoffmann et al. 2022) | Chinchilla 缩放律：算力最优时训练 token 数应约为参数量的 20 倍 |
+| **Goodhart's Law (`古德哈特定律`)** | *"When a measure becomes a target, it ceases to be a good measure"* (explains benchmark gaming) | 当评测指标成为直接追求的目标时，它就不再是好指标 |
+| **`p5.js 2.x async setup()`** | Modern `await loadStrings()` / `await ml5.imageClassifier()` replacing legacy `preload()` | 新版 `p5.js 2.x` 用异步 `async setup()` + `await` 取代旧版 `preload()` |
 
 ---
 
