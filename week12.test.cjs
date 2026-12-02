@@ -1,6 +1,7 @@
 "use strict";
 
 const assert = require("node:assert/strict");
+const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
@@ -16,8 +17,12 @@ test("build.cjs emits dist/ companion routes and standalone offline portable.htm
   const res = buildAll();
   assert.ok(res.portableBytes > 100000, "portable.html must inline assets cleanly");
   for (const rel of [
+    "week12-studio.html",
+    "MANIFEST.json",
     "portable.html",
     "dist/index.html",
+    "dist/week12-studio.html",
+    "dist/MANIFEST.json",
     "dist/reader.html",
     "dist/homework.html",
     "dist/homework-app.js",
@@ -142,7 +147,8 @@ test("homework.html and homework-app.js embed §1-§5 Reading Helper, sync, and 
   const hwHtml = fs.readFileSync(path.join(ROOT_DIR, "homework.html"), "utf8");
   const swText = fs.readFileSync(path.join(ROOT_DIR, "sw.js"), "utf8");
 
-  assert.ok(swText.includes("week12-text-studio-v5"), "sw.js must bump cache to v5");
+  assert.ok(swText.includes("week12-text-studio-v6"), "sw.js must bump cache to v6");
+  assert.ok(swText.includes("./week12-studio.html") && swText.includes("./MANIFEST.json"), "sw.js must precache week12-studio.html & MANIFEST.json");
   assert.ok(
     swText.indexOf("fetch(event.request)") < swText.indexOf("caches.match(event.request)"),
     "sw.js must use network-first fetch before falling back to cache"
@@ -265,4 +271,65 @@ test("Tab 5 Modern LLM Lab helpers and studio.html structure are deterministic a
     false,
     "studio.html must not load external HTTP/HTTPS scripts or stylesheets"
   );
+});
+
+function sha256File(filePath) {
+  return crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex");
+}
+
+function stableJsonStringify(value) {
+  if (Array.isArray(value)) {
+    return "[" + value.map(stableJsonStringify).join(",") + "]";
+  }
+  if (value && typeof value === "object") {
+    const keys = Object.keys(value).sort();
+    return "{" + keys.map((k) => JSON.stringify(k) + ":" + stableJsonStringify(value[k])).join(",") + "}";
+  }
+  return JSON.stringify(value);
+}
+
+test("Single-HTML SSOT (week12-studio.html) and sealed MANIFEST.json match SHA-256 and embed all assets", () => {
+  const manifestPath = path.join(ROOT_DIR, "MANIFEST.json");
+  const ssotPath = path.join(ROOT_DIR, "week12-studio.html");
+  assert.equal(fs.existsSync(manifestPath), true, "Missing MANIFEST.json");
+  assert.equal(fs.existsSync(ssotPath), true, "Missing week12-studio.html");
+
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+  assert.equal(manifest.schema_version, "week12.master-manifest.v1");
+  assert.equal(manifest.single_html_ssot.path, "week12-studio.html");
+  assert.equal(manifest.single_html_ssot.embedded_svgs, 14);
+  assert.equal(manifest.single_html_ssot.embedded_corpora, 4);
+  assert.equal(manifest.single_html_ssot.offline_zero_external_deps, true);
+  assert.equal(manifest.single_html_ssot.sha256, sha256File(ssotPath));
+  assert.equal(manifest.single_html_ssot.size_bytes, fs.statSync(ssotPath).size);
+
+  for (const item of manifest.deliverables) {
+    const abs = path.join(ROOT_DIR, item.path);
+    assert.equal(fs.existsSync(abs), true, `Missing deliverable in MANIFEST.json: ${item.path}`);
+    assert.equal(sha256File(abs), item.sha256, `SHA-256 mismatch for ${item.path}`);
+    assert.equal(fs.statSync(abs).size, item.size_bytes, `Size mismatch for ${item.path}`);
+  }
+
+  const expectedDigest = manifest.manifest_sha256;
+  const unsealed = Object.assign({}, manifest, { manifest_sha256: "" });
+  const computedDigest = crypto.createHash("sha256").update(stableJsonStringify(unsealed), "utf8").digest("hex");
+  assert.equal(computedDigest, expectedDigest, "MANIFEST.json manifest_sha256 verification failed");
+
+  const ssotHtml = fs.readFileSync(ssotPath, "utf8");
+  assert.ok(ssotHtml.includes('data-ssot="true"'));
+  assert.ok(ssotHtml.includes('data-portable="true"'));
+  assert.equal(
+    /<(?:script|link)\b[^>]*(?:src|href)=["']https?:\/\//i.test(ssotHtml),
+    false,
+    "week12-studio.html must have zero external script or link URLs"
+  );
+  for (const view of ["overview", "reading", "llm", "lab", "homework"]) {
+    assert.ok(ssotHtml.includes(`data-studio-view="${view}"`), `Missing view ${view}`);
+  }
+  assert.ok(ssotHtml.includes("lang-en") && ssotHtml.includes("lang-zh") && ssotHtml.includes("中文"));
+  assert.ok(ssotHtml.includes("window.__W12_CORPORA__"));
+  assert.ok(ssotHtml.includes("bpeToyTokenize") && ssotHtml.includes("computeSyntaxAttention") && ssotHtml.includes("simulateCueScrub"));
+  assert.ok(ssotHtml.includes("formatWeek12BlogPost"));
+  const embeddedSvgCount = (ssotHtml.match(/<img[^>]+src="data:image\/svg\+xml;base64,/g) || []).length;
+  assert.equal(embeddedSvgCount, 14, `Expected 14 base64-inlined SVGs in week12-studio.html, found ${embeddedSvgCount}`);
 });

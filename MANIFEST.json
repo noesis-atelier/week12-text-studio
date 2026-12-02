@@ -1,0 +1,299 @@
+{
+  "schema_version": "week12.master-manifest.v1",
+  "id": "week12-homework-mimi-04",
+  "title": "Week 12 · Text Deconstruction, Understanding & Modern LLMs",
+  "course": "NYU ITP ICM-2026-Media (Homework-Mimi-04)",
+  "theme": "obsidian-editorial-dark",
+  "languages": [
+    "en",
+    "zh-Hans"
+  ],
+  "single_html_ssot": {
+    "path": "week12-studio.html",
+    "live_url": "https://noesis-atelier.github.io/week12-text-studio/week12-studio.html",
+    "sha256": "fc152e7fa7b7e446e161f38e836419157b43c8e7ec7fad663cfe6d670645725f",
+    "size_bytes": 306728,
+    "embedded_svgs": 14,
+    "embedded_corpora": 4,
+    "offline_zero_external_deps": true,
+    "views": [
+      "1. Overview",
+      "2. Reading (§1–§5)",
+      "3. Modern LLMs",
+      "4. Interactive Lab",
+      "5. Homework"
+    ]
+  },
+  "companion_endpoints": {
+    "portal_url": "https://noesis-atelier.github.io/week12-text-studio/",
+    "manifest_url": "https://noesis-atelier.github.io/week12-text-studio/MANIFEST.json",
+    "homework_url": "https://noesis-atelier.github.io/week12-text-studio/homework.html",
+    "studio_url": "https://noesis-atelier.github.io/week12-text-studio/studio.html",
+    "reader_url": "https://noesis-atelier.github.io/week12-text-studio/reader.html",
+    "portable_url": "https://noesis-atelier.github.io/week12-text-studio/portable.html",
+    "epub_url": "https://noesis-atelier.github.io/week12-text-studio/downloads/week12-modern-llm-guide.epub",
+    "pdf_url": "https://noesis-atelier.github.io/week12-text-studio/downloads/week12-modern-llm-handout.pdf",
+    "apkg_url": "https://noesis-atelier.github.io/week12-text-studio/downloads/week12-modern-llm-cards.apkg"
+  },
+  "sota_upstreams": [
+    {
+      "name": "zensical",
+      "version": "0.1.4",
+      "spdx": "MIT"
+    },
+    {
+      "name": "pandoc",
+      "version": "3.14",
+      "spdx": "GPL-2.0-or-later"
+    },
+    {
+      "name": "typst",
+      "version": "0.15.1",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "name": "genanki",
+      "version": "0.13.1",
+      "spdx": "MIT"
+    },
+    {
+      "name": "fsrs",
+      "version": "6.3.4",
+      "spdx": "MIT"
+    },
+    {
+      "name": "p5.js",
+      "version": "2.3.4",
+      "spdx": "LGPL-2.1"
+    },
+    {
+      "name": "ml5.js",
+      "version": "1.4.0",
+      "spdx": "MIT"
+    },
+    {
+      "name": "Readest",
+      "version": "0.12.26",
+      "spdx": "AGPL-3.0"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "corpus-america",
+      "role": "Class Text Corpus (america.txt)",
+      "path": "corpora/america.txt",
+      "kind": "txt",
+      "sha256": "f2104d5f4ae68a0cd3e6825b907d1a5c673152f2747d0ad3feb90fcb6a3bd9df",
+      "size_bytes": 868
+    },
+    {
+      "id": "corpus-bang",
+      "role": "Class Text Corpus (bang.txt)",
+      "path": "corpora/bang.txt",
+      "kind": "txt",
+      "sha256": "145d7507546c1bde11f3ef66e677d9eff0759ac6e880a6974d6acbad9a0dc176",
+      "size_bytes": 1187
+    },
+    {
+      "id": "corpus-turkey",
+      "role": "Class Text Corpus (turkey.txt)",
+      "path": "corpora/turkey.txt",
+      "kind": "txt",
+      "sha256": "16c0c128411a68f301088e93a8c27375de98777eb0a68498c7def6f31e75c776",
+      "size_bytes": 361
+    },
+    {
+      "id": "corpus-virgeon",
+      "role": "Class Text Corpus (virgeon.txt)",
+      "path": "corpora/virgeon.txt",
+      "kind": "txt",
+      "sha256": "387a6f092972acfb3863e4c9052ef140eda925cdceab0dab14abb3b55e6d5a43",
+      "size_bytes": 2225
+    },
+    {
+      "id": "diagram-clever-hans-vs-understanding",
+      "role": "§5 Clever Hans Effect (77 -> 53)",
+      "path": "diagrams/clever-hans-vs-understanding.svg",
+      "kind": "svg",
+      "sha256": "de11f66fd3c02ae77d2f421ff00ad1f52024b99ea42ff68ade922d7be7b1e62f",
+      "size_bytes": 27827
+    },
+    {
+      "id": "diagram-encoder-vs-decoder",
+      "role": "Encoder (BERT) vs. Decoder (GPT / Claude / Gemini)",
+      "path": "diagrams/encoder-vs-decoder.svg",
+      "kind": "svg",
+      "sha256": "c3e5ff6d22343865ebbe3db385d4746e462149d7c5e2197adddaf9a5d0f122fb",
+      "size_bytes": 3070
+    },
+    {
+      "id": "diagram-llm-foundation-pipeline",
+      "role": "Modern LLM 5-Stage Pipeline",
+      "path": "diagrams/llm-foundation-pipeline.svg",
+      "kind": "svg",
+      "sha256": "5a57babafdb5b37e2257c2184c3dab07d8beb16ed1c8ac167ce3dbeb9f591684",
+      "size_bytes": 5393
+    },
+    {
+      "id": "diagram-llm-tokenization-geometry",
+      "role": "BPE Subwords & Semantic Vector Geometry",
+      "path": "diagrams/llm-tokenization-geometry.svg",
+      "kind": "svg",
+      "sha256": "ee4f642bd8d446d59503d2320163e4876f6e0c538bdc2a1f40ee3f9f3f5f5f12",
+      "size_bytes": 6187
+    },
+    {
+      "id": "diagram-llm-training-alignment",
+      "role": "Pretraining -> SFT -> RLHF & Hallucination Shield",
+      "path": "diagrams/llm-training-alignment.svg",
+      "kind": "svg",
+      "sha256": "85a4c3a980c8e65130ce017d7a4b30257dfcf0ad200b660cc935088314a277d7",
+      "size_bytes": 6172
+    },
+    {
+      "id": "diagram-p5-async-and-ml5-pipeline",
+      "role": "p5.js 2.x + ml5.js 1.x Async Image Classifier Flow",
+      "path": "diagrams/p5-async-and-ml5-pipeline.svg",
+      "kind": "svg",
+      "sha256": "f644e29e0434aade3710d7f5a3e87ee9605dffb8c2497e4e6f76ef8206fe7394",
+      "size_bytes": 20804
+    },
+    {
+      "id": "diagram-reading-manifest-map",
+      "role": "4-Stage Reading Workflow",
+      "path": "diagrams/reading-manifest-map.svg",
+      "kind": "svg",
+      "sha256": "7976343040718434720d22c654f48c25a7b794fd06e92a935b393edba04f10b9",
+      "size_bytes": 5437
+    },
+    {
+      "id": "diagram-scramble-to-attention",
+      "role": "Evolution: Word Scramble -> Markov -> Self-Attention",
+      "path": "diagrams/scramble-to-attention.svg",
+      "kind": "svg",
+      "sha256": "a132dd43799a9db53266ad16f7a8b53592daf0513e58a0418b9502c17cd89c43",
+      "size_bytes": 25389
+    },
+    {
+      "id": "diagram-sec1-glue-leap-chart",
+      "role": "§1 GLUE Benchmark Jump (69 -> 80.5 -> 87+)",
+      "path": "diagrams/sec1-glue-leap-chart.svg",
+      "kind": "svg",
+      "sha256": "3d0eda8be82e63f1ba55a7d385268aecb10a2967c90e565082722f124f939062",
+      "size_bytes": 6379
+    },
+    {
+      "id": "diagram-sec2-word-order-syntax",
+      "role": "§2 Tal Linzen's Word-Order Test",
+      "path": "diagrams/sec2-word-order-syntax.svg",
+      "kind": "svg",
+      "sha256": "18b8689fb93d6747a667e2830418396c8dddd01a088e35b76bc6ffa2bac64eff",
+      "size_bytes": 6619
+    },
+    {
+      "id": "diagram-sec3-bert-treelike-mask",
+      "role": "§3 Treelike Attention + Both-Ways Masking",
+      "path": "diagrams/sec3-bert-treelike-mask.svg",
+      "kind": "svg",
+      "sha256": "b0ea6f38d3d1a39b2bf227300a6020856dca730b991777cf82915a90af564a57",
+      "size_bytes": 6578
+    },
+    {
+      "id": "diagram-sec4-recipe-vs-science",
+      "role": "§4 Pie-Baking Recipe vs. Science Check",
+      "path": "diagrams/sec4-recipe-vs-science.svg",
+      "kind": "svg",
+      "sha256": "7a50ea346b71256b0b7bdb21e0e9b4821737b99e87b087c9fb9f3d4c9d0e253e",
+      "size_bytes": 5234
+    },
+    {
+      "id": "diagram-week12-big-idea",
+      "role": "Week 12 Core Synthesis Map",
+      "path": "diagrams/week12-big-idea.svg",
+      "kind": "svg",
+      "sha256": "8320fa0bf8cfc4386578758daf8e1f5b3d842918a7f282b435690c4e58b04203",
+      "size_bytes": 6827
+    },
+    {
+      "id": "diagram-week12-homework-flow",
+      "role": "5-Step Homework Roadmap",
+      "path": "diagrams/week12-homework-flow.svg",
+      "kind": "svg",
+      "sha256": "75523c1edcd8dccac52818862e8bcb3d5a9140388282d80f34e803abb4d1188f",
+      "size_bytes": 4833
+    },
+    {
+      "id": "anki-fsrs6-deck",
+      "role": "24-Card Anki FSRS-6 Spaced-Recall Deck",
+      "path": "downloads/week12-modern-llm-cards.apkg",
+      "kind": "apkg",
+      "sha256": "47fafb30a0efbe5d4f5e63cc2d7e16cce790c0815cc544819fdd5851b2cd745d",
+      "size_bytes": 78042
+    },
+    {
+      "id": "epub3-book",
+      "role": "Readest EPUB3 Bilingual Book",
+      "path": "downloads/week12-modern-llm-guide.epub",
+      "kind": "epub",
+      "sha256": "6f3f232fdec43e57d7419341849a87feb654bd298d109067069009ca83d9a5d7",
+      "size_bytes": 124583
+    },
+    {
+      "id": "typst-handout-pdf",
+      "role": "Typst Print & iPad Handout PDF",
+      "path": "downloads/week12-modern-llm-handout.pdf",
+      "kind": "pdf",
+      "sha256": "8814c3f1e75cec78ecf42bc9be4730d74cfd3dc5aeb4935a24d7466cf164d4f0",
+      "size_bytes": 143454
+    },
+    {
+      "id": "homework-hub",
+      "role": "Standalone 5-Step Homework Hub",
+      "path": "homework.html",
+      "kind": "html",
+      "sha256": "48b4b0ff84e38820128cfc03034b13a22f854af4588bb55dc673a9ab7d9c0202",
+      "size_bytes": 63185
+    },
+    {
+      "id": "classic-reader",
+      "role": "Classic Single-Page Reading Room",
+      "path": "index.html",
+      "kind": "html",
+      "sha256": "4a74329ce7f1de4a382422a7930a46c7c32c44d25d1c23f089fb64fe058a8ea4",
+      "size_bytes": 60997
+    },
+    {
+      "id": "portable-reader",
+      "role": "Portable Reader Copy",
+      "path": "portable.html",
+      "kind": "html",
+      "sha256": "e582abfca699cb036b7398d79422ed564381daeac72e0bcfa99d29dabb466fce",
+      "size_bytes": 271420
+    },
+    {
+      "id": "zensical-portal-home",
+      "role": "Multi-Page Zensical Portal Entry (root index / dist)",
+      "path": "portal/index.md",
+      "kind": "md",
+      "sha256": "acca821955094db84ccebb450ef4d8e30f0725340f5270fb333a8271975c162d",
+      "size_bytes": 4915
+    },
+    {
+      "id": "interactive-studio",
+      "role": "Interactive p5.js + ml5.js Studio + Tab 5 LLM Lab",
+      "path": "studio.html",
+      "kind": "html",
+      "sha256": "a9daa44893f6e782cadb01315db02d8a457e1739d92d1eb899dad2d47aa37840",
+      "size_bytes": 18335
+    },
+    {
+      "id": "week12-studio-ssot",
+      "role": "Single-HTML Source of Truth",
+      "path": "week12-studio.html",
+      "kind": "html",
+      "sha256": "fc152e7fa7b7e446e161f38e836419157b43c8e7ec7fad663cfe6d670645725f",
+      "size_bytes": 306728
+    }
+  ],
+  "manifest_sha256": "7e9d9ff5aedfc088d4b3790c0fd2d93c5397dc4d0ab6a8cb37e0578b00663a66"
+}

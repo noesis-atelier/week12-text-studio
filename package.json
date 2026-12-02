@@ -9,6 +9,7 @@
   "scripts": {
     "test": "node --test week12.test.cjs",
     "epub": "python3 scripts/build_epub.py",
-    "build": "zensical build --clean --strict && node scripts/build.cjs"
+    "ssot": "python3 scripts/build_master_html.py",
+    "build": "zensical build --clean --strict && node scripts/build.cjs && python3 scripts/build_master_html.py"
   }
 }

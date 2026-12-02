@@ -6,7 +6,9 @@ title: Readest EPUB3 & Interactive Apps
 
 Choose whichever screen fits your moment — **everything stays clean, dark, illustrated, and synced.**
 
-[Download Readest EPUB3 Book →](../downloads/week12-modern-llm-guide.epub){ .md-button .md-button--primary }
+[Open Single-HTML Studio (SSOT) →](../week12-studio.html){ .md-button .md-button--primary }
+[View Clean Manifest (`MANIFEST.json`)](../MANIFEST.json){ .md-button }
+[Download Readest EPUB3 Book →](../downloads/week12-modern-llm-guide.epub){ .md-button }
 [Download Typst Print/iPad PDF →](../downloads/week12-modern-llm-handout.pdf){ .md-button }
 [Download Anki FSRS-6 Deck (.apkg) →](../downloads/week12-modern-llm-cards.apkg){ .md-button }
 [Open Tab 5 · Modern LLM Lab](../studio.html){ .md-button }

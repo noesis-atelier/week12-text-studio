@@ -40,10 +40,11 @@ jobs:
         with:
           version: "0.13.10"
           enable-cache: false
-      - name: Build SOTA Zensical portal and overlay studio assets
+      - name: Build SOTA Zensical portal, overlay assets & Single-HTML SSOT + MANIFEST.json
         run: |
           uvx --from zensical==0.1.4 zensical build --clean --strict
           node scripts/build.cjs
+          python3 scripts/build_master_html.py
       - name: Run unit tests
         run: npm test
       - name: Upload Pages artifact

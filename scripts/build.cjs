@@ -99,6 +99,8 @@ function buildAll() {
   fs.copyFileSync(path.join(ROOT_DIR, "index.html"), path.join(DIST_DIR, "reader.html"));
 
   for (const fileName of [
+    "week12-studio.html",
+    "MANIFEST.json",
     "homework.html",
     "homework-app.js",
     "studio.html",
@@ -112,7 +114,10 @@ function buildAll() {
     "sw.js",
     "LICENSE",
   ]) {
-    fs.copyFileSync(path.join(ROOT_DIR, fileName), path.join(DIST_DIR, fileName));
+    const srcFile = path.join(ROOT_DIR, fileName);
+    if (fs.existsSync(srcFile)) {
+      fs.copyFileSync(srcFile, path.join(DIST_DIR, fileName));
+    }
   }
 
   for (const dirName of ["corpora", "diagrams", "downloads", "icons", "vendor"]) {

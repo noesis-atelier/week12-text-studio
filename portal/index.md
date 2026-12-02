@@ -8,7 +8,9 @@ title: Start Here · Week 12 Studio
 
 ![Week 12 at a Glance](./assets/diagrams/week12-big-idea.svg)
 
-[Begin §1 Guided Reading →](reading/sec1-glue-leap.md){ .md-button .md-button--primary }
+[Open Single-HTML Studio (SSOT) →](./week12-studio.html){ .md-button .md-button--primary }
+[View Clean Manifest (`MANIFEST.json`)](./MANIFEST.json){ .md-button }
+[Begin §1 Guided Reading →](reading/sec1-glue-leap.md){ .md-button }
 [Open Tab 5 · Modern LLM Lab →](studio.html){ .md-button }
 [Download Readest EPUB3 Book](./downloads/week12-modern-llm-guide.epub){ .md-button }
 [Download Typst Print/iPad PDF](./downloads/week12-modern-llm-handout.pdf){ .md-button }
