@@ -80,14 +80,26 @@ function copyTree(srcDir, dstDir) {
 }
 
 function buildAll() {
+  const portalDiagrams = path.join(ROOT_DIR, "portal", "assets", "diagrams");
+  copyTree(path.join(ROOT_DIR, "diagrams"), portalDiagrams);
+
+  const epubSrc = path.join(ROOT_DIR, "downloads", "week12-modern-llm-guide.epub");
+  const portalEpub = path.join(ROOT_DIR, "portal", "downloads", "week12-modern-llm-guide.epub");
+  if (fs.existsSync(epubSrc)) {
+    fs.mkdirSync(path.dirname(portalEpub), { recursive: true });
+    fs.copyFileSync(epubSrc, portalEpub);
+  }
+
   const portableHtml = buildPortableHtml();
   fs.writeFileSync(path.join(ROOT_DIR, "portable.html"), portableHtml, "utf8");
 
-  fs.rmSync(DIST_DIR, { recursive: true, force: true });
+  // Preserve Zensical-generated dist/ files (dist/index.html, reading/, llm-foundations/, etc.)
   fs.mkdirSync(DIST_DIR, { recursive: true });
 
+  // Always expose the classic single-page interactive reader at dist/reader.html without overwriting Zensical's dist/index.html.
+  fs.copyFileSync(path.join(ROOT_DIR, "index.html"), path.join(DIST_DIR, "reader.html"));
+
   for (const fileName of [
-    "index.html",
     "homework.html",
     "homework-app.js",
     "studio.html",
@@ -104,8 +116,11 @@ function buildAll() {
     fs.copyFileSync(path.join(ROOT_DIR, fileName), path.join(DIST_DIR, fileName));
   }
 
-  for (const dirName of ["corpora", "diagrams", "icons", "vendor"]) {
-    copyTree(path.join(ROOT_DIR, dirName), path.join(DIST_DIR, dirName));
+  for (const dirName of ["corpora", "diagrams", "downloads", "icons", "vendor"]) {
+    const srcDir = path.join(ROOT_DIR, dirName);
+    if (fs.existsSync(srcDir)) {
+      copyTree(srcDir, path.join(DIST_DIR, dirName));
+    }
   }
 
   fs.writeFileSync(path.join(DIST_DIR, ".nojekyll"), "", "utf8");

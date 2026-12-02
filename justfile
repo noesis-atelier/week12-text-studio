@@ -15,4 +15,4 @@ zizmor:
 gitleaks:
     gitleaks dir --redact .
 
-check: test build zizmor gitleaks
+check: build test zizmor gitleaks

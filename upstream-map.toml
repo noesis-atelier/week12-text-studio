@@ -6,6 +6,8 @@ overlay = "illustration-learning"
 [upstreams]
 p5 = { repo = "https://github.com/processing/p5.js", spdx = "LGPL-2.1" }
 ml5 = { repo = "https://github.com/ml5js/ml5-next-gen", spdx = "MIT" }
+zensical = { repo = "https://github.com/zensical/zensical", spdx = "MIT" }
+pandoc = { repo = "https://github.com/jgm/pandoc", spdx = "GPL-2.0-or-later" }
 impeccable = { repo = "https://github.com/pbakaus/impeccable", spdx = "Apache-2.0" }
 hallmark = { repo = "https://github.com/Nutlope/hallmark", spdx = "MIT" }
 diagram_design = { repo = "https://github.com/cathrynlavery/diagram-design", spdx = "MIT" }

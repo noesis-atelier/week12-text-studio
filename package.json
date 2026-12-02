@@ -8,6 +8,7 @@
   },
   "scripts": {
     "test": "node --test week12.test.cjs",
-    "build": "node scripts/build.cjs"
+    "epub": "python3 scripts/build_epub.py",
+    "build": "zensical build --clean --strict && node scripts/build.cjs"
   }
 }

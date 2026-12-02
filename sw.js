@@ -1,11 +1,13 @@
-const CACHE_NAME = "week12-text-studio-v3";
+const CACHE_NAME = "week12-text-studio-v4";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
+  "./reader.html",
   "./homework.html",
   "./homework-app.js",
   "./studio.html",
   "./portable.html",
+  "./downloads/week12-modern-llm-guide.epub",
   "./reader.css",
   "./reader-app.js",
   "./studio.css",
@@ -22,6 +24,8 @@ const PRECACHE_URLS = [
   "./diagrams/scramble-to-attention.svg",
   "./diagrams/clever-hans-vs-understanding.svg",
   "./diagrams/p5-async-and-ml5-pipeline.svg",
+  "./diagrams/llm-foundation-pipeline.svg",
+  "./diagrams/encoder-vs-decoder.svg",
   "./corpora/turkey.txt",
   "./corpora/america.txt",
   "./corpora/virgeon.txt",
@@ -66,7 +70,7 @@ self.addEventListener("fetch", (event) => {
         caches.match(event.request).then((cached) => {
           if (cached) return cached;
           if (event.request.mode === "navigate") {
-            return caches.match("./homework.html").then((hit) => hit || caches.match("./index.html"));
+            return caches.match("./index.html").then((hit) => hit || caches.match("./homework.html"));
           }
           return undefined;
         })

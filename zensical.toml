@@ -1,0 +1,77 @@
+[project]
+site_name = "Week 12 · Modern LLM & Reading Studio"
+site_description = "Bilingual (EN + 中文) SOTA Zensical learning portal, Readest EPUB3 guide, and Modern LLM Foundations for NYU ITP ICM Week 12 (Homework-Mimi-04)."
+docs_dir = "portal"
+site_dir = "dist"
+extra_css = ["stylesheets/editorial-dark.css"]
+extra_javascript = ["javascripts/pwa-register.js"]
+
+nav = [
+  { "Start Here" = "index.md" },
+  { "Guided Reading (§1–§5)" = [
+    { "Overview & Sources" = "reading/index.md" },
+    { "§1 GLUE Leap (69 → 87+)" = "reading/sec1-glue-leap.md" },
+    { "§2 Word Order & Rules" = "reading/sec2-word-order.md" },
+    { "§3 BERT's 3-Part Recipe" = "reading/sec3-bert-recipe.md" },
+    { "§4 Recipe vs. Science" = "reading/sec4-recipe-vs-science.md" },
+    { "§5 Clever Hans (77 → 53)" = "reading/sec5-clever-hans.md" },
+  ] },
+  { "Modern LLM Foundations" = [
+    { "Big Picture Pipeline" = "llm-foundations/index.md" },
+    { "Tokenization & Embeddings" = "llm-foundations/tokenization-and-embeddings.md" },
+    { "Self-Attention & Architectures" = "llm-foundations/attention-and-architectures.md" },
+    { "Training, Scaling & Hallucinations" = "llm-foundations/training-scaling-and-hallucinations.md" },
+  ] },
+  { "5-Step Homework" = [
+    { "Homework Roadmap" = "homework/index.md" },
+    { "Step 1 & 3 · p5.js & ml5.js" = "homework/step1-scramble-and-code.md" },
+    { "Step 2, 4 & 5 · Doc, Project & Wiki" = "homework/step2-worksheet-and-submit.md" },
+  ] },
+  { "Readest EPUB3 & Tools" = [
+    { "Readest EPUB3 & Interactive Apps" = "tools/index.md" },
+    { "Bilingual Glossary & Fun Facts" = "tools/glossary-and-facts.md" },
+  ] },
+]
+
+[project.theme]
+language = "en"
+features = [
+  "content.code.copy",
+  "content.code.select",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+scheme = "slate"
+primary = "custom"
+accent = "custom"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+toc.permalink = true
+pymdownx.betterem = {}
+pymdownx.details = {}
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tabbed.combine_header_slug = true
+pymdownx.tasklist.custom_checkbox = true

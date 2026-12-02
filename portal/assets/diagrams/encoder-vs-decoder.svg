@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 240" role="img" aria-label="Encoder BERT bidirectional masked model versus Decoder GPT Claude Gemini autoregressive next-token model">
+  <rect x="0" y="0" width="880" height="240" rx="10" fill="#111214" stroke="#262b33" stroke-width="1.5"/>
+  <text x="28" y="30" fill="#a8abb2" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="0.8">ENCODER (BERT) VS. DECODER (GPT / CLAUDE / GEMINI)</text>
+
+  <!-- Left Card: Encoder -->
+  <rect x="28" y="48" width="398" height="148" rx="8" fill="#15171a" stroke="#7aa7d9" stroke-width="1.6"/>
+  <text x="48" y="76" fill="#7aa7d9" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Encoder · BERT (2018)</text>
+  <rect x="292" y="59" width="114" height="24" rx="4" fill="#171f29" stroke="#7aa7d9"/>
+  <text x="349" y="75" text-anchor="middle" fill="#7aa7d9" font-family="ui-monospace, Menlo, monospace" font-size="11">Left ↔ Right</text>
+  <text x="48" y="106" fill="#eceae4" font-family="system-ui, sans-serif" font-size="13">Bidirectional Mad-Libs [MASK] pretraining across sentence</text>
+  <text x="48" y="132" fill="#5fb8a6" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">Shines at: Reading tests (GLUE), search, classification</text>
+  <text x="48" y="158" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="12">编码器：同时看左右两侧上下文 · 擅长完形填空、分类与搜索</text>
+  <text x="48" y="180" fill="#787d87" font-family="ui-monospace, Menlo, monospace" font-size="11">Input: "The cat [MASK] on the mat." → predicts "sat"</text>
+
+  <!-- Right Card: Decoder -->
+  <rect x="454" y="48" width="398" height="148" rx="8" fill="#162420" stroke="#5fb8a6" stroke-width="1.6"/>
+  <text x="474" y="76" fill="#5fb8a6" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Decoder · GPT / Claude / Gemini</text>
+  <rect x="742" y="59" width="90" height="24" rx="4" fill="#15171a" stroke="#5fb8a6"/>
+  <text x="787" y="75" text-anchor="middle" fill="#5fb8a6" font-family="ui-monospace, Menlo, monospace" font-size="11">Left → Right</text>
+  <text x="474" y="106" fill="#eceae4" font-family="system-ui, sans-serif" font-size="13">Causal next-token prediction + SFT / RLHF chat alignment</text>
+  <text x="474" y="132" fill="#5fb8a6" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">Shines at: Writing, coding, reasoning, multi-step tools</text>
+  <text x="474" y="158" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="12">解码器：按顺序逐个预测下一个词 · 擅长对话、写代码与推理</text>
+  <text x="474" y="180" fill="#787d87" font-family="ui-monospace, Menlo, monospace" font-size="11">Input: "The cat sat on the" → generates "mat" → "."</text>
+
+  <text x="440" y="218" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="12">Both share Transformer Self-Attention — connecting words across long distances rather than counting a bag of words.</text>
+</svg>

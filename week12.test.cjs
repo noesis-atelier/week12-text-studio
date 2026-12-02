@@ -3,6 +3,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const { execFileSync } = require("node:child_process");
 const test = require("node:test");
 
 const ROOT_DIR = __dirname;
@@ -11,22 +12,44 @@ const readerApp = require(path.join(ROOT_DIR, "reader-app.js"));
 const homeworkApp = require(path.join(ROOT_DIR, "homework-app.js"));
 const { buildAll } = require(path.join(ROOT_DIR, "scripts", "build.cjs"));
 
-test("build.cjs emits dist/ and standalone offline portable.html", () => {
+test("build.cjs emits dist/ companion routes and standalone offline portable.html without clobbering Zensical portal", () => {
   const res = buildAll();
   assert.ok(res.portableBytes > 100000, "portable.html must inline assets cleanly");
   for (const rel of [
     "portable.html",
     "dist/index.html",
+    "dist/reader.html",
     "dist/homework.html",
     "dist/homework-app.js",
     "dist/studio.html",
     "dist/portable.html",
+    "dist/downloads/week12-modern-llm-guide.epub",
     "dist/manifest.webmanifest",
     "dist/sw.js",
     "dist/.nojekyll",
   ]) {
     assert.equal(fs.existsSync(path.join(ROOT_DIR, rel)), true, `Missing build artifact: ${rel}`);
   }
+});
+
+test("Zensical SOTA portal builds cleanly into dist/ with bilingual tabs, LLM Foundations & EPUB3", () => {
+  assert.equal(fs.existsSync(path.join(ROOT_DIR, "zensical.toml")), true, "Missing zensical.toml");
+  const zensicalHome = fs.readFileSync(path.join(ROOT_DIR, "dist", "index.html"), "utf8");
+  assert.ok(zensicalHome.includes("md-sidebar"), "dist/index.html must be Zensical SOTA multi-page portal");
+  assert.ok(zensicalHome.includes("Modern LLM"), "dist/index.html must include Modern LLM navigation");
+  assert.ok(zensicalHome.includes("中文 Reading Helper"), "dist/index.html must include bilingual 中文 tab");
+
+  const llmIndex = path.join(ROOT_DIR, "dist", "llm-foundations", "index.html");
+  const sec1Index = path.join(ROOT_DIR, "dist", "reading", "sec1-glue-leap", "index.html");
+  assert.equal(fs.existsSync(llmIndex), true, "Missing dist/llm-foundations/index.html");
+  assert.equal(fs.existsSync(sec1Index), true, "Missing dist/reading/sec1-glue-leap/index.html");
+
+  const epubPath = path.join(ROOT_DIR, "downloads", "week12-modern-llm-guide.epub");
+  assert.equal(fs.existsSync(epubPath), true, "Missing Readest EPUB3 book");
+  execFileSync("python3", ["-c", "from scripts.build_epub import validate_epub; from pathlib import Path; validate_epub(Path('downloads/week12-modern-llm-guide.epub'))"], {
+    cwd: ROOT_DIR,
+    stdio: "pipe",
+  });
 });
 
 test("index.html and portable.html are dark editorial, self-contained, and free of external scripts", () => {
@@ -79,6 +102,8 @@ test("Web App Manifest, dark SVGs, and CSS design tokens are valid", () => {
     "scramble-to-attention.svg",
     "clever-hans-vs-understanding.svg",
     "p5-async-and-ml5-pipeline.svg",
+    "llm-foundation-pipeline.svg",
+    "encoder-vs-decoder.svg",
   ]) {
     const svg = fs.readFileSync(path.join(ROOT_DIR, "diagrams", svgName), "utf8");
     for (const lightHex of ["#f5f1e8", "#f2f0fa", "#e8f3ea", "#fbf2e9"]) {
@@ -117,7 +142,7 @@ test("homework.html and homework-app.js embed §1-§5 Reading Helper, sync, and 
   const hwHtml = fs.readFileSync(path.join(ROOT_DIR, "homework.html"), "utf8");
   const swText = fs.readFileSync(path.join(ROOT_DIR, "sw.js"), "utf8");
 
-  assert.ok(swText.includes("week12-text-studio-v3"), "sw.js must bump cache to v3");
+  assert.ok(swText.includes("week12-text-studio-v4"), "sw.js must bump cache to v4");
   assert.ok(
     swText.indexOf("fetch(event.request)") < swText.indexOf("caches.match(event.request)"),
     "sw.js must use network-first fetch before falling back to cache"

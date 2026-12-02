@@ -1,0 +1,148 @@
+/* Obsidian Editorial Dark Design System — Week 12 Zensical Portal
+ * Paired with bilingual EN + 中文 typography tokens */
+[data-md-color-scheme="slate"],
+:root {
+  color-scheme: dark;
+  --md-default-bg-color: #111214;
+  --md-default-fg-color: #eceae4;
+  --md-default-fg-color--light: #a8abb2;
+  --md-default-fg-color--lighter: #787d87;
+  --md-default-fg-color--lightest: #262b33;
+  --md-code-bg-color: #15171a;
+  --md-code-fg-color: #eceae4;
+  --md-primary-fg-color: #15171a;
+  --md-primary-fg-color--light: #191c21;
+  --md-primary-fg-color--dark: #0d0e10;
+  --md-primary-bg-color: #eceae4;
+  --md-accent-fg-color: #5fb8a6;
+  --md-accent-bg-color: #191c21;
+  --md-typeset-a-color: #7aa7d9;
+  --md-admonition-bg-color: #15171a;
+  --md-text-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
+}
+
+body {
+  background-color: #111214;
+  color: #eceae4;
+}
+
+.md-header,
+.md-tabs {
+  background-color: #15171a;
+  border-bottom: 1px solid #262b33;
+  box-shadow: none;
+}
+
+.md-typeset {
+  max-width: 70ch;
+  line-height: 1.76;
+  letter-spacing: 0.008em;
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  color: #eceae4;
+  text-wrap: balance;
+}
+
+.md-typeset p,
+.md-typeset li {
+  text-wrap: pretty;
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  background-color: #15171a;
+  border: 1px solid #262b33;
+  border-left: 3px solid #5fb8a6;
+  box-shadow: none;
+}
+
+.md-typeset .admonition.info,
+.md-typeset details.info {
+  border-left-color: #7aa7d9;
+}
+
+.md-typeset .admonition.warning,
+.md-typeset details.warning {
+  border-left-color: #d9a45b;
+}
+
+.md-typeset .admonition.question,
+.md-typeset details.question {
+  border-left-color: #5fb8a6;
+}
+
+.md-typeset .tabbed-set {
+  border: 1px solid #262b33;
+  border-radius: 6px;
+  background-color: #15171a;
+  padding: 2px 14px 10px;
+}
+
+.md-typeset .tabbed-labels {
+  border-bottom: 1px solid #262b33;
+}
+
+.md-typeset table:not([class]) {
+  background-color: #15171a;
+  border: 1px solid #262b33;
+  box-shadow: none;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: #191c21;
+  color: #eceae4;
+  border-bottom: 1px solid #353c47;
+}
+
+.md-typeset table:not([class]) td {
+  border-top: 1px solid #262b33;
+}
+
+.md-typeset pre > code,
+.md-typeset code {
+  background-color: #15171a;
+  border: 1px solid #262b33;
+}
+
+.md-typeset .md-button {
+  border-color: #353c47;
+  color: #eceae4;
+  border-radius: 5px;
+  margin-right: 8px;
+  margin-bottom: 8px;
+}
+
+.md-typeset .md-button:hover {
+  border-color: #5fb8a6;
+  color: #5fb8a6;
+}
+
+.md-typeset .md-button--primary {
+  background-color: #5fb8a6;
+  border-color: #5fb8a6;
+  color: #111214;
+  font-weight: 600;
+}
+
+.md-typeset .md-button--primary:hover {
+  background-color: #72c7b6;
+  border-color: #72c7b6;
+  color: #111214;
+}
+
+.md-typeset img[src$=".svg"] {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #262b33;
+  border-radius: 6px;
+  background-color: #111214;
+}
+
+.md-typeset .mermaid {
+  max-width: 100%;
+  overflow-x: auto;
+}
