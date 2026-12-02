@@ -4,7 +4,7 @@ title: Step 2, 4 & 5 · Doc, Project Seeds & Wiki Submit
 
 # Step 2, 4 & 5 · Google Doc, Worksheet, Project Seeds & Wiki Submit
 
-[Launch One-Click Draft & Wiki Exporter →](../homework.html){ .md-button .md-button--primary }
+[Launch One-Click Draft & Wiki Exporter →](../../homework.html){ .md-button .md-button--primary }
 
 === "English"
     Once you have read the guided sections and watched the `ml5.js` video, three quick actions finish **100%** of `Homework-Mimi-04`:
@@ -18,7 +18,7 @@ title: Step 2, 4 & 5 · Doc, Project Seeds & Wiki Submit
 
     - **第 2 步：** 在共享 Google 文档划出 **1 处懂了（✓）** 和 **1 处疑问（?）**（别与同学撞车），再写一段“什么是真正理解”。
     - **第 4 步：** 做完 String 工作表，列好你的期末项目灵感清单（问题、代码、图像、声音、颜色、文本）。
-    - **第 5 步：** 用 **[Exporter](../homework.html)** 生成博客正文与 `名字 -- [标题](链接)`，粘贴提交到课程 Wiki！
+    - **第 5 步：** 用 **[Exporter](../../homework.html)** 生成博客正文与 `名字 -- [标题](链接)`，粘贴提交到课程 Wiki！
 
 ---
 

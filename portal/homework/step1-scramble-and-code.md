@@ -19,9 +19,9 @@ title: Step 1 & 3 · Scramble Theory, p5.js & ml5.js
 | Sketch | Class Code | Core Pattern | Interactive Link |
 |---|---|---|---|
 | **1. Display Strings** | `Bx95ZWp2z` | `st.charAt(floor(c))`, `textWidth()`, automatic line wrapping | [p5 Editor ↗](https://editor.p5js.org/icm4.0/sketches/Bx95ZWp2z) |
-| **2. Random Scramble** | `cgHx2OeKd` | `async setup()`, `await loadStrings()`, `splitTokens()`, regex clean, `random(words)` | [Test Live in Studio →](../studio.html) |
+| **2. Random Scramble** | `cgHx2OeKd` | `async setup()`, `await loadStrings()`, `splitTokens()`, regex clean, `random(words)` | [Test Live in Studio →](../../studio.html) |
 | **3. Count Words** | `-mE9aOLiU` | Frequency dictionary `word_count[word]++` scales font size | [p5 Editor ↗](https://editor.p5js.org/icm4.0/sketches/-mE9aOLiU) |
-| **4. Simple Markov** | `gqA1THrae` | Builds transition map `word_chain[word] = [next_words...]` | [Compare Live in Studio →](../studio.html) |
+| **4. Simple Markov** | `gqA1THrae` | Builds transition map `word_chain[word] = [next_words...]` | [Compare Live in Studio →](../../studio.html) |
 
 ---
 

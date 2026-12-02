@@ -1,13 +1,13 @@
 {
   "name": "Week 12 Text & Understanding Studio",
   "short_name": "Week 12 Studio",
-  "description": "All-dark illustrated Week 12 Reading Room, Scramble vs. Markov lab, p5.js + ml5.js studio, and English notes.",
+  "description": "Tufte + Distill.pub bilingual (EN + 中文) Week 12 Reading Manifest — Do Machines Understand Language?, Scramble vs. Markov, Modern LLMs, and Homework-Mimi-04.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#111214",
-  "theme_color": "#111214",
+  "background_color": "#0f1012",
+  "theme_color": "#0f1012",
   "icons": [
     {
       "src": "./icons/icon-192.png",

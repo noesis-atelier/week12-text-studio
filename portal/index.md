@@ -8,15 +8,15 @@ title: Start Here · Week 12 Studio
 
 ![Week 12 at a Glance](./assets/diagrams/week12-big-idea.svg)
 
-[Open Tufte + Distill Front Page (/) →](https://noesis-atelier.github.io/week12-text-studio/){ .md-button .md-button--primary }
-[Open Single-HTML Copy (`week12-studio.html`)](./week12-studio.html){ .md-button }
-[View Clean Manifest (`MANIFEST.json`)](./MANIFEST.json){ .md-button }
+[Open Tufte + Distill Front Page (/) →](../){ .md-button .md-button--primary }
+[Open Single-HTML Copy (`week12-studio.html`)](../week12-studio.html){ .md-button }
+[View Clean Manifest (`MANIFEST.json`)](../MANIFEST.json){ .md-button }
 [Begin §1 Guided Reading →](reading/sec1-glue-leap.md){ .md-button }
-[Open Tab 5 · Modern LLM Lab →](studio.html){ .md-button }
-[Download Readest EPUB3 Book](./downloads/week12-modern-llm-guide.epub){ .md-button }
-[Download Typst Print/iPad PDF](./downloads/week12-modern-llm-handout.pdf){ .md-button }
-[Download Anki FSRS-6 Deck](./downloads/week12-modern-llm-cards.apkg){ .md-button }
-[Open 5-Step Draft Exporter](./homework.html){ .md-button }
+[Open Tab 5 · Modern LLM Lab →](../studio.html){ .md-button }
+[Download Readest EPUB3 Book](../downloads/week12-modern-llm-guide.epub){ .md-button }
+[Download Typst Print/iPad PDF](../downloads/week12-modern-llm-handout.pdf){ .md-button }
+[Download Anki FSRS-6 Deck](../downloads/week12-modern-llm-cards.apkg){ .md-button }
+[Open 5-Step Draft Exporter](../homework.html){ .md-button }
 
 ---
 
@@ -46,8 +46,8 @@ title: Start Here · Week 12 Studio
 |---|---|---|
 | **[1. Guided Reading (§1–§5)](reading/index.md)** | Why BERT beat humans on GLUE (`69 → 87+`) and collapsed (`77 → 53`) when cue words were scrubbed | *Quanta* reading + `1✓ / 1?` Google Doc comments |
 | **[2. Modern LLM Foundations](llm-foundations/index.md)** | How modern LLMs work end-to-end: Tokenization → Embeddings → Attention → Pretraining → RLHF | Deeper intuition on GPT, Claude & Gemini |
-| **[3. Tab 5 · Modern LLM Lab](studio.html)** | Interactive BPE subword slicer (`"strawberry"`), Q·K word-order switcher, Clever Hans slider + `p5.js` / `ml5.js` | Hands-on intuition in the browser |
-| **[4. 5-Step Homework Guide](homework/index.md)** | Step-by-step instructions + one-click Draft Exporter (`./homework.html`) | Finishing `Homework-Mimi-04` quickly |
+| **[3. Tab 5 · Modern LLM Lab](../studio.html)** | Interactive BPE subword slicer (`"strawberry"`), Q·K word-order switcher, Clever Hans slider + `p5.js` / `ml5.js` | Hands-on intuition in the browser |
+| **[4. 5-Step Homework Guide](homework/index.md)** | Step-by-step instructions + one-click Draft Exporter (`../homework.html`) | Finishing `Homework-Mimi-04` quickly |
 | **[5. SOTA Downloads & Tools](tools/index.md)** | Readest EPUB3 book, Typst Print/iPad PDF handout, 24-card Anki FSRS-6 deck & [Open-Source Stack](tools/sota-stack.md) | Offline iPad/iPhone study & spaced recall |
 
 !!! info "Interesting Fact · 趣味冷知识"

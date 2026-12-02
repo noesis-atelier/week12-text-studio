@@ -80,8 +80,9 @@ def _transform_chapter(raw_md: str) -> str:
     text = re.sub(r"\{[^\}\n]*\.md-button[^\}\n]*\}", "", text)
 
     # Point interactive standalone HTML and download links to the live HTTPS Pages studio.
-    for tool in ("homework.html", "studio.html", "reader.html", "portable.html"):
+    for tool in ("week12-studio.html", "MANIFEST.json", "homework.html", "studio.html", "reader.html", "portable.html"):
         text = re.sub(rf"\((?:\.\./|\./)*{re.escape(tool)}\)", f"({BASE_PAGES_URL}{tool})", text)
+    text = re.sub(r"\(\.\./\)", f"({BASE_PAGES_URL})", text)
     text = re.sub(
         r"\((?:\.\./|\./)*downloads/([^)\s]+)\)",
         rf"({BASE_PAGES_URL}downloads/\1)",

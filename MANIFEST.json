@@ -12,8 +12,8 @@
     "path": "week12-studio.html",
     "front_page_url": "https://noesis-atelier.github.io/week12-text-studio/",
     "live_url": "https://noesis-atelier.github.io/week12-text-studio/week12-studio.html",
-    "sha256": "6857f4afb8f8333415bdf75c4fc7f640592b88275d953a807de3f77554de51c7",
-    "size_bytes": 162879,
+    "sha256": "0eef9c0535a72b32a01de86a4340f3d72f46458bebf69bc847a1fd573e47ccdd",
+    "size_bytes": 224843,
     "layout": "tufte-distill-explorable-manifest",
     "themes": [
       "dark",
@@ -244,8 +244,8 @@
       "role": "Readest EPUB3 Bilingual Book",
       "path": "downloads/week12-modern-llm-guide.epub",
       "kind": "epub",
-      "sha256": "6f3f232fdec43e57d7419341849a87feb654bd298d109067069009ca83d9a5d7",
-      "size_bytes": 124583
+      "sha256": "81d32d5a9e491e69e7be1c7e8578087067cb3eaf6233a1c046abe5ba0ba16fa1",
+      "size_bytes": 84350
     },
     {
       "id": "typst-handout-pdf",
@@ -260,49 +260,57 @@
       "role": "Standalone 5-Step Homework Hub",
       "path": "homework.html",
       "kind": "html",
-      "sha256": "48b4b0ff84e38820128cfc03034b13a22f854af4588bb55dc673a9ab7d9c0202",
-      "size_bytes": 63185
+      "sha256": "4194ca0e739a510c65ca19b98e92d655c422a75a7a358bde1359aacc036bba1a",
+      "size_bytes": 63173
     },
     {
-      "id": "classic-reader",
-      "role": "Classic Single-Page Reading Room",
+      "id": "front-page-index",
+      "role": "Promoted Front Page (Identical SSOT Copy)",
       "path": "index.html",
       "kind": "html",
-      "sha256": "4a74329ce7f1de4a382422a7930a46c7c32c44d25d1c23f089fb64fe058a8ea4",
-      "size_bytes": 60997
+      "sha256": "0eef9c0535a72b32a01de86a4340f3d72f46458bebf69bc847a1fd573e47ccdd",
+      "size_bytes": 224843
     },
     {
       "id": "portable-reader",
-      "role": "Portable Reader Copy",
+      "role": "Portable Offline Copy (Identical SSOT Copy)",
       "path": "portable.html",
       "kind": "html",
-      "sha256": "9d1b972236e8e92604cd279f8b292dde6a48eb81a4744024917f939351840d7e",
-      "size_bytes": 194120
+      "sha256": "0eef9c0535a72b32a01de86a4340f3d72f46458bebf69bc847a1fd573e47ccdd",
+      "size_bytes": 224843
     },
     {
       "id": "zensical-portal-home",
       "role": "Multi-Page Zensical Portal Entry (/portal/)",
       "path": "portal/index.md",
       "kind": "md",
-      "sha256": "c77c12a4fa7580acf4cbb838bba2f59196a1a0e4760954617601de86cf158958",
-      "size_bytes": 5035
+      "sha256": "d0602172ef21062f49c216b0e0124ba62dbef70dcacc8da0341ecac228b7ed5e",
+      "size_bytes": 4999
+    },
+    {
+      "id": "classic-reader",
+      "role": "Classic Single-Page Reading Room",
+      "path": "reader.html",
+      "kind": "html",
+      "sha256": "5d9c98d318e9b8b41617cded91b8f3c443193994196b7e6a877b09584779036f",
+      "size_bytes": 61113
     },
     {
       "id": "interactive-studio",
       "role": "Interactive p5.js + ml5.js Studio + Tab 5 LLM Lab",
       "path": "studio.html",
       "kind": "html",
-      "sha256": "a9daa44893f6e782cadb01315db02d8a457e1739d92d1eb899dad2d47aa37840",
-      "size_bytes": 18335
+      "sha256": "7636cdd01717072ebb0e062840655f7efa697a2ccc6e976f35d05e88b959bca9",
+      "size_bytes": 18427
     },
     {
       "id": "week12-studio-ssot",
       "role": "Single-HTML Tufte + Distill.pub Front Page Manifest",
       "path": "week12-studio.html",
       "kind": "html",
-      "sha256": "6857f4afb8f8333415bdf75c4fc7f640592b88275d953a807de3f77554de51c7",
-      "size_bytes": 162879
+      "sha256": "0eef9c0535a72b32a01de86a4340f3d72f46458bebf69bc847a1fd573e47ccdd",
+      "size_bytes": 224843
     }
   ],
-  "manifest_sha256": "1209eddd1eb0104d749f0a5893415b527a7ef074751400ea1ac085a8f476027c"
+  "manifest_sha256": "bc70e229469ecd9052a523a65cc9bd2b8bdf453c1ffe4373b40bc9e22253a4d5"
 }

@@ -1,4 +1,4 @@
-const CACHE_NAME = "week12-text-studio-v9";
+const CACHE_NAME = "week12-text-studio-v10";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -47,20 +47,33 @@ const PRECACHE_URLS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS)).catch(() => undefined)
+    caches
+      .open(CACHE_NAME)
+      .then((cache) =>
+        Promise.all(
+          PRECACHE_URLS.map((url) =>
+            fetch(new Request(url, { cache: "no-store" }))
+              .then((res) => (res && res.ok ? cache.put(url, res) : undefined))
+              .catch(() => undefined)
+          )
+        )
+      )
+      .catch(() => undefined)
   );
   self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
-      )
-    )
+    Promise.all([
+      caches.keys().then((keys) =>
+        Promise.all(
+          keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+        )
+      ),
+      self.clients.claim(),
+    ])
   );
-  self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
@@ -68,8 +81,17 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
+  const isHtmlOrManifest =
+    event.request.mode === "navigate" ||
+    url.pathname.endsWith("/") ||
+    url.pathname.endsWith(".html") ||
+    url.pathname.endsWith("/MANIFEST.json");
+  const networkReq = isHtmlOrManifest
+    ? new Request(event.request.url, { cache: "no-store" })
+    : event.request;
+
   event.respondWith(
-    fetch(event.request)
+    fetch(networkReq)
       .then((response) => {
         if (response && response.ok && response.type === "basic") {
           const copy = response.clone();
@@ -81,7 +103,9 @@ self.addEventListener("fetch", (event) => {
         caches.match(event.request).then((cached) => {
           if (cached) return cached;
           if (event.request.mode === "navigate") {
-            return caches.match("./index.html").then((hit) => hit || caches.match("./homework.html"));
+            return caches
+              .match("./index.html")
+              .then((hit) => hit || caches.match("./week12-studio.html") || caches.match("./homework.html"));
           }
           return undefined;
         })

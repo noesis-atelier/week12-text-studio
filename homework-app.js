@@ -437,7 +437,7 @@
       const pill = document.getElementById("hw-overall-pill");
       if (pill) {
         pill.textContent = `${progress.doneCount} / ${progress.total} done · ${progress.percent}%`;
-        pill.className = `progress-pill${progress.doneCount === progress.total ? " is-complete" : ""}`;
+        pill.classList.toggle("is-complete", progress.doneCount === progress.total);
       }
       const bar = document.getElementById("hw-progress-fill");
       if (bar) {
@@ -685,14 +685,31 @@
       renderDashboard();
       if (
         !document.documentElement.dataset.portable &&
+        !window.__W12_SW_BOOTSTRAPPED__ &&
         "serviceWorker" in navigator &&
         (window.location.protocol === "https:" ||
           window.location.hostname === "127.0.0.1" ||
           window.location.hostname === "localhost")
       ) {
+        window.__W12_SW_BOOTSTRAPPED__ = true;
+        const hadController = Boolean(navigator.serviceWorker.controller);
+        let reloading = false;
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          if (!hadController || reloading) return;
+          reloading = true;
+          window.location.reload();
+        });
         navigator.serviceWorker
-          .register("./sw.js")
-          .then((reg) => (reg && reg.update ? reg.update() : undefined))
+          .register("./sw.js", { updateViaCache: "none" })
+          .then((reg) => {
+            if (!reg) return;
+            if (reg.update) reg.update().catch(() => undefined);
+            document.addEventListener("visibilitychange", () => {
+              if (document.visibilityState === "visible" && reg.update) {
+                reg.update().catch(() => undefined);
+              }
+            });
+          })
           .catch(() => undefined);
       }
     });

@@ -668,5 +668,34 @@
     });
 
     setStatus("Studio ready (offline p5@2.3.4 + ml5@1.4.0).");
+
+    if (
+      !window.__W12_SW_BOOTSTRAPPED__ &&
+      "serviceWorker" in navigator &&
+      (window.location.protocol === "https:" ||
+        window.location.hostname === "127.0.0.1" ||
+        window.location.hostname === "localhost")
+    ) {
+      window.__W12_SW_BOOTSTRAPPED__ = true;
+      const hadController = Boolean(navigator.serviceWorker.controller);
+      let reloading = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (!hadController || reloading) return;
+        reloading = true;
+        window.location.reload();
+      });
+      navigator.serviceWorker
+        .register("./sw.js", { updateViaCache: "none" })
+        .then((reg) => {
+          if (!reg) return;
+          if (reg.update) reg.update().catch(() => undefined);
+          document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState === "visible" && reg.update) {
+              reg.update().catch(() => undefined);
+            }
+          });
+        })
+        .catch(() => undefined);
+    }
   });
 })();

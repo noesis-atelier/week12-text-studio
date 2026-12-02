@@ -18,6 +18,8 @@ test("build.cjs promotes week12-studio.html to dist/index.html alongside Zensica
   assert.ok(res.portableBytes > 100000, "portable.html must inline assets cleanly");
   for (const rel of [
     "week12-studio.html",
+    "index.html",
+    "reader.html",
     "MANIFEST.json",
     "portable.html",
     "dist/index.html",
@@ -38,10 +40,40 @@ test("build.cjs promotes week12-studio.html to dist/index.html alongside Zensica
   ]) {
     assert.equal(fs.existsSync(path.join(ROOT_DIR, rel)), true, `Missing build artifact: ${rel}`);
   }
+  for (const dup of [
+    "homework.html",
+    "studio.html",
+    "reader.html",
+    "week12-studio.html",
+    "portable.html",
+    "sw.js",
+    "MANIFEST.json",
+  ]) {
+    assert.equal(
+      fs.existsSync(path.join(ROOT_DIR, "dist", "portal", dup)),
+      false,
+      `Duplicate artifact must not exist inside dist/portal/: ${dup}`
+    );
+  }
+  const ssotHtml = fs.readFileSync(path.join(ROOT_DIR, "week12-studio.html"), "utf8");
+  for (const rel of [
+    "index.html",
+    "portable.html",
+    "dist/index.html",
+    "dist/week12-studio.html",
+    "dist/portable.html",
+  ]) {
+    assert.equal(
+      fs.readFileSync(path.join(ROOT_DIR, rel), "utf8"),
+      ssotHtml,
+      `${rel} must be byte-identical to week12-studio.html`
+    );
+  }
+  const readerHtml = fs.readFileSync(path.join(ROOT_DIR, "reader.html"), "utf8");
   assert.equal(
-    fs.readFileSync(path.join(ROOT_DIR, "dist", "index.html"), "utf8"),
-    fs.readFileSync(path.join(ROOT_DIR, "week12-studio.html"), "utf8"),
-    "dist/index.html front page must match week12-studio.html"
+    fs.readFileSync(path.join(ROOT_DIR, "dist/reader.html"), "utf8"),
+    readerHtml,
+    "dist/reader.html must match reader.html"
   );
 });
 
@@ -67,14 +99,18 @@ test("Zensical SOTA portal builds cleanly into dist/portal/ with bilingual tabs,
   });
 });
 
-test("index.html and portable.html are dark editorial, self-contained, and free of external scripts", () => {
-  const html = fs.readFileSync(path.join(ROOT_DIR, "index.html"), "utf8");
+test("reader.html holds Classic Reading Room while index.html and portable.html mirror Single-Truth SSOT", () => {
+  const readerHtml = fs.readFileSync(path.join(ROOT_DIR, "reader.html"), "utf8");
+  const distReaderHtml = fs.readFileSync(path.join(ROOT_DIR, "dist", "reader.html"), "utf8");
+  const indexHtml = fs.readFileSync(path.join(ROOT_DIR, "index.html"), "utf8");
   const portable = fs.readFileSync(path.join(ROOT_DIR, "portable.html"), "utf8");
 
-  assert.ok(html.includes('<meta name="color-scheme" content="dark">'));
-  assert.ok(html.includes('href="./manifest.webmanifest"'));
-  assert.ok(html.includes('class="mobile-bottom-nav"'));
-  assert.ok(html.includes('class="manifest-grid"'));
+  assert.equal(distReaderHtml, readerHtml);
+  assert.ok(readerHtml.includes('<meta name="color-scheme" content="dark">'));
+  assert.ok(readerHtml.includes('href="./manifest.webmanifest"'));
+  assert.ok(readerHtml.includes('class="mobile-bottom-nav"'));
+  assert.ok(readerHtml.includes('class="manifest-grid"'));
+  assert.ok(readerHtml.includes('href="./"') && readerHtml.includes("Manifest (SSOT)"));
 
   for (const figId of [
     "fig-glue-leap",
@@ -83,29 +119,32 @@ test("index.html and portable.html are dark editorial, self-contained, and free 
     "fig-recipe-vs-science",
     "fig-clever-hans-drop",
   ]) {
-    assert.ok(html.includes(`id="${figId}"`), `Missing inline figure ${figId}`);
-    assert.ok(portable.includes(`id="${figId}"`), `Missing inline figure ${figId} in portable.html`);
+    assert.ok(readerHtml.includes(`id="${figId}"`), `Missing inline figure ${figId} in reader.html`);
   }
+  assert.equal(
+    /<(?:script|link)\b[^>]*(?:src|href)=["']https?:\/\//i.test(readerHtml),
+    false,
+    "reader.html must not load external HTTP/HTTPS scripts or stylesheets"
+  );
 
-  assert.ok(portable.includes('data-portable="true"'));
-  assert.ok(portable.includes("window.__PORTABLE_CORPORA__"));
-  assert.equal(
-    /<(?:script|link)\b[^>]*(?:src|href)=["']https?:\/\//i.test(portable),
-    false,
-    "portable.html must not load external HTTP/HTTPS scripts or stylesheets"
-  );
-  assert.equal(
-    /<(?:script|link)\b[^>]*(?:src|href)=["']https?:\/\//i.test(html),
-    false,
-    "index.html must not load external HTTP/HTTPS scripts or stylesheets"
-  );
+  for (const [label, html] of [["index.html", indexHtml], ["portable.html", portable]]) {
+    assert.ok(html.includes('data-ssot="true"'), `${label} must be Single-Truth SSOT`);
+    assert.ok(html.includes('data-portable="true"'), `${label} must include data-portable="true"`);
+    assert.ok(html.includes('href="./manifest.webmanifest"'), `${label} must link manifest.webmanifest`);
+    assert.ok(html.includes("window.__W12_CORPORA__"), `${label} must embed corpora`);
+    assert.equal(
+      /<(?:script|link)\b[^>]*(?:src|href)=["']https?:\/\//i.test(html),
+      false,
+      `${label} must not load external HTTP/HTTPS scripts or stylesheets`
+    );
+  }
 });
 
 test("Web App Manifest, dark SVGs, and CSS design tokens are valid", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, "manifest.webmanifest"), "utf8"));
   assert.equal(manifest.display, "standalone");
-  assert.equal(manifest.theme_color, "#111214");
-  assert.equal(manifest.background_color, "#111214");
+  assert.equal(manifest.theme_color, "#0f1012");
+  assert.equal(manifest.background_color, "#0f1012");
   for (const icon of manifest.icons) {
     assert.equal(fs.existsSync(path.join(ROOT_DIR, icon.src)), true, `Missing manifest icon ${icon.src}`);
   }
@@ -156,12 +195,19 @@ test("homework.html and homework-app.js embed §1-§5 Reading Helper, sync, and 
   const hwHtml = fs.readFileSync(path.join(ROOT_DIR, "homework.html"), "utf8");
   const swText = fs.readFileSync(path.join(ROOT_DIR, "sw.js"), "utf8");
 
-  assert.ok(swText.includes("week12-text-studio-v9"), "sw.js must bump cache to v9");
+  assert.ok(swText.includes("week12-text-studio-v10"), "sw.js must bump cache to v10");
+  assert.ok(swText.includes('cache: "no-store"'), "sw.js must bypass HTTP cache for precache/navigations");
   assert.ok(swText.includes("./portal/") && swText.includes("./week12-studio.html") && swText.includes("./MANIFEST.json"), "sw.js must precache portal & SSOT");
   assert.ok(
-    swText.indexOf("fetch(event.request)") < swText.indexOf("caches.match(event.request)"),
+    swText.indexOf("fetch(") < swText.indexOf("caches.match(event.request)"),
     "sw.js must use network-first fetch before falling back to cache"
   );
+  for (const regFile of ["week12-studio.html", "homework-app.js", "reader-app.js", "studio-app.js", "portal/javascripts/pwa-register.js"]) {
+    const regText = fs.readFileSync(path.join(ROOT_DIR, regFile), "utf8");
+    assert.ok(regText.includes('updateViaCache: "none"'), `${regFile} must register SW with updateViaCache: "none"`);
+    assert.ok(regText.includes("controllerchange"), `${regFile} must listen for controllerchange to reload stale tabs`);
+  }
+  assert.ok(hwHtml.includes('href="./"') && hwHtml.includes("Manifest (SSOT)") && hwHtml.includes('href="./portal/"'));
 
   assert.ok(hwHtml.includes("week12-homework-flow.svg"));
   assert.ok(hwHtml.includes('id="hw-reading-helper"'));
@@ -272,7 +318,7 @@ test("Tab 5 Modern LLM Lab helpers and studio.html structure are deterministic a
   assert.ok(studioHtml.includes("5. Modern LLM Lab"));
   assert.ok(studioHtml.includes('id="bpe-input"'));
   assert.ok(studioHtml.includes('id="cue-scrub-slider"'));
-  assert.ok(studioHtml.includes('href="./"'));
+  assert.ok(studioHtml.includes('href="./"') && studioHtml.includes("Manifest (SSOT)") && studioHtml.includes('href="./portal/"'));
   assert.ok(studioHtml.includes('href="./homework.html"'));
   assert.ok(studioHtml.includes('href="./downloads/week12-modern-llm-guide.epub"'));
   assert.equal(
@@ -365,12 +411,17 @@ test("Tufte + Distill SSOT (week12-studio.html) and sealed MANIFEST.json verify 
   assert.ok(ssotHtml.includes("formatWeek12BlogPost"));
   assert.equal((ssotHtml.match(/<figure\b[^>]*class="full-plate"/g) || []).length, 8, "Expected 8 Tufte/Distill full-bleed plates");
 
-  // Verify §1-§5 reading prose articles contain ZERO inline <button> controls
+  // Verify §1-§5 reading prose articles contain ZERO inline <button> controls and ZERO <details> quiz folds
   for (const secArt of ["sec-1", "sec-2", "sec-3", "sec-4", "sec-5"]) {
     const m = ssotHtml.match(new RegExp(`<article id="${secArt}"[\\s\\S]*?<\\/article>`));
     assert.ok(m, `Missing reading article #${secArt}`);
     assert.equal(/<button\b/i.test(m[0]), false, `#${secArt} reading prose must contain zero inline <button> controls`);
+    assert.equal(/<details\b/i.test(m[0]), false, `#${secArt} reading prose must contain zero <details> quiz folds`);
   }
+  assert.ok(ssotHtml.includes("--tint-understand:") && ssotHtml.includes("--tint-question:"), "Must define marginalia tint CSS variables");
+  assert.ok(ssotHtml.includes("plate-desktop") && ssotHtml.includes("plate-mobile"), "Must include paired desktop & mobile SVG plates");
+  assert.equal(ssotHtml.includes('id="hw-autofill-btn" class="distill-inline-btn" aria-pressed="true"'), false);
+  assert.equal(ssotHtml.includes('id="hw-copy-blog-btn" class="distill-inline-btn" aria-pressed="true"'), false);
 
   for (const urlFrag of [
     "ITPNYU/ICM-2026-Media/blob/master/weeks/05_text.md",
@@ -413,4 +464,84 @@ test("Tufte + Distill SSOT (week12-studio.html) and sealed MANIFEST.json verify 
     assert.ok(chunk.includes("zh-sidenote"), `Missing bilingual .zh-sidenote inside #${partOrder[i]}`);
   }
   assert.ok(ssotHtml.includes('<details id="hw-drawer" class="editorial-fold">'), "Part V interactive exporter must sit inside collapsed <details id=\"hw-drawer\">");
+});
+
+function walkHtmlFiles(dirPath) {
+  const results = [];
+  for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
+    const abs = path.join(dirPath, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...walkHtmlFiles(abs));
+    } else if (entry.isFile() && entry.name.endsWith(".html")) {
+      results.push(abs);
+    }
+  }
+  return results;
+}
+
+function resolveDistLocalRef(htmlFile, rawRef, distDir) {
+  const clean = rawRef.split("#")[0].split("?")[0].trim();
+  if (!clean) return null;
+  let target = clean.startsWith("/")
+    ? path.resolve(distDir, "." + clean)
+    : path.resolve(path.dirname(htmlFile), clean);
+  if (clean.endsWith("/") || (fs.existsSync(target) && fs.statSync(target).isDirectory())) {
+    target = path.join(target, "index.html");
+  }
+  return target;
+}
+
+test("dist/*.html and dist/portal/**/*.html have zero broken local links and companion nav resolves to root SSOT and portal", () => {
+  const distDir = path.join(ROOT_DIR, "dist");
+  const distPortal404 = path.join(distDir, "portal", "404.html");
+  const htmlFiles = [
+    ...["index.html", "week12-studio.html", "portable.html", "homework.html", "studio.html", "reader.html"].map((f) =>
+      path.join(distDir, f)
+    ),
+    ...walkHtmlFiles(path.join(distDir, "portal")).filter((f) => f !== distPortal404),
+  ];
+
+  assert.ok(htmlFiles.length >= 10, "Expected root and portal HTML files in dist/");
+  const broken = [];
+  const attrRe = /\b(?:href|src)=["']([^"']+)["']/gi;
+
+  for (const htmlFile of htmlFiles) {
+    const rawHtml = fs
+      .readFileSync(htmlFile, "utf8")
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "");
+    let match;
+    while ((match = attrRe.exec(rawHtml)) !== null) {
+      const ref = match[1].trim();
+      if (
+        !ref ||
+        ref.startsWith("#") ||
+        /^(?:https?:|data:|mailto:|javascript:|tel:)/i.test(ref)
+      ) {
+        continue;
+      }
+      const target = resolveDistLocalRef(htmlFile, ref, distDir);
+      if (!target) continue;
+      const relFromDist = path.relative(distDir, target);
+      if (relFromDist.startsWith("..") || path.isAbsolute(relFromDist) || !fs.existsSync(target)) {
+        broken.push(`${path.relative(ROOT_DIR, htmlFile)} -> ${ref} (resolved: ${relFromDist})`);
+      }
+    }
+  }
+  assert.deepEqual(broken, [], `Broken local links found in dist/: ${broken.join("; ")}`);
+
+  for (const companion of ["homework.html", "studio.html", "reader.html"]) {
+    const absCompanion = path.join(distDir, companion);
+    const html = fs.readFileSync(absCompanion, "utf8");
+    assert.ok(html.includes('href="./"'), `${companion} must include href="./"`);
+    assert.ok(html.includes('href="./portal/"'), `${companion} must include href="./portal/"`);
+
+    const ssotTarget = resolveDistLocalRef(absCompanion, "./", distDir);
+    assert.equal(ssotTarget, path.join(distDir, "index.html"));
+    assert.ok(fs.readFileSync(ssotTarget, "utf8").includes('data-ssot="true"'));
+
+    const portalTarget = resolveDistLocalRef(absCompanion, "./portal/", distDir);
+    assert.equal(portalTarget, path.join(distDir, "portal", "index.html"));
+    assert.ok(fs.readFileSync(portalTarget, "utf8").includes("md-sidebar"));
+  }
 });
