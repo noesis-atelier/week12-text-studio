@@ -11,17 +11,19 @@
   "single_html_ssot": {
     "path": "week12-studio.html",
     "live_url": "https://noesis-atelier.github.io/week12-text-studio/week12-studio.html",
-    "sha256": "fc152e7fa7b7e446e161f38e836419157b43c8e7ec7fad663cfe6d670645725f",
-    "size_bytes": 306728,
+    "sha256": "c422f1c2c4e61b96b8ee2a7ea986174479d33d4f489fdc16606f0035ffeb8f49",
+    "size_bytes": 310638,
+    "layout": "linear-editorial-manifest",
     "embedded_svgs": 14,
     "embedded_corpora": 4,
     "offline_zero_external_deps": true,
-    "views": [
-      "1. Overview",
-      "2. Reading (§1–§5)",
-      "3. Modern LLMs",
-      "4. Interactive Lab",
-      "5. Homework"
+    "sections": [
+      "I. Before Reading",
+      "II. Main Reading (§1–§5)",
+      "III. Modern LLM Foundations",
+      "IV. Class Code & ml5.js",
+      "V. Homework Notes & Export",
+      "VI. Sealed File Manifest"
     ]
   },
   "companion_endpoints": {
@@ -272,7 +274,7 @@
     },
     {
       "id": "zensical-portal-home",
-      "role": "Multi-Page Zensical Portal Entry (root index / dist)",
+      "role": "Multi-Page Zensical Portal Entry",
       "path": "portal/index.md",
       "kind": "md",
       "sha256": "acca821955094db84ccebb450ef4d8e30f0725340f5270fb333a8271975c162d",
@@ -288,12 +290,12 @@
     },
     {
       "id": "week12-studio-ssot",
-      "role": "Single-HTML Source of Truth",
+      "role": "Single-HTML Editorial Manifest Source of Truth",
       "path": "week12-studio.html",
       "kind": "html",
-      "sha256": "fc152e7fa7b7e446e161f38e836419157b43c8e7ec7fad663cfe6d670645725f",
-      "size_bytes": 306728
+      "sha256": "c422f1c2c4e61b96b8ee2a7ea986174479d33d4f489fdc16606f0035ffeb8f49",
+      "size_bytes": 310638
     }
   ],
-  "manifest_sha256": "7e9d9ff5aedfc088d4b3790c0fd2d93c5397dc4d0ab6a8cb37e0578b00663a66"
+  "manifest_sha256": "78c2dc1da73c0debf2fd5ed2dbf78bcfb0bb9a55525d20edca27634b0704be54"
 }

@@ -4,7 +4,7 @@ Bilingual (**English + 中文**) SOTA **Zensical** multi-page learning studio, *
 
 ## One Single HTML Source of Truth & Clean Sealed Manifest
 
-- **[Open Single-HTML Studio (`week12-studio.html` · 1-File Source of Truth)](https://noesis-atelier.github.io/week12-text-studio/week12-studio.html)** — Zero external scripts/CSS. Contains **all 5 views** (Overview & Manifest, Bilingual `§1–§5` Reading Helper, Modern LLM Foundations, Interactive Offline Labs, and 5-Step Homework & Wiki Exporter), **14 dark SVGs**, and **4 text corpora** in **one single self-contained HTML file** (works live via HTTPS, iPhone/iPad, and offline via AirDrop).
+- **[Open Single-HTML Editorial Manifest (`week12-studio.html` · 1-File Source of Truth)](https://noesis-atelier.github.io/week12-text-studio/week12-studio.html)** — Zero external scripts/CSS, zero dashboard clutter. Single-column linear Editorial Manifest centered on the full bilingual **`§1–§5` Homework Reading Guide** + Modern LLM Foundations, collapsible offline micro-labs, 14 dark SVGs, 4 text corpora, and Wiki exporter (works live via HTTPS, iPhone/iPad, and AirDrop).
 - **[Clean Sealed Manifest (`MANIFEST.json`)](https://noesis-atelier.github.io/week12-text-studio/MANIFEST.json)** — Machine-verified SHA-256 catalog (`week12.master-manifest.v1`) pinning `week12-studio.html`, every companion output, SVG, corpus, and SOTA tool version.
 
 ## Companion Views & Offline Downloads (Mac, iPad & iPhone)

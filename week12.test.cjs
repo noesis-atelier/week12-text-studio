@@ -147,7 +147,7 @@ test("homework.html and homework-app.js embed §1-§5 Reading Helper, sync, and 
   const hwHtml = fs.readFileSync(path.join(ROOT_DIR, "homework.html"), "utf8");
   const swText = fs.readFileSync(path.join(ROOT_DIR, "sw.js"), "utf8");
 
-  assert.ok(swText.includes("week12-text-studio-v6"), "sw.js must bump cache to v6");
+  assert.ok(swText.includes("week12-text-studio-v7"), "sw.js must bump cache to v7");
   assert.ok(swText.includes("./week12-studio.html") && swText.includes("./MANIFEST.json"), "sw.js must precache week12-studio.html & MANIFEST.json");
   assert.ok(
     swText.indexOf("fetch(event.request)") < swText.indexOf("caches.match(event.request)"),
@@ -297,6 +297,7 @@ test("Single-HTML SSOT (week12-studio.html) and sealed MANIFEST.json match SHA-2
   const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
   assert.equal(manifest.schema_version, "week12.master-manifest.v1");
   assert.equal(manifest.single_html_ssot.path, "week12-studio.html");
+  assert.equal(manifest.single_html_ssot.layout, "linear-editorial-manifest");
   assert.equal(manifest.single_html_ssot.embedded_svgs, 14);
   assert.equal(manifest.single_html_ssot.embedded_corpora, 4);
   assert.equal(manifest.single_html_ssot.offline_zero_external_deps, true);
@@ -318,13 +319,31 @@ test("Single-HTML SSOT (week12-studio.html) and sealed MANIFEST.json match SHA-2
   const ssotHtml = fs.readFileSync(ssotPath, "utf8");
   assert.ok(ssotHtml.includes('data-ssot="true"'));
   assert.ok(ssotHtml.includes('data-portable="true"'));
+  assert.ok(ssotHtml.includes('data-manifest-doc="true"'));
   assert.equal(
     /<(?:script|link)\b[^>]*(?:src|href)=["']https?:\/\//i.test(ssotHtml),
     false,
     "week12-studio.html must have zero external script or link URLs"
   );
-  for (const view of ["overview", "reading", "llm", "lab", "homework"]) {
-    assert.ok(ssotHtml.includes(`data-studio-view="${view}"`), `Missing view ${view}`);
+  // Prove it is NOT a hidden-tab dashboard
+  assert.equal(ssotHtml.includes('role="tablist"'), false, "week12-studio.html must not contain dashboard tablist");
+  assert.equal(ssotHtml.includes('class="view-tabs"'), false, "week12-studio.html must not contain dashboard view-tabs");
+  assert.equal(ssotHtml.includes("data-helper-panel="), false, "§1-§5 reading sections must remain linearly visible without data-helper-panel hiding");
+
+  for (const secId of [
+    "part-1-before-reading",
+    "part-2-main-reading",
+    "sec-1",
+    "sec-2",
+    "sec-3",
+    "sec-4",
+    "sec-5",
+    "part-3-modern-llms",
+    "part-4-code-and-ml5",
+    "part-5-homework-notes",
+    "part-6-manifest",
+  ]) {
+    assert.ok(ssotHtml.includes(`id="${secId}"`), `Missing linear manifest section #${secId}`);
   }
   assert.ok(ssotHtml.includes("lang-en") && ssotHtml.includes("lang-zh") && ssotHtml.includes("中文"));
   assert.ok(ssotHtml.includes("window.__W12_CORPORA__"));
