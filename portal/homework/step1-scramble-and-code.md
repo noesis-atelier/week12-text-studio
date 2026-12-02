@@ -27,7 +27,10 @@ title: Step 1 & 3 · Scramble Theory, p5.js & ml5.js
 
 ## 2. Step 1 Hypothesis: Making Random Scramble *"Sensical"*
 
+![Scramble to Markov to Self-Attention](../assets/diagrams/scramble-to-attention.svg)
+
 Why does `random(words)` sound absurd? Every draw forgets the previous word (`0`-word memory). Three clean ways to upgrade it:
+
 1. **1-Word Markov Transitions (`word_chain`):** Only pick words observed *after* the current word.
 2. **N-gram Window (`2–3` words) + Punctuation Stops:** Track longer context and start/stop cleanly at `.` / `?` / `!`.
 3. **Grammar / Part-of-Speech Roles:** Keep Subject → Verb → Object structure intact (connecting straight back to **§2 & §3 Self-Attention**!).
@@ -51,4 +54,5 @@ Notice the crucial modern syntax: **`async function setup()` + `await`** (never 
 
 ??? question "Check Your Understanding · 自测一题"
     **In `p5.js 2.x` + `ml5.js 1.x`, why should you avoid `preload()` when loading `loadStrings()` or `ml5.imageClassifier()`?**
-    - Modern `p5.js 2.x` embraces standard JavaScript `async function setup()` with `await`, eliminating callback/preload confusion across files, models, and cameras.
+
+    Modern `p5.js 2.x` embraces standard JavaScript `async function setup()` with `await`, eliminating callback/preload confusion across files, models, and cameras.

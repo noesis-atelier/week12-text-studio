@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 250" role="img" aria-label="BERT Treelike Parallel Attention arcs linking dog, bites, and man plus Bidirectional MASK Mad-Libs reading left and right">
+  <defs>
+    <marker id="arrow-patina" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1 1 L 7 4 L 1 7 z" fill="#5fb8a6"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1 1 L 7 4 L 1 7 z" fill="#7aa7d9"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas ground -->
+  <rect x="0" y="0" width="880" height="250" rx="10" fill="#111214" stroke="#262b33" stroke-width="1.5"/>
+
+  <!-- Eyebrow -->
+  <text x="24" y="27" fill="#a8abb2" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="0.6">§3 · BERT'S 3-PART RECIPE · 树状并行自注意力与双向 [MASK] 完形填空</text>
+
+  <!-- Left Panel: Treelike Parallel Attention -->
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <rect x="24" y="42" width="408" height="168" rx="8" fill="#15171a" stroke="#5fb8a6" stroke-width="1.5"/>
+    <text x="42" y="66" fill="#5fb8a6" font-size="13.5" font-weight="700">1. Treelike Parallel Attention · 跳过废词直接关联</text>
+
+    <!-- Attention arcs from bites (center 249) to dog (center 115) and man (center 378) -->
+    <path d="M 240 132 Q 178 76 119 130" fill="none" stroke="#5fb8a6" stroke-width="1.9" marker-end="url(#arrow-patina)"/>
+    <rect x="148" y="84" width="60" height="18" rx="4" fill="#162420" stroke="#5fb8a6" stroke-opacity="0.5"/>
+    <text x="178" y="97" text-anchor="middle" fill="#5fb8a6" font-size="10.5" font-weight="600">who · 主语</text>
+
+    <path d="M 258 132 Q 316 76 373 130" fill="none" stroke="#5fb8a6" stroke-width="1.9" marker-end="url(#arrow-patina)"/>
+    <rect x="284" y="84" width="64" height="18" rx="4" fill="#162420" stroke="#5fb8a6" stroke-opacity="0.5"/>
+    <text x="316" y="97" text-anchor="middle" fill="#5fb8a6" font-size="10.5" font-weight="600">whom · 宾语</text>
+
+    <!-- Word chips -->
+    <rect x="38" y="134" width="42" height="28" rx="6" fill="#191c21" stroke="#262b33"/>
+    <text x="59" y="153" text-anchor="middle" fill="#787d87" font-size="12">The</text>
+
+    <rect x="88" y="134" width="54" height="28" rx="6" fill="#162420" stroke="#5fb8a6" stroke-width="1.4"/>
+    <text x="115" y="153" text-anchor="middle" fill="#eceae4" font-size="13" font-weight="700">dog</text>
+
+    <rect x="150" y="134" width="60" height="28" rx="6" fill="#191c21" stroke="#262b33"/>
+    <text x="180" y="153" text-anchor="middle" fill="#787d87" font-size="12">loudly</text>
+
+    <rect x="218" y="134" width="62" height="28" rx="6" fill="#162420" stroke="#5fb8a6" stroke-width="1.6"/>
+    <text x="249" y="153" text-anchor="middle" fill="#5fb8a6" font-size="13" font-weight="700">bites</text>
+
+    <rect x="288" y="134" width="42" height="28" rx="6" fill="#191c21" stroke="#262b33"/>
+    <text x="309" y="153" text-anchor="middle" fill="#787d87" font-size="12">the</text>
+
+    <rect x="338" y="134" width="68" height="28" rx="6" fill="#162420" stroke="#5fb8a6" stroke-width="1.4"/>
+    <text x="372" y="153" text-anchor="middle" fill="#eceae4" font-size="13" font-weight="700">man</text>
+
+    <text x="228" y="188" text-anchor="middle" fill="#a8abb2" font-size="11">All tokens attend across the sentence at once (no RNN forgetting).</text>
+  </g>
+
+  <!-- Right Panel: Bidirectional [MASK] Mad-Libs -->
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <rect x="448" y="42" width="408" height="168" rx="8" fill="#171f29" stroke="#7aa7d9" stroke-width="1.5"/>
+    <text x="466" y="66" fill="#7aa7d9" font-size="13.5" font-weight="700">2. Bidirectional [MASK] · 左右双向完形填空</text>
+
+    <!-- Bidirectional context arrows -->
+    <path d="M 476 96 L 622 96" stroke="#7aa7d9" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+    <text x="546" y="90" text-anchor="middle" fill="#7aa7d9" font-family="ui-monospace, Menlo, monospace" font-size="10.5">Left → Context</text>
+
+    <path d="M 828 96 L 708 96" stroke="#7aa7d9" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+    <text x="770" y="90" text-anchor="middle" fill="#7aa7d9" font-family="ui-monospace, Menlo, monospace" font-size="10.5">Context ← Right</text>
+
+    <!-- Sentence tokens -->
+    <rect x="466" y="114" width="62" height="28" rx="6" fill="#191c21" stroke="#353c47"/>
+    <text x="497" y="133" text-anchor="middle" fill="#eceae4" font-size="12">George</text>
+
+    <rect x="534" y="114" width="48" height="28" rx="6" fill="#191c21" stroke="#353c47"/>
+    <text x="558" y="133" text-anchor="middle" fill="#eceae4" font-size="12">Bush</text>
+
+    <rect x="588" y="114" width="38" height="28" rx="6" fill="#191c21" stroke="#353c47"/>
+    <text x="607" y="133" text-anchor="middle" fill="#eceae4" font-size="12">was</text>
+
+    <rect x="632" y="114" width="68" height="28" rx="6" fill="#241d15" stroke="#d9a45b" stroke-width="1.6"/>
+    <text x="666" y="133" text-anchor="middle" fill="#d9a45b" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">[MASK]</text>
+
+    <rect x="706" y="114" width="32" height="28" rx="6" fill="#191c21" stroke="#353c47"/>
+    <text x="722" y="133" text-anchor="middle" fill="#eceae4" font-size="12">in</text>
+
+    <rect x="744" y="114" width="44" height="28" rx="6" fill="#191c21" stroke="#353c47"/>
+    <text x="766" y="133" text-anchor="middle" fill="#eceae4" font-size="12">CT,</text>
+
+    <rect x="794" y="114" width="46" height="28" rx="6" fill="#191c21" stroke="#353c47"/>
+    <text x="817" y="133" text-anchor="middle" fill="#eceae4" font-size="12">1946</text>
+
+    <!-- Prediction readout -->
+    <rect x="506" y="156" width="292" height="24" rx="5" fill="#15171a" stroke="#5fb8a6" stroke-opacity="0.7"/>
+    <text x="652" y="172" text-anchor="middle" fill="#5fb8a6" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="600">Left ↔ Right predicts: [MASK] → "born"</text>
+
+    <text x="652" y="198" text-anchor="middle" fill="#a8abb2" font-size="11">Fuses future + past clues before deciding meaning.</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="440" y="233" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="11.5">3-Part Pie Crust (Pretraining + Self-Attention + [MASK]) · 开源预训练底座让所有实验室直接微调任务</text>
+</svg>

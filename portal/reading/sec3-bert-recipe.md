@@ -10,20 +10,20 @@ title: §3 · BERT's 3-Part Recipe
 === "中文 Reading Helper"
     **10 秒看懂：** 研究者 Omer Levy 把 BERT 的成功总结成 **“三件套配方”**（就像做派前先烤好的通用派皮）：**(1) 深度预训练** + **(2) Transformer 非顺序自注意力机制**（跨词直接连线主谓宾，像叠加语法树） + **(3) 双向完形填空 `[MASK]` 训练**（同时看左看右来猜词）。
 
-![Scramble to Self-Attention](../assets/diagrams/scramble-to-attention.svg)
+![BERT Treelike Attention and Masked LM](../assets/diagrams/sec3-bert-treelike-mask.svg)
 
 ---
 
 ## Key Points · 核心拆解
 
 1. **Non-Sequential "Treelike" Attention (`跳过废词的树状关联`)**
-   - Earlier networks (RNNs) read strictly word-by-word from left to right and forgot long-distance links.
-   - Jakob Uszkoreit's **Transformer** lets every word look directly at every other word in parallel — tying **`bites`** straight to its subject **`dog`** and object **`man`**, ignoring filler tokens.
+    - Earlier networks (RNNs) read strictly word-by-word from left to right and forgot long-distance links.
+    - Jakob Uszkoreit's **Transformer** lets every word look directly at every other word in parallel — tying **`bites`** straight to its subject **`dog`** and object **`man`**, ignoring filler tokens.
 2. **Bidirectional Mad-Libs (`[MASK]` 双向填空)**
-   - Previous generators (GPT-1) only looked **left-to-right**, missing clues that appear *after* a word.
-   - BERT hides random middle words — *"George Bush was **`[MASK]`** in Connecticut in 1946"* — forcing the model to fuse context from **both directions at once**.
+    - Previous generators (GPT-1) only looked **left-to-right**, missing clues that appear *after* a word.
+    - BERT hides random middle words — *"George Bush was **`[MASK]`** in Connecticut in 1946"* — forcing the model to fuse context from **both directions at once**.
 3. **Why "Pie Crust" Architecture Spread Fast (`开源共享与迁移学习`)**
-   - Google shared BERT's pretrained weights freely, so small labs no longer needed million-dollar compute to start — they just fine-tuned the pie crust!
+    - Google shared BERT's pretrained weights freely, so small labs no longer needed million-dollar compute to start — they just fine-tuned the pie crust!
 
 ---
 
@@ -32,7 +32,8 @@ title: §3 · BERT's 3-Part Recipe
 
 ??? question "Check Your Understanding · 自测一题"
     **Why does Masked Language Modeling (`[MASK]`) understand context better than predicting strictly left-to-right?**
-    - Because a word's meaning often depends on words **after** it (e.g., *"river **bank**"* vs. *"credit **bank**"* — you might only know which *"bank"* until reading later words!).
+
+    Because a word's meaning often depends on words **after** it (e.g., *"river **bank**"* vs. *"credit **bank**"* — you might only know which *"bank"* until reading later words!).
 
 !!! tip "Homework-Mimi-04 · Possible 1✓ / 1? Angles for §3"
     - **✓ Understand:** BERT fuses deep pretraining, treelike Transformer attention linking distant words, and two-way Mad-Libs `[MASK]` prediction into one reusable foundation.

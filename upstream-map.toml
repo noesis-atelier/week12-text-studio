@@ -8,7 +8,16 @@ p5 = { repo = "https://github.com/processing/p5.js", spdx = "LGPL-2.1" }
 ml5 = { repo = "https://github.com/ml5js/ml5-next-gen", spdx = "MIT" }
 zensical = { repo = "https://github.com/zensical/zensical", spdx = "MIT" }
 pandoc = { repo = "https://github.com/jgm/pandoc", spdx = "GPL-2.0-or-later" }
+typst = { repo = "https://github.com/typst/typst", spdx = "Apache-2.0" }
+genanki = { repo = "https://github.com/kerrickstaley/genanki", spdx = "MIT" }
+fsrs = { repo = "https://github.com/open-spaced-repetition/py-fsrs", spdx = "MIT" }
+d2 = { repo = "https://github.com/terrastruct/d2", spdx = "MPL-2.0" }
+obsidian_skills = { repo = "https://github.com/kepano/obsidian-skills", spdx = "MIT" }
 impeccable = { repo = "https://github.com/pbakaus/impeccable", spdx = "Apache-2.0" }
 hallmark = { repo = "https://github.com/Nutlope/hallmark", spdx = "MIT" }
 diagram_design = { repo = "https://github.com/cathrynlavery/diagram-design", spdx = "MIT" }
+taste_skill = { repo = "https://github.com/Leonxlnx/taste-skill", spdx = "MIT" }
+understand_anything = { repo = "https://github.com/Egonex-AI/Understand-Anything", spdx = "MIT" }
+deep_tutor = { repo = "https://github.com/HKUDS/DeepTutor", spdx = "Apache-2.0" }
+open_maic = { repo = "https://github.com/THU-MAIC/OpenMAIC", spdx = "MIT" }
 icm_media = { repo = "https://github.com/ITPNYU/ICM-2026-Media", spdx = "CC-BY-NC-SA-4.0" }

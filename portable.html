@@ -1832,6 +1832,265 @@ body.focus-mode .stat-strip {
     };
   }
 
+  const BPE_SPECIAL_SPLITS = {
+    strawberry: [3, 2, 5],
+    strawberries: [3, 2, 4, 3],
+    understanding: [5, 5, 3],
+    transformer: [5, 4, 2],
+    transformers: [5, 4, 3],
+    tokenization: [5, 2, 5],
+    tokenizer: [5, 2, 2],
+    attention: [2, 3, 4],
+    embeddings: [2, 3, 5],
+    embedding: [2, 3, 4],
+    hallucination: [4, 2, 2, 5],
+    intelligence: [2, 4, 6],
+    deconstruct: [2, 3, 6],
+  };
+
+  const BPE_PREFIXES = [
+    "under",
+    "super",
+    "inter",
+    "trans",
+    "over",
+    "anti",
+    "auto",
+    "post",
+    "pre",
+    "sub",
+    "dis",
+    "mis",
+    "non",
+    "de",
+    "re",
+    "un",
+    "im",
+    "in",
+  ];
+
+  const BPE_SUFFIXES = [
+    "ational",
+    "ization",
+    "ation",
+    "ition",
+    "ments",
+    "ment",
+    "ness",
+    "less",
+    "able",
+    "ible",
+    "ance",
+    "ence",
+    "ings",
+    "ing",
+    "ers",
+    "est",
+    "ies",
+    "ied",
+    "tion",
+    "sion",
+    "ity",
+    "ize",
+    "ise",
+    "ful",
+    "ous",
+    "er",
+    "ed",
+    "ly",
+    "al",
+  ];
+
+  const BPE_FIXED_IDS = {
+    str: 496,
+    aw: 675,
+    berry: 19772,
+    under: 5032,
+    stand: 2811,
+    ing: 278,
+    trans: 2909,
+    form: 689,
+    er: 263,
+    ers: 388,
+  };
+
+  function sliceByLengths(word, lengths) {
+    const parts = [];
+    let offset = 0;
+    for (let i = 0; i < lengths.length; i += 1) {
+      const len = lengths[i];
+      if (offset >= word.length) break;
+      parts.push(word.slice(offset, offset + len));
+      offset += len;
+    }
+    if (offset < word.length) {
+      parts.push(word.slice(offset));
+    }
+    return parts.filter(Boolean);
+  }
+
+  function splitWordBpe(word) {
+    if (!word) return [];
+    const lower = word.toLowerCase();
+    if (Object.hasOwn(BPE_SPECIAL_SPLITS, lower)) {
+      return sliceByLengths(word, BPE_SPECIAL_SPLITS[lower]);
+    }
+    if (word.length <= 4) {
+      return [word];
+    }
+
+    let remaining = word;
+    const prefixTokens = [];
+    const suffixTokens = [];
+
+    for (let i = 0; i < BPE_PREFIXES.length; i += 1) {
+      const p = BPE_PREFIXES[i];
+      if (remaining.length - p.length >= 3 && remaining.toLowerCase().startsWith(p)) {
+        prefixTokens.push(remaining.slice(0, p.length));
+        remaining = remaining.slice(p.length);
+        break;
+      }
+    }
+
+    for (let i = 0; i < BPE_SUFFIXES.length; i += 1) {
+      const s = BPE_SUFFIXES[i];
+      if (remaining.length - s.length >= 3 && remaining.toLowerCase().endsWith(s)) {
+        suffixTokens.unshift(remaining.slice(remaining.length - s.length));
+        remaining = remaining.slice(0, remaining.length - s.length);
+        break;
+      }
+    }
+
+    if (suffixTokens.length === 0 && remaining.length > 4 && remaining.toLowerCase().endsWith("s")) {
+      suffixTokens.unshift(remaining.slice(-1));
+      remaining = remaining.slice(0, -1);
+    }
+
+    const stemTokens = [];
+    if (remaining.length <= 5) {
+      if (remaining) stemTokens.push(remaining);
+    } else {
+      for (let idx = 0; idx < remaining.length; idx += 3) {
+        stemTokens.push(remaining.slice(idx, idx + 3));
+      }
+    }
+
+    return prefixTokens.concat(stemTokens, suffixTokens);
+  }
+
+  function deterministicTokenId(token) {
+    const key = String(token).toLowerCase();
+    if (Object.hasOwn(BPE_FIXED_IDS, key)) {
+      return BPE_FIXED_IDS[key];
+    }
+    let hash = 2166136261;
+    for (let i = 0; i < token.length; i += 1) {
+      hash ^= token.charCodeAt(i);
+      hash = Math.imul(hash, 16777619) >>> 0;
+    }
+    return 1000 + (hash % 49000);
+  }
+
+  function bpeToyTokenize(text) {
+    if (typeof text !== "string") {
+      return { tokens: [], ids: [], charCount: 0, tokenCount: 0 };
+    }
+    const charCount = text.length;
+    const trimmed = text.trim();
+    if (!trimmed) {
+      return { tokens: [], ids: [], charCount, tokenCount: 0 };
+    }
+
+    const chunks = trimmed.split(/\s+/);
+    const tokens = [];
+    for (let i = 0; i < chunks.length; i += 1) {
+      const chunk = chunks[i];
+      const match = /^([^A-Za-z0-9]*)([A-Za-z0-9']+)([^A-Za-z0-9]*)$/.exec(chunk);
+      if (!match) {
+        tokens.push(chunk);
+        continue;
+      }
+      const leadPunct = match[1];
+      const coreWord = match[2];
+      const trailPunct = match[3];
+      if (leadPunct) tokens.push(leadPunct);
+      const subwords = splitWordBpe(coreWord);
+      for (let j = 0; j < subwords.length; j += 1) {
+        tokens.push(subwords[j]);
+      }
+      if (trailPunct) tokens.push(trailPunct);
+    }
+
+    const ids = tokens.map(deterministicTokenId);
+    return {
+      tokens,
+      ids,
+      charCount,
+      tokenCount: tokens.length,
+    };
+  }
+
+  function computeSyntaxAttention(sentence) {
+    const base = computeToyAttention(typeof sentence === "string" ? sentence : "");
+    const tokens = base.tokens;
+    const verbIndex = tokens.findIndex((tok, idx) => roleForToken(tok, idx, tokens) === "verb");
+    const verbToken = verbIndex >= 0 ? tokens[verbIndex] : null;
+    const verbWeights = verbIndex >= 0 ? base.weights[verbIndex].slice() : [];
+
+    let subject = null;
+    let object = null;
+    const focusWeights = tokens.map((tok, idx) => {
+      const rawRole = roleForToken(tok, idx, tokens);
+      const role = rawRole === "agent" ? "subject" : rawRole === "patient" ? "object" : rawRole;
+      const weight = verbWeights[idx] || 0;
+      const entry = { token: tok, index: idx, role, weight };
+      if (role === "subject" && (!subject || weight > subject.weight)) {
+        subject = entry;
+      }
+      if (role === "object" && (!object || weight > object.weight)) {
+        object = entry;
+      }
+      return entry;
+    });
+
+    return {
+      tokens,
+      dk: base.dk,
+      weights: base.weights,
+      verbIndex,
+      verbToken,
+      verbWeights,
+      focusWeights,
+      subject,
+      object,
+      subjectWeight: subject ? subject.weight : 0,
+      objectWeight: object ? object.weight : 0,
+      agentOfBit: base.agentOfBit,
+      patientOfBit: base.patientOfBit,
+    };
+  }
+
+  function simulateCueScrub(scrubPercent) {
+    const num = Number(scrubPercent);
+    const clamped = Number.isFinite(num) ? Math.min(100, Math.max(0, num)) : 0;
+    const ratio = clamped / 100;
+    const bertScore = Math.round((77 - 24 * ratio) * 10) / 10;
+    const humanScore = 80;
+    const randomBaseline = 50;
+    const cueOnlyBaseline = Math.round((61 - 11 * ratio) * 10) / 10;
+    const cueIntactPercent = Math.round((100 - clamped) * 10) / 10;
+
+    return {
+      scrubPercent: Math.round(clamped * 10) / 10,
+      cueIntactPercent,
+      bertScore,
+      humanScore,
+      randomBaseline,
+      cueOnlyBaseline,
+      gapToHuman: Math.round((humanScore - bertScore) * 10) / 10,
+    };
+  }
+
   return {
     DEFAULT_PUNCT_REGEX,
     ORDER2_SEP,
@@ -1849,6 +2108,9 @@ body.focus-mode .stat-strip {
     walkMarkov: generateMarkov,
     scrambleWords,
     computeToyAttention,
+    bpeToyTokenize,
+    computeSyntaxAttention,
+    simulateCueScrub,
   };
 });
 

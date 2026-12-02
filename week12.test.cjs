@@ -24,6 +24,8 @@ test("build.cjs emits dist/ companion routes and standalone offline portable.htm
     "dist/studio.html",
     "dist/portable.html",
     "dist/downloads/week12-modern-llm-guide.epub",
+    "dist/downloads/week12-modern-llm-handout.pdf",
+    "dist/downloads/week12-modern-llm-cards.apkg",
     "dist/manifest.webmanifest",
     "dist/sw.js",
     "dist/.nojekyll",
@@ -41,8 +43,10 @@ test("Zensical SOTA portal builds cleanly into dist/ with bilingual tabs, LLM Fo
 
   const llmIndex = path.join(ROOT_DIR, "dist", "llm-foundations", "index.html");
   const sec1Index = path.join(ROOT_DIR, "dist", "reading", "sec1-glue-leap", "index.html");
+  const sotaStackIndex = path.join(ROOT_DIR, "dist", "tools", "sota-stack", "index.html");
   assert.equal(fs.existsSync(llmIndex), true, "Missing dist/llm-foundations/index.html");
   assert.equal(fs.existsSync(sec1Index), true, "Missing dist/reading/sec1-glue-leap/index.html");
+  assert.equal(fs.existsSync(sotaStackIndex), true, "Missing dist/tools/sota-stack/index.html");
 
   const epubPath = path.join(ROOT_DIR, "downloads", "week12-modern-llm-guide.epub");
   assert.equal(fs.existsSync(epubPath), true, "Missing Readest EPUB3 book");
@@ -95,16 +99,12 @@ test("Web App Manifest, dark SVGs, and CSS design tokens are valid", () => {
     assert.equal(fs.existsSync(path.join(ROOT_DIR, icon.src)), true, `Missing manifest icon ${icon.src}`);
   }
 
-  for (const svgName of [
-    "week12-big-idea.svg",
-    "week12-homework-flow.svg",
-    "reading-manifest-map.svg",
-    "scramble-to-attention.svg",
-    "clever-hans-vs-understanding.svg",
-    "p5-async-and-ml5-pipeline.svg",
-    "llm-foundation-pipeline.svg",
-    "encoder-vs-decoder.svg",
-  ]) {
+  const svgFiles = fs
+    .readdirSync(path.join(ROOT_DIR, "diagrams"))
+    .filter((f) => f.endsWith(".svg"))
+    .sort();
+  assert.equal(svgFiles.length, 14, `Expected 14 SVGs in diagrams/, found ${svgFiles.length}`);
+  for (const svgName of svgFiles) {
     const svg = fs.readFileSync(path.join(ROOT_DIR, "diagrams", svgName), "utf8");
     for (const lightHex of ["#f5f1e8", "#f2f0fa", "#e8f3ea", "#fbf2e9"]) {
       assert.equal(svg.includes(lightHex), false, `${svgName} contains light pastel ${lightHex}`);
@@ -142,7 +142,7 @@ test("homework.html and homework-app.js embed §1-§5 Reading Helper, sync, and 
   const hwHtml = fs.readFileSync(path.join(ROOT_DIR, "homework.html"), "utf8");
   const swText = fs.readFileSync(path.join(ROOT_DIR, "sw.js"), "utf8");
 
-  assert.ok(swText.includes("week12-text-studio-v4"), "sw.js must bump cache to v4");
+  assert.ok(swText.includes("week12-text-studio-v5"), "sw.js must bump cache to v5");
   assert.ok(
     swText.indexOf("fetch(event.request)") < swText.indexOf("caches.match(event.request)"),
     "sw.js must use network-first fetch before falling back to cache"
@@ -207,4 +207,62 @@ test("homework.html and homework-app.js embed §1-§5 Reading Helper, sync, and 
     blogUrl: "https://example.org/w12",
   });
   assert.equal(wiki, "Alex -- [Week 12 Reflection](https://example.org/w12)");
+});
+
+test("Tab 5 Modern LLM Lab helpers and studio.html structure are deterministic and dark-editorial", () => {
+  const straw = textCore.bpeToyTokenize("strawberry");
+  assert.deepEqual(straw.tokens, ["str", "aw", "berry"]);
+  assert.equal(straw.charCount, 10);
+  assert.equal(straw.tokenCount, 3);
+  assert.equal(straw.ids.length, 3);
+  assert.deepEqual(textCore.bpeToyTokenize("strawberry").ids, straw.ids);
+
+  assert.deepEqual(textCore.bpeToyTokenize("understanding").tokens, ["under", "stand", "ing"]);
+  assert.deepEqual(textCore.bpeToyTokenize("transformer").tokens, ["trans", "form", "er"]);
+  assert.deepEqual(textCore.bpeToyTokenize("transformers").tokens, ["trans", "form", "ers"]);
+
+  const multi = textCore.bpeToyTokenize("transformers understanding");
+  assert.deepEqual(multi.tokens, ["trans", "form", "ers", "under", "stand", "ing"]);
+  assert.equal(multi.tokenCount, 6);
+  assert.equal(multi.charCount, "transformers understanding".length);
+  assert.deepEqual(textCore.bpeToyTokenize(""), { tokens: [], ids: [], charCount: 0, tokenCount: 0 });
+
+  const manBitDog = textCore.computeSyntaxAttention("a man bit the dog");
+  const dogBitMan = textCore.computeSyntaxAttention("a dog bit the man");
+  assert.equal(manBitDog.verbToken, "bit");
+  assert.equal(manBitDog.subject.token, "man");
+  assert.equal(manBitDog.object.token, "dog");
+  assert.ok(manBitDog.subjectWeight > manBitDog.objectWeight);
+  assert.equal(dogBitMan.subject.token, "dog");
+  assert.equal(dogBitMan.object.token, "man");
+  assert.ok(dogBitMan.subjectWeight > dogBitMan.objectWeight);
+  const weightSum = manBitDog.verbWeights.reduce((acc, w) => acc + w, 0);
+  assert.ok(Math.abs(weightSum - 1) < 1e-6, "verb attention weights must be normalized");
+
+  const intact = textCore.simulateCueScrub(0);
+  const mid = textCore.simulateCueScrub(50);
+  const scrubbed = textCore.simulateCueScrub(100);
+  assert.equal(intact.bertScore, 77);
+  assert.equal(intact.humanScore, 80);
+  assert.equal(mid.bertScore, 65);
+  assert.equal(mid.humanScore, 80);
+  assert.equal(scrubbed.bertScore, 53);
+  assert.equal(scrubbed.humanScore, 80);
+  assert.equal(textCore.simulateCueScrub(-10).bertScore, 77);
+  assert.equal(textCore.simulateCueScrub(150).bertScore, 53);
+
+  const studioHtml = fs.readFileSync(path.join(ROOT_DIR, "studio.html"), "utf8");
+  assert.ok(studioHtml.includes('id="tab-btn-llm"'), "studio.html must include Tab 5 button");
+  assert.ok(studioHtml.includes('id="panel-llm"'), "studio.html must include Tab 5 panel");
+  assert.ok(studioHtml.includes("5. Modern LLM Lab"));
+  assert.ok(studioHtml.includes('id="bpe-input"'));
+  assert.ok(studioHtml.includes('id="cue-scrub-slider"'));
+  assert.ok(studioHtml.includes('href="./"'));
+  assert.ok(studioHtml.includes('href="./homework.html"'));
+  assert.ok(studioHtml.includes('href="./downloads/week12-modern-llm-guide.epub"'));
+  assert.equal(
+    /<(?:script|link)\b[^>]*(?:src|href)=["']https?:\/\//i.test(studioHtml),
+    false,
+    "studio.html must not load external HTTP/HTTPS scripts or stylesheets"
+  );
 });

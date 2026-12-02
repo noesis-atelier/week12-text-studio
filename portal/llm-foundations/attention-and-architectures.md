@@ -17,6 +17,7 @@ title: Self-Attention & Architectures
 ## 1. The Restaurant Analogy for `Q`, `K`, `V` (`通俗理解 Q/K/V`)
 
 Suppose a sentence says: *"The tired **`student`** opened her book and **`she`** smiled."*
+
 1. **Query (`Q` — Search Request):** The pronoun **`she`** asks: *"Who is a singular feminine person mentioned earlier?"*
 2. **Key (`K` — Index Tag):** **`book`** advertises *"object, readable"*; **`student`** advertises *"person, singular"*.
 3. **Score (`Q · Kᵀ / √d`):** **`she`** scores high similarity with **`student`** and low similarity with **`book`**.
@@ -40,7 +41,8 @@ With **Multi-Head Attention**, 32–128 attention heads run at once — one head
 
 ??? question "Check Your Understanding · 自测一题"
     **Why does ChatGPT / Claude / Gemini use a *Decoder* instead of an *Encoder* like BERT?**
-    - Decoders use a **causal mask** (blocking future tokens on the right), which matches real-time text generation word-by-word (`Left -> Right`) and reuses cached past `K/V` vectors cleanly at high speed!
+
+    Decoders use a **causal mask** (blocking future tokens on the right), which matches real-time text generation word-by-word (`Left -> Right`) and reuses cached past `K/V` vectors cleanly at high speed!
 
 !!! tip "Connection to Quanta §3 · 关联精读原文"
     When Anna Rogers or Jakob Uszkoreit describes BERT forming **"treelike patterns"** across sentences, that is literally **Self-Attention** connecting subjects, verbs, and objects directly without stepping word-by-word!

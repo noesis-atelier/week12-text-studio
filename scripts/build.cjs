@@ -83,11 +83,10 @@ function buildAll() {
   const portalDiagrams = path.join(ROOT_DIR, "portal", "assets", "diagrams");
   copyTree(path.join(ROOT_DIR, "diagrams"), portalDiagrams);
 
-  const epubSrc = path.join(ROOT_DIR, "downloads", "week12-modern-llm-guide.epub");
-  const portalEpub = path.join(ROOT_DIR, "portal", "downloads", "week12-modern-llm-guide.epub");
-  if (fs.existsSync(epubSrc)) {
-    fs.mkdirSync(path.dirname(portalEpub), { recursive: true });
-    fs.copyFileSync(epubSrc, portalEpub);
+  const downloadsDir = path.join(ROOT_DIR, "downloads");
+  const portalDownloads = path.join(ROOT_DIR, "portal", "downloads");
+  if (fs.existsSync(downloadsDir)) {
+    copyTree(downloadsDir, portalDownloads);
   }
 
   const portableHtml = buildPortableHtml();

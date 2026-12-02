@@ -37,6 +37,7 @@ ORDERED_CHAPTERS: tuple[str, ...] = (
     "homework/step2-worksheet-and-submit.md",
     "tools/index.md",
     "tools/glossary-and-facts.md",
+    "tools/sota-stack.md",
 )
 
 
@@ -78,9 +79,14 @@ def _transform_chapter(raw_md: str) -> str:
     text = re.sub(r"^\[[^\]]*Download Readest EPUB3[^\]]*\]\([^\)]+\)\{[^\}]*\}\s*\n?", "", text, flags=re.MULTILINE)
     text = re.sub(r"\{[^\}\n]*\.md-button[^\}\n]*\}", "", text)
 
-    # Point interactive standalone HTML links to the live HTTPS Pages studio.
+    # Point interactive standalone HTML and download links to the live HTTPS Pages studio.
     for tool in ("homework.html", "studio.html", "reader.html", "portable.html"):
         text = re.sub(rf"\((?:\.\./|\./)*{re.escape(tool)}\)", f"({BASE_PAGES_URL}{tool})", text)
+    text = re.sub(
+        r"\((?:\.\./|\./)*downloads/([^)\s]+)\)",
+        rf"({BASE_PAGES_URL}downloads/\1)",
+        text,
+    )
 
     # Point internal .md links to live Pages URLs cleanly so EPUB contains zero dead relative file links.
     text = re.sub(
@@ -172,7 +178,7 @@ def validate_epub(epub_path: Path) -> dict[str, int]:
                     all_text_chunks.append(raw.decode("utf-8", errors="ignore"))
 
     joined = "\n".join(all_text_chunks)
-    assert svg_count >= 6, f"Expected >= 6 embedded SVG diagrams in EPUB, got {svg_count}"
+    assert svg_count >= 12, f"Expected >= 12 embedded SVG diagrams in EPUB, got {svg_count}"
     assert xhtml_count >= 10, f"Expected >= 10 XHTML documents in EPUB, got {xhtml_count}"
     for required_term in ("中文", "Tokenization", "Self-Attention", "RLHF", "Clever Hans"):
         assert required_term in joined, f"EPUB missing expected bilingual/LLM term: {required_term}"

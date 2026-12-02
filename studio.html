@@ -28,9 +28,10 @@
     <div class="runtime-badges" aria-label="Offline library status">
       <span class="pill" id="p5-version-pill">p5@2.3.4: loading…</span>
       <span class="pill" id="ml5-version-pill">ml5@1.4.0: loading…</span>
-      <a class="pill" href="./">Reading Room</a>
+      <a class="pill" href="./">SOTA Portal</a>
+      <a class="pill" href="./homework.html">Homework Hub</a>
+      <a class="pill" href="./downloads/week12-modern-llm-guide.epub">EPUB3</a>
       <a class="pill" href="./portable.html">Portable HTML</a>
-      <a class="pill" href="https://github.com/noesis-atelier/week12-text-studio" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
     </div>
   </header>
 
@@ -71,6 +72,9 @@
       </button>
       <button type="button" role="tab" class="tab-btn" id="tab-btn-ml5" data-tab="ml5" aria-selected="false" aria-controls="panel-ml5">
         4. ml5.js 1.x &amp; Final Project
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tab-btn-llm" data-tab="llm" aria-selected="false" aria-controls="panel-llm">
+        5. Modern LLM Lab
       </button>
     </div>
 
@@ -255,11 +259,77 @@ classifier.classifyStart(video, gotResult);</pre>
       </div>
     </section>
 
+    <!-- TAB 5: MODERN LLM LAB -->
+    <section id="panel-llm" role="tabpanel" aria-labelledby="tab-btn-llm" hidden>
+      <div class="llm-grid">
+        <article class="panel" id="bpe-panel">
+          <span class="eyebrow">Tokenization &middot; Subword BPE</span>
+          <h2>Interactive BPE Subword Slicer</h2>
+          <p class="muted">
+            Modern LLMs split text into frequent subword chunks before mapping each piece to an integer token ID.
+            Try a preset or type any phrase to inspect how subword boundaries hide individual letters.
+          </p>
+          <div class="controls-row" role="group" aria-label="BPE preset words">
+            <button type="button" class="primary bpe-preset-btn" data-word="strawberry" aria-pressed="true">strawberry</button>
+            <button type="button" class="bpe-preset-btn" data-word="understanding" aria-pressed="false">understanding</button>
+            <button type="button" class="bpe-preset-btn" data-word="transformers" aria-pressed="false">transformers</button>
+          </div>
+          <label for="bpe-input" class="mono">Custom BPE Input</label>
+          <input id="bpe-input" type="text" value="strawberry" placeholder="Type any word or phrase...">
+          <div id="bpe-stats" class="mono muted llm-meta" aria-live="polite"></div>
+          <div id="bpe-pills" class="bpe-pills" aria-live="polite" aria-label="Subword tokens and IDs"></div>
+          <div id="bpe-letter-note" class="output-box llm-callout"></div>
+        </article>
+
+        <article class="panel" id="llm-attention-panel">
+          <span class="eyebrow">Transformers &middot; Q&middot;K Syntax</span>
+          <h2>Q&middot;K Word-Order Attention Switcher</h2>
+          <p class="muted">
+            Both sentences share the exact same word bag (<code>a, man, bit, the, dog</code>), yet Q&middot;K attention
+            tracks word order so the verb <code>bit</code> binds its subject (agent) separately from its object (patient).
+          </p>
+          <div class="controls-row" role="group" aria-label="Word-order minimal pair">
+            <button type="button" class="primary llm-order-btn" data-sentence="a man bit the dog" aria-pressed="true">a man bit the dog</button>
+            <button type="button" class="llm-order-btn" data-sentence="a dog bit the man" aria-pressed="false">a dog bit the man</button>
+          </div>
+          <div id="llm-attn-summary" class="output-box mono" aria-live="polite"></div>
+          <div id="llm-attn-bars" class="attn-bars" aria-live="polite" aria-label="Verb bit normalized attention bars"></div>
+        </article>
+      </div>
+
+      <article class="panel llm-scrubber-card" id="cue-scrubber-panel">
+        <div class="llm-scrubber-head">
+          <div>
+            <span class="eyebrow">Goodhart's Law &middot; Clever Hans</span>
+            <h2>Clever Hans <code>&ldquo;not&rdquo;</code> Cue Scrubber</h2>
+            <p class="muted">
+              Drag the scrubber from <code>0%</code> (dataset shortcut intact) to <code>100%</code> (adversarial cue removed)
+              to watch fine-tuned BERT collapse from <code>77%</code> to <code>53%</code> coin-flip while Human comprehension holds at <code>80%</code>.
+            </p>
+          </div>
+          <div class="scrubber-readout mono" id="cue-scrub-pct" aria-live="polite">0% scrubbed</div>
+        </div>
+        <div class="controls-row scrubber-controls">
+          <label class="mono scrubber-label" for="cue-scrub-slider">
+            Cue Scrubbing (%)
+            <input id="cue-scrub-slider" type="range" min="0" max="100" step="1" value="0">
+          </label>
+          <div class="controls-row" role="group" aria-label="Cue scrub presets">
+            <button type="button" class="cue-preset-btn primary" data-scrub="0">0% Intact</button>
+            <button type="button" class="cue-preset-btn" data-scrub="50">50% Partial</button>
+            <button type="button" class="cue-preset-btn" data-scrub="100">100% Scrubbed</button>
+          </div>
+        </div>
+        <div id="cue-scrub-bars" class="scrub-bars" aria-live="polite"></div>
+        <div id="cue-scrub-caption" class="output-box" aria-live="polite"></div>
+      </article>
+    </section>
+
     <div id="studio-status" class="status-banner" aria-live="polite">Studio initializing…</div>
 
     <footer>
       <span>week12-text-studio · Text &amp; Understanding · Bundled p5@2.3.4 + ml5@1.4.0</span>
-      <span><a href="./">Reading Room</a> · <a href="./portable.html">Portable HTML</a></span>
+      <span><a href="./">SOTA Portal</a> · <a href="./homework.html">Homework Hub</a> · <a href="./downloads/week12-modern-llm-guide.epub">EPUB3</a> · <a href="./portable.html">Portable HTML</a></span>
     </footer>
   </main>
 </body>

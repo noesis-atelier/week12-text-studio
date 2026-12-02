@@ -30,6 +30,7 @@ nav = [
   { "Readest EPUB3 & Tools" = [
     { "Readest EPUB3 & Interactive Apps" = "tools/index.md" },
     { "Bilingual Glossary & Fun Facts" = "tools/glossary-and-facts.md" },
+    { "SOTA Open-Source Stack & Upstreams" = "tools/sota-stack.md" },
   ] },
 ]
 

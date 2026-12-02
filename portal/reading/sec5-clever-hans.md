@@ -17,13 +17,13 @@ title: §5 · Clever Hans & Spurious Cues (77 → 53)
 ## Key Points · 核心拆解
 
 1. **Caught Red-Handed (`77 → 53` 暴露“投机取巧”)**
-   - BERT wasn't weighing moral arguments — it noticed crowdworkers subtly included words like `"not"` when writing true warrants!
-   - When diagnostic tests removed surface word cues, human scores stayed high (`~80`) while BERT collapsed (`53`).
+    - BERT wasn't weighing moral arguments — it noticed crowdworkers subtly included words like `"not"` when writing true warrants!
+    - When diagnostic tests removed surface word cues, human scores stayed high (`~80`) while BERT collapsed (`53`).
 2. **Diagnostic Suites: HANS & Adversarial Filtering (`对抗性体检工具`)**
-   - **HANS** (*Heuristic Analysis for NLI Systems*, Tal Linzen): tricks models using exact word overlap (*"The doctor was paid by the actor → Did the actor pay the doctor?"*).
-   - **Adversarial Filtering** (Yejin Choi): algorithms intentionally scrub statistical giveaways from datasets, proving fine-tuned models excel at **narrow task distributions**, not open-world reading (**SuperGLUE** was created as a harder follow-up).
+    - **HANS** (*Heuristic Analysis for NLI Systems*, Tal Linzen): tricks models using exact word overlap (*"The doctor was paid by the actor → Did the actor pay the doctor?"*).
+    - **Adversarial Filtering** (Yejin Choi): algorithms intentionally scrub statistical giveaways from datasets, proving fine-tuned models excel at **narrow task distributions**, not open-world reading (**SuperGLUE** was created as a harder follow-up).
 3. **Final Homework Bridge (`回答作业核心哲学题`)**
-   - **What does it mean to understand something?** True understanding holds up under adversarial edits, tracks *who did what to whom*, and connects symbols to real-world consequences — unlike a Clever Hans shortcut!
+    - **What does it mean to understand something?** True understanding holds up under adversarial edits, tracks *who did what to whom*, and connects symbols to real-world consequences — unlike a Clever Hans shortcut!
 
 ---
 
@@ -33,7 +33,8 @@ title: §5 · Clever Hans & Spurious Cues (77 → 53)
 
 ??? question "Check Your Understanding · 自测一题"
     **What did BERT's drop from `77` to `53` prove scientifically?**
-    - Even high-performing deep networks will latch onto the **easiest statistical correlation** (`"not"`) that solves a training dataset — unless researchers actively design adversarial diagnostics to block shortcuts.
+
+    Even high-performing deep networks will latch onto the **easiest statistical correlation** (`"not"`) that solves a training dataset — unless researchers actively design adversarial diagnostics to block shortcuts.
 
 !!! tip "Homework-Mimi-04 · Possible 1✓ / 1? Angles for §5"
     - **✓ Understand:** Scrubbing accidental cue words like `"not"` dropped BERT from `77` to `53` (coin-flip chance), proving neural nets exploit surface shortcuts whenever datasets leak cues.

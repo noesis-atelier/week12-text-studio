@@ -10,7 +10,7 @@ title: Training, Scaling & Hallucinations
 === "中文 Reading Helper"
     **现代大模型的成长三部曲：** ① **预训练（Pretraining）** 读完海量书网语料掌握世界知识；② **监督微调（SFT）+ 人类偏好对齐（RLHF）** 把续写模型调教成听懂指令的助手；③ **推理时思考（Chain-of-Thought）** 让模型先打草稿再回答。但 **幻觉（Hallucination）与“聪明汉斯”投机取巧依然存在**，因为底层目标始终是“语言上像真的”，而不是天然校验物理事实。
 
-![Modern LLM Pipeline](../assets/diagrams/llm-foundation-pipeline.svg)
+![LLM 3-Phase Training and Hallucination Grounding Shield](../assets/diagrams/llm-training-alignment.svg)
 
 ---
 
@@ -43,7 +43,8 @@ title: Training, Scaling & Hallucinations
 
 ??? question "Check Your Understanding · 自测一题"
     **How does connecting an LLM to tools (like web search or running tests) reduce hallucinations compared to pure next-token prediction?**
-    - Pure generation only samples likely-sounding continuations from frozen weights, whereas tool-grounded verification forces answers to check **live external files, compilers, or citations** before speaking!
+
+    Pure generation only samples likely-sounding continuations from frozen weights, whereas tool-grounded verification forces answers to check **live external files, compilers, or citations** before speaking!
 
 !!! tip "Your Week 12 Philosophical Essay Answer · 作业终极思考"
     In **Homework-Mimi-04**, contrast **fluency** (*producing natural-sounding tokens via Markov/Transformers*) against **grounded understanding** (*resisting cue scrubbing, tracking causal relationships, and verifying truth against reality*).

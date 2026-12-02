@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 240" role="img" aria-label="Three-phase LLM training pipeline from Pretraining to SFT to RLHF and Reasoning plus Hallucination and Clever Hans Grounding Shield">
+  <defs>
+    <marker id="arrow-muted" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1 1 L 7 4 L 1 7 z" fill="#787d87"/>
+    </marker>
+    <marker id="arrow-amber" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1 1 L 7 4 L 1 7 z" fill="#d9a45b"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas ground -->
+  <rect x="0" y="0" width="880" height="240" rx="10" fill="#111214" stroke="#262b33" stroke-width="1.5"/>
+
+  <!-- Eyebrow -->
+  <text x="24" y="27" fill="#a8abb2" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="0.6">STAGE 4 &amp; 5 · 3-PHASE LLM TRAINING &amp; GROUNDING SHIELD · 大模型训练三阶段与真实性护盾</text>
+
+  <!-- Phase 1: Pretraining -->
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <rect x="24" y="42" width="174" height="154" rx="8" fill="#171f29" stroke="#7aa7d9" stroke-width="1.5"/>
+    <text x="111" y="65" text-anchor="middle" fill="#7aa7d9" font-size="13" font-weight="700">1. Pretraining</text>
+    <text x="111" y="81" text-anchor="middle" fill="#a8abb2" font-size="10.5">海量无标注预训练</text>
+
+    <rect x="34" y="92" width="154" height="24" rx="4" fill="#15171a" stroke="#353c47"/>
+    <text x="111" y="108" text-anchor="middle" fill="#eceae4" font-family="ui-monospace, Menlo, monospace" font-size="10.5">10¹³ Tokens · Next Word</text>
+
+    <text x="111" y="138" text-anchor="middle" fill="#eceae4" font-size="11.5">Learns world knowledge</text>
+    <text x="111" y="155" text-anchor="middle" fill="#eceae4" font-size="11.5">&amp; grammar rules</text>
+    <text x="111" y="180" text-anchor="middle" fill="#7aa7d9" font-size="10.5">Smart, raw completer</text>
+  </g>
+
+  <path d="M 202 119 L 216 119" stroke="#787d87" stroke-width="1.8" marker-end="url(#arrow-muted)"/>
+
+  <!-- Phase 2: SFT -->
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <rect x="220" y="42" width="174" height="154" rx="8" fill="#15171a" stroke="#5fb8a6" stroke-width="1.5"/>
+    <text x="307" y="65" text-anchor="middle" fill="#5fb8a6" font-size="13" font-weight="700">2. SFT</text>
+    <text x="307" y="81" text-anchor="middle" fill="#a8abb2" font-size="10.5">监督微调 · 指令对话</text>
+
+    <rect x="234" y="92" width="146" height="24" rx="4" fill="#191c21" stroke="#353c47"/>
+    <text x="307" y="108" text-anchor="middle" fill="#eceae4" font-family="ui-monospace, Menlo, monospace" font-size="11">10⁵ Curated Q&amp;A</text>
+
+    <text x="307" y="138" text-anchor="middle" fill="#eceae4" font-size="11.5">Imitates helpful</text>
+    <text x="307" y="155" text-anchor="middle" fill="#eceae4" font-size="11.5">assistant structure</text>
+    <text x="307" y="180" text-anchor="middle" fill="#5fb8a6" font-size="10.5">Follows Q&amp;A prompts</text>
+  </g>
+
+  <path d="M 398 119 L 412 119" stroke="#787d87" stroke-width="1.8" marker-end="url(#arrow-muted)"/>
+
+  <!-- Phase 3: RLHF / Reasoning -->
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <rect x="416" y="42" width="180" height="154" rx="8" fill="#162420" stroke="#5fb8a6" stroke-width="1.6"/>
+    <text x="506" y="65" text-anchor="middle" fill="#5fb8a6" font-size="13" font-weight="700">3. RLHF &amp; Reasoning</text>
+    <text x="506" y="81" text-anchor="middle" fill="#a8abb2" font-size="10.5">偏好对齐与思考链</text>
+
+    <rect x="430" y="92" width="152" height="24" rx="4" fill="#15171a" stroke="#5fb8a6" stroke-opacity="0.7"/>
+    <text x="506" y="108" text-anchor="middle" fill="#5fb8a6" font-family="ui-monospace, Menlo, monospace" font-size="11">Prefs + Step-by-Step</text>
+
+    <text x="506" y="138" text-anchor="middle" fill="#eceae4" font-size="11.5">Refines clarity, safety,</text>
+    <text x="506" y="155" text-anchor="middle" fill="#eceae4" font-size="11.5">&amp; scratchpad logic</text>
+    <text x="506" y="180" text-anchor="middle" fill="#5fb8a6" font-size="10.5">Aligned reasoning</text>
+  </g>
+
+  <path d="M 600 119 L 614 119" stroke="#d9a45b" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+
+  <!-- Grounding Shield Panel -->
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <rect x="618" y="42" width="238" height="154" rx="8" fill="#241d15" stroke="#d9a45b" stroke-width="1.6"/>
+
+    <!-- Minimal Shield Icon + Title -->
+    <path d="M 642 54 L 653 58 L 653 67 C 653 74 648 79 642 82 C 636 79 631 74 631 67 L 631 58 Z" fill="#191c21" stroke="#d9a45b" stroke-width="1.5"/>
+    <path d="M 638 68 L 641 71 L 647 64" fill="none" stroke="#5fb8a6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="662" y="66" fill="#d9a45b" font-size="12.5" font-weight="700">Grounding Shield</text>
+    <text x="662" y="81" fill="#a8abb2" font-size="10.5">防幻觉与反“聪明汉斯”护盾</text>
+
+    <rect x="632" y="92" width="210" height="44" rx="5" fill="#191c21" stroke="#353c47"/>
+    <text x="737" y="110" text-anchor="middle" fill="#d9a45b" font-size="11.5" font-weight="600">⚠ Fluency ≠ Truth</text>
+    <text x="737" y="127" text-anchor="middle" fill="#a8abb2" font-size="10.5">Hallucination &amp; sycophancy risk</text>
+
+    <rect x="632" y="144" width="210" height="40" rx="5" fill="#162420" stroke="#5fb8a6" stroke-opacity="0.8"/>
+    <text x="737" y="161" text-anchor="middle" fill="#5fb8a6" font-size="11.5" font-weight="600">✓ Verify: Search · Files · Tests</text>
+    <text x="737" y="176" text-anchor="middle" fill="#eceae4" font-size="10">用检索与代码运行校验外部事实</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="440" y="222" text-anchor="middle" fill="#a8abb2" font-family="system-ui, sans-serif" font-size="11.5">Chinchilla scaling cuts loss smoothly, yet external tool grounding separates fluency from truth.</text>
+</svg>

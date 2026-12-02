@@ -1,4 +1,4 @@
-const CACHE_NAME = "week12-text-studio-v4";
+const CACHE_NAME = "week12-text-studio-v5";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -8,6 +8,8 @@ const PRECACHE_URLS = [
   "./studio.html",
   "./portable.html",
   "./downloads/week12-modern-llm-guide.epub",
+  "./downloads/week12-modern-llm-handout.pdf",
+  "./downloads/week12-modern-llm-cards.apkg",
   "./reader.css",
   "./reader-app.js",
   "./studio.css",
@@ -26,6 +28,12 @@ const PRECACHE_URLS = [
   "./diagrams/p5-async-and-ml5-pipeline.svg",
   "./diagrams/llm-foundation-pipeline.svg",
   "./diagrams/encoder-vs-decoder.svg",
+  "./diagrams/sec1-glue-leap-chart.svg",
+  "./diagrams/sec2-word-order-syntax.svg",
+  "./diagrams/sec3-bert-treelike-mask.svg",
+  "./diagrams/sec4-recipe-vs-science.svg",
+  "./diagrams/llm-tokenization-geometry.svg",
+  "./diagrams/llm-training-alignment.svg",
   "./corpora/turkey.txt",
   "./corpora/america.txt",
   "./corpora/virgeon.txt",

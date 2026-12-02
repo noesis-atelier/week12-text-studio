@@ -16,6 +16,9 @@
     customText: FALLBACK_CORPORA.turkey,
     userEdited: false,
     attentionSentence: "a man bit the dog",
+    llmAttentionSentence: "a man bit the dog",
+    bpeText: "strawberry",
+    cueScrubPercent: 0,
     wordCloudSketch: null,
     markovSketch: null,
   };
@@ -160,6 +163,191 @@
         ? "<strong>Cue Scrubbed (Adversarial Test):</strong> BERT accuracy drops from <code>77%</code> to <code>53%</code> (near 50% random guessing), while human readers remain at <code>80%</code>."
         : "<strong>With Spurious Cue ('not'):</strong> Relying solely on the presence of <code>'not'</code> yields <code>61%</code> accuracy; fine-tuned BERT reaches <code>77%</code> via Clever Hans dataset shortcuts.";
     }
+  }
+
+  function renderBpePanel() {
+    const c = core();
+    const res = c.bpeToyTokenize(state.bpeText);
+    const statsEl = document.getElementById("bpe-stats");
+    if (statsEl) {
+      statsEl.textContent = `${res.charCount} characters -> ${res.tokenCount} subword tokens`;
+    }
+
+    const pillsEl = document.getElementById("bpe-pills");
+    if (pillsEl) {
+      pillsEl.innerHTML = "";
+      if (res.tokens.length === 0) {
+        const empty = document.createElement("span");
+        empty.className = "muted mono";
+        empty.textContent = "(enter text above to tokenize)";
+        pillsEl.appendChild(empty);
+      } else {
+        for (let i = 0; i < res.tokens.length; i += 1) {
+          const pill = document.createElement("span");
+          pill.className = `bpe-pill tone-${i % 3}`;
+          const tokSpan = document.createElement("span");
+          tokSpan.className = "bpe-pill-text";
+          tokSpan.textContent = res.tokens[i];
+          const idSpan = document.createElement("span");
+          idSpan.className = "bpe-pill-id";
+          idSpan.textContent = `#${res.ids[i]}`;
+          pill.appendChild(tokSpan);
+          pill.appendChild(idSpan);
+          pillsEl.appendChild(pill);
+        }
+      }
+    }
+
+    const noteEl = document.getElementById("bpe-letter-note");
+    if (noteEl) {
+      const lower = state.bpeText.trim().toLowerCase();
+      if (lower === "strawberry") {
+        const rCount = (lower.match(/r/g) || []).length;
+        noteEl.textContent = `Why letter-counting is hard: the model never sees 10 separate letters—it only sees 3 atomic IDs [${res.ids.join(", ")}] for ["str", "aw", "berry"], hiding the ${rCount} "r" characters inside opaque chunks.`;
+      } else if (res.tokens.length > 0) {
+        noteEl.textContent = `Why letter-counting is hard: "${state.bpeText.trim()}" enters the Transformer as ${res.tokenCount} integer token IDs [${res.ids.join(", ")}], not ${res.charCount} character positions, so character-level spelling must be inferred indirectly.`;
+      } else {
+        noteEl.textContent = "Why letter-counting is hard: LLMs read subword token IDs rather than raw character arrays.";
+      }
+    }
+
+    document.querySelectorAll(".bpe-preset-btn").forEach((btn) => {
+      const active = btn.dataset.word === state.bpeText.trim().toLowerCase();
+      btn.classList.toggle("primary", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
+  function renderLlmSyntaxAttention() {
+    const c = core();
+    const res = c.computeSyntaxAttention(state.llmAttentionSentence);
+    const summaryEl = document.getElementById("llm-attn-summary");
+    if (summaryEl) {
+      const subj = res.subject ? `${res.subject.token} (${(res.subject.weight * 100).toFixed(1)}%)` : "none";
+      const obj = res.object ? `${res.object.token} (${(res.object.weight * 100).toFixed(1)}%)` : "none";
+      summaryEl.textContent = `Query "${res.verbToken || "bit"}" -> subject=${subj} | object=${obj}`;
+    }
+
+    const barsEl = document.getElementById("llm-attn-bars");
+    if (barsEl) {
+      barsEl.innerHTML = "";
+      for (let i = 0; i < res.focusWeights.length; i += 1) {
+        const item = res.focusWeights[i];
+        const pct = Math.round(item.weight * 1000) / 10;
+        const row = document.createElement("div");
+        row.className = "bar-row";
+
+        const label = document.createElement("div");
+        label.className = "bar-label";
+        const tokSpan = document.createElement("span");
+        tokSpan.textContent = item.token;
+        const roleTag = document.createElement("span");
+        roleTag.className = `role-tag role-${item.role}`;
+        roleTag.textContent = item.role;
+        label.appendChild(tokSpan);
+        label.appendChild(roleTag);
+
+        const track = document.createElement("div");
+        track.className = "bar-track";
+        const fill = document.createElement("div");
+        const fillClass =
+          item.role === "subject"
+            ? "fill-accent"
+            : item.role === "object"
+              ? "fill-blue"
+              : item.role === "verb"
+                ? "fill-amber"
+                : "fill-muted";
+        fill.className = `bar-fill ${fillClass}`;
+        fill.style.width = `${Math.max(2, pct)}%`;
+        track.appendChild(fill);
+
+        const val = document.createElement("div");
+        val.className = "bar-val";
+        val.textContent = `${pct.toFixed(1)}%`;
+
+        row.appendChild(label);
+        row.appendChild(track);
+        row.appendChild(val);
+        barsEl.appendChild(row);
+      }
+    }
+
+    document.querySelectorAll(".llm-order-btn").forEach((btn) => {
+      const active = btn.dataset.sentence === state.llmAttentionSentence;
+      btn.classList.toggle("primary", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
+  function renderCueScrubber() {
+    const c = core();
+    const res = c.simulateCueScrub(state.cueScrubPercent);
+    const pctEl = document.getElementById("cue-scrub-pct");
+    if (pctEl) {
+      pctEl.textContent = `${res.scrubPercent}% scrubbed`;
+    }
+
+    const barsEl = document.getElementById("cue-scrub-bars");
+    if (barsEl) {
+      barsEl.innerHTML = "";
+      const rows = [
+        { label: "Human", role: "stable", score: res.humanScore, fillClass: "fill-accent" },
+        {
+          label: "BERT",
+          role: res.scrubPercent >= 75 ? "shortcut lost" : "cue-assisted",
+          score: res.bertScore,
+          fillClass: res.scrubPercent >= 75 ? "fill-danger" : "fill-amber",
+        },
+        { label: "Coin Flip", role: "50% floor", score: res.randomBaseline, fillClass: "fill-muted" },
+      ];
+      for (let i = 0; i < rows.length; i += 1) {
+        const item = rows[i];
+        const row = document.createElement("div");
+        row.className = "bar-row";
+
+        const label = document.createElement("div");
+        label.className = "bar-label";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = item.label;
+        const tag = document.createElement("span");
+        tag.className = "role-tag";
+        tag.textContent = item.role;
+        label.appendChild(nameSpan);
+        label.appendChild(tag);
+
+        const track = document.createElement("div");
+        track.className = "bar-track";
+        const fill = document.createElement("div");
+        fill.className = `bar-fill ${item.fillClass}`;
+        fill.style.width = `${item.score}%`;
+        track.appendChild(fill);
+
+        const val = document.createElement("div");
+        val.className = "bar-val";
+        val.textContent = `${item.score}%`;
+
+        row.appendChild(label);
+        row.appendChild(track);
+        row.appendChild(val);
+        barsEl.appendChild(row);
+      }
+    }
+
+    const captionEl = document.getElementById("cue-scrub-caption");
+    if (captionEl) {
+      captionEl.textContent =
+        res.scrubPercent === 0
+          ? `0% scrubbed ("not" cue intact): BERT scores 77% (Human 80%)—appearing nearly human-level on the leaderboard.`
+          : res.scrubPercent === 100
+            ? `100% scrubbed (adversarial test): BERT collapses to ${res.bertScore}% (near 50% coin-flip) while Human stays at ${res.humanScore}%.`
+            : `${res.scrubPercent}% scrubbed: BERT drops to ${res.bertScore}% (gap to Human: ${res.gapToHuman} pts) as spurious "not" shortcuts vanish.`;
+    }
+
+    document.querySelectorAll(".cue-preset-btn").forEach((btn) => {
+      const active = Number(btn.dataset.scrub) === res.scrubPercent;
+      btn.classList.toggle("primary", active);
+    });
   }
 
   function initP5Canvases() {
@@ -365,6 +553,9 @@
     renderTokenizePanel();
     renderMarkovPanel();
     renderAttentionPanel();
+    renderBpePanel();
+    renderLlmSyntaxAttention();
+    renderCueScrubber();
     fetchCorpora();
 
     document.getElementById("corpus-select")?.addEventListener("change", (ev) => {
@@ -404,6 +595,45 @@
     });
 
     document.getElementById("clever-hans-toggle")?.addEventListener("change", renderAttentionPanel);
+
+    const bpeInput = document.getElementById("bpe-input");
+    if (bpeInput) {
+      bpeInput.addEventListener("input", () => {
+        state.bpeText = bpeInput.value;
+        renderBpePanel();
+      });
+    }
+    document.querySelectorAll(".bpe-preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.bpeText = btn.dataset.word || "";
+        if (bpeInput) bpeInput.value = state.bpeText;
+        renderBpePanel();
+      });
+    });
+
+    document.querySelectorAll(".llm-order-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.llmAttentionSentence = btn.dataset.sentence || "a man bit the dog";
+        renderLlmSyntaxAttention();
+      });
+    });
+
+    const scrubSlider = document.getElementById("cue-scrub-slider");
+    if (scrubSlider) {
+      scrubSlider.addEventListener("input", () => {
+        state.cueScrubPercent = Number(scrubSlider.value);
+        renderCueScrubber();
+      });
+    }
+    document.querySelectorAll(".cue-preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = Number(btn.dataset.scrub || 0);
+        state.cueScrubPercent = val;
+        if (scrubSlider) scrubSlider.value = String(val);
+        renderCueScrubber();
+      });
+    });
+
     document.getElementById("save-notes-btn")?.addEventListener("click", saveNotes);
     document.getElementById("save-fp-btn")?.addEventListener("click", saveNotes);
 

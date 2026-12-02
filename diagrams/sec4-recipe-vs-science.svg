@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 240" role="img" aria-label="Pie-baking leaderboard tuning RoBERTa and ALBERT versus scientific shortcut check and Goodhart's Law">
+  <defs>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1 1 L 7 4 L 1 7 z" fill="#7aa7d9"/>
+    </marker>
+    <marker id="arrow-amber" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1 1 L 7 4 L 1 7 z" fill="#d9a45b"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas ground -->
+  <rect x="0" y="0" width="880" height="240" rx="10" fill="#111214" stroke="#262b33" stroke-width="1.5"/>
+
+  <!-- Eyebrow -->
+  <text x="24" y="27" fill="#a8abb2" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="0.6">§4 · RECIPE VS. SCIENCE · 烤派刷榜调优 VS. 科学排错检验与古德哈特定律</text>
+
+  <!-- Left Panel: Pie-Baking Leaderboard Tuning -->
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <rect x="24" y="42" width="406" height="148" rx="8" fill="#15171a" stroke="#7aa7d9" stroke-width="1.5"/>
+    <text x="42" y="66" fill="#7aa7d9" font-size="13.5" font-weight="700">Pie-Baking Tuning · 刷榜配方调优</text>
+
+    <!-- Recipe ingredient chips -->
+    <rect x="42" y="80" width="114" height="26" rx="5" fill="#191c21" stroke="#353c47"/>
+    <text x="99" y="97" text-anchor="middle" fill="#eceae4" font-size="11.5">More Web Data</text>
+
+    <rect x="166" y="80" width="118" height="26" rx="5" fill="#191c21" stroke="#353c47"/>
+    <text x="225" y="97" text-anchor="middle" fill="#eceae4" font-size="11.5">Bigger Batches</text>
+
+    <rect x="294" y="80" width="118" height="26" rx="5" fill="#191c21" stroke="#353c47"/>
+    <text x="353" y="97" text-anchor="middle" fill="#eceae4" font-size="11.5">Train Longer</text>
+
+    <!-- Leaderboard climb -->
+    <rect x="42" y="120" width="94" height="32" rx="6" fill="#171f29" stroke="#7aa7d9" stroke-opacity="0.7"/>
+    <text x="89" y="140" text-anchor="middle" fill="#eceae4" font-size="12" font-weight="600">BERT</text>
+    <path d="M 140 136 L 164 136" stroke="#7aa7d9" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+    <rect x="170" y="120" width="102" height="32" rx="6" fill="#171f29" stroke="#7aa7d9"/>
+    <text x="221" y="140" text-anchor="middle" fill="#7aa7d9" font-size="12" font-weight="700">RoBERTa</text>
+    <path d="M 276 136 L 300 136" stroke="#7aa7d9" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+    <rect x="306" y="120" width="106" height="32" rx="6" fill="#171f29" stroke="#7aa7d9"/>
+    <text x="359" y="140" text-anchor="middle" fill="#7aa7d9" font-size="12" font-weight="700">ALBERT +0.5</text>
+
+    <text x="227" y="176" text-anchor="middle" fill="#a8abb2" font-size="11.5">Better engineering ("flakier crust"), not scientific proof.</text>
+  </g>
+
+  <!-- Right Panel: Scientific Shortcut Check -->
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <rect x="450" y="42" width="406" height="148" rx="8" fill="#162420" stroke="#5fb8a6" stroke-width="1.5"/>
+    <text x="468" y="66" fill="#5fb8a6" font-size="13.5" font-weight="700">Scientific Check · 科学“排错”检验</text>
+
+    <!-- Original vs Reworded test -->
+    <rect x="468" y="84" width="144" height="68" rx="6" fill="#15171a" stroke="#5fb8a6" stroke-width="1.2"/>
+    <text x="540" y="106" text-anchor="middle" fill="#eceae4" font-size="12" font-weight="600">Standard Exam</text>
+    <text x="540" y="124" text-anchor="middle" fill="#5fb8a6" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">High Score ✓</text>
+    <text x="540" y="142" text-anchor="middle" fill="#a8abb2" font-size="10.5">原题分布与表面线索</text>
+
+    <path d="M 618 118 L 678 118" stroke="#d9a45b" stroke-width="2" marker-end="url(#arrow-amber)"/>
+    <text x="648" y="109" text-anchor="middle" fill="#d9a45b" font-size="10" font-weight="600">Scrub Cues</text>
+
+    <rect x="684" y="84" width="154" height="68" rx="6" fill="#241d15" stroke="#d9a45b" stroke-width="1.3"/>
+    <text x="761" y="106" text-anchor="middle" fill="#eceae4" font-size="12" font-weight="600">Reworded Test</text>
+    <text x="761" y="124" text-anchor="middle" fill="#d9a45b" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">Score Drops !</text>
+    <text x="761" y="142" text-anchor="middle" fill="#a8abb2" font-size="10.5">改写题干暴露投机捷径</text>
+
+    <text x="653" y="176" text-anchor="middle" fill="#a8abb2" font-size="11.5">Ask: Right for the right reasons? · 得分原因是否可靠？</text>
+  </g>
+
+  <!-- Bottom Banner: Goodhart's Law -->
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <rect x="24" y="198" width="832" height="28" rx="6" fill="#241d15" stroke="#d9a45b" stroke-width="1.3"/>
+    <text x="440" y="216" text-anchor="middle" fill="#d9a45b" font-size="11.5" font-weight="600">Goodhart's Law · 古德哈特定律: "When a measure becomes a target, it ceases to be a good measure." (e.g. GSM-Symbolic)</text>
+  </g>
+</svg>

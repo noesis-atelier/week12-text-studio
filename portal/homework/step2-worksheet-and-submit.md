@@ -8,12 +8,14 @@ title: Step 2, 4 & 5 · Doc, Project Seeds & Wiki Submit
 
 === "English"
     Once you have read the guided sections and watched the `ml5.js` video, three quick actions finish **100%** of `Homework-Mimi-04`:
+
     - **Step 2:** Paste your unique **`1✓`** + **`1?`** highlights in the shared Google Doc + write your reflection on *what understanding means*.
     - **Step 4:** Complete your worksheet copy and jot down early **Final Project source materials**.
     - **Step 5:** Publish your post link under `"Homework Links"` on the class Wiki.
 
 === "中文 Reading Helper"
     学完精读内容和视频后，只需完成最后三件收尾小事即可 100% 交差：
+
     - **第 2 步：** 在共享 Google 文档划出 **1 处懂了（✓）** 和 **1 处疑问（?）**（别与同学撞车），再写一段“什么是真正理解”。
     - **第 4 步：** 做完 String 工作表，列好你的期末项目灵感清单（问题、代码、图像、声音、颜色、文本）。
     - **第 5 步：** 用 **[Exporter](../homework.html)** 生成博客正文与 `名字 -- [标题](链接)`，粘贴提交到课程 Wiki！

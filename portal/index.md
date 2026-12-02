@@ -9,8 +9,10 @@ title: Start Here · Week 12 Studio
 ![Week 12 at a Glance](./assets/diagrams/week12-big-idea.svg)
 
 [Begin §1 Guided Reading →](reading/sec1-glue-leap.md){ .md-button .md-button--primary }
-[Modern LLM Foundations →](llm-foundations/index.md){ .md-button }
+[Open Tab 5 · Modern LLM Lab →](studio.html){ .md-button }
 [Download Readest EPUB3 Book](./downloads/week12-modern-llm-guide.epub){ .md-button }
+[Download Typst Print/iPad PDF](./downloads/week12-modern-llm-handout.pdf){ .md-button }
+[Download Anki FSRS-6 Deck](./downloads/week12-modern-llm-cards.apkg){ .md-button }
 [Open 5-Step Draft Exporter](./homework.html){ .md-button }
 
 ---
@@ -18,18 +20,20 @@ title: Start Here · Week 12 Studio
 === "English"
     - **Core Class Question:** Can computers take words apart, put them back together, and actually *understand* what sentences mean — or are they playing clever statistical tricks?
     - **4-Part Study Flow (~35 min):**
-      1. **Guided Reading (`§1–§5`):** Read the *Quanta Magazine* story alongside clear visuals & bilingual notes.
-      2. **Modern LLM Foundations:** Connect BERT (2018) directly to GPT, Claude, and Gemini today (BPE tokens, Embeddings, Self-Attention, RLHF, Hallucinations).
-      3. **5-Step Homework:** Formulate your Scramble theory, post `1✓ / 1?` in the NYU Google Doc, watch the `ml5.js` video, and collect Final Project seeds.
-      4. **Interactive Sandbox / Offline Book:** Play with live Scramble vs. Markov chains in the studio or read offline in **Readest**.
+
+        1. **Guided Reading (`§1–§5`):** Read the *Quanta Magazine* story alongside clear visuals & bilingual notes.
+        2. **Modern LLM Foundations:** Connect BERT (2018) directly to GPT, Claude, and Gemini today (BPE tokens, Embeddings, Self-Attention, RLHF, Hallucinations).
+        3. **5-Step Homework:** Formulate your Scramble theory, post `1✓ / 1?` in the NYU Google Doc, watch the `ml5.js` video, and collect Final Project seeds.
+        4. **Interactive Sandbox (Tab 5 LLM Lab) & Offline SOTA Pack:** Test live BPE slicing, Q·K attention, and Clever Hans scrubbing in `studio.html`, or study offline with **Readest EPUB3**, **Typst PDF**, and **Anki FSRS-6**.
 
 === "中文 Reading Helper"
     - **本周核心问题：** 计算机把语言拆分再重组，算真正“理解”语义吗？还是在利用统计规律投机取巧（像会做算术的“聪明汉斯”马）？
     - **四步学习路径（约 35 分钟）：**
-      1. **精读导览（`§1–§5`）：** 每一页只讲清一个核心章节，中英对照 + 图解 + 趣味冷知识 + 自测题。
-      2. **现代大模型（LLM）基础：** 把 2018 年的 BERT 衔接到今天的 GPT / Claude / Gemini（分词 BPE、词向量、自注意力、RLHF 对齐、幻觉本质）。
-      3. **五步作业提交：** 写随机词改进假设 → 共享文档标注 `1✓ / 1?` → 看 `ml5.js` 视频 → 收集期末素材 → 一键生成 Wiki 提交行。
-      4. **离线阅读器 / 实验台：** 下载 EPUB3 电子书放进 **Readest**（Mac/iPhone/iPad 听书+高亮），或在互动实验室测试马尔可夫链。
+
+        1. **精读导览（`§1–§5`）：** 每一页只讲清一个核心章节，中英对照 + 图解 + 趣味冷知识 + 自测题。
+        2. **现代大模型（LLM）基础：** 把 2018 年的 BERT 衔接到今天的 GPT / Claude / Gemini（分词 BPE、词向量、自注意力、RLHF 对齐、幻觉本质）。
+        3. **五步作业提交：** 写随机词改进假设 → 共享文档标注 `1✓ / 1?` → 看 `ml5.js` 视频 → 收集期末素材 → 一键生成 Wiki 提交行。
+        4. **互动实验台（Tab 5 LLM Lab）与离线大礼包：** 在 `studio.html` 实测 BPE 切片、Q·K 注意力与“聪明汉斯”线索擦除，或下载 **Readest EPUB3 电子书**、**Typst 打印 PDF 讲义** 与 **Anki FSRS-6 记忆卡** 离线复习。
 
 ---
 
@@ -39,8 +43,9 @@ title: Start Here · Week 12 Studio
 |---|---|---|
 | **[1. Guided Reading (§1–§5)](reading/index.md)** | Why BERT beat humans on GLUE (`69 → 87+`) and collapsed (`77 → 53`) when cue words were scrubbed | *Quanta* reading + `1✓ / 1?` Google Doc comments |
 | **[2. Modern LLM Foundations](llm-foundations/index.md)** | How modern LLMs work end-to-end: Tokenization → Embeddings → Attention → Pretraining → RLHF | Deeper intuition on GPT, Claude & Gemini |
-| **[3. 5-Step Homework Guide](homework/index.md)** | Step-by-step instructions + one-click Draft Exporter (`./homework.html`) | Finishing `Homework-Mimi-04` quickly |
-| **[4. Readest EPUB3 & Tools](tools/index.md)** | Offline EPUB3 ebook for Readest + Interactive `p5.js` / `ml5.js` Studio | Commute reading on iPhone / iPad |
+| **[3. Tab 5 · Modern LLM Lab](studio.html)** | Interactive BPE subword slicer (`"strawberry"`), Q·K word-order switcher, Clever Hans slider + `p5.js` / `ml5.js` | Hands-on intuition in the browser |
+| **[4. 5-Step Homework Guide](homework/index.md)** | Step-by-step instructions + one-click Draft Exporter (`./homework.html`) | Finishing `Homework-Mimi-04` quickly |
+| **[5. SOTA Downloads & Tools](tools/index.md)** | Readest EPUB3 book, Typst Print/iPad PDF handout, 24-card Anki FSRS-6 deck & [Open-Source Stack](tools/sota-stack.md) | Offline iPad/iPhone study & spaced recall |
 
 !!! info "Interesting Fact · 趣味冷知识"
     The original *Quanta Magazine* article was published on **October 17, 2019** — almost a year after Google open-sourced **BERT**. Within 3 years of BERT proving that *pretraining + self-attention* works, scaling that exact Transformer idea produced ChatGPT, Claude, and Gemini!

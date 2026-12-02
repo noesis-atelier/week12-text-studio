@@ -10,7 +10,7 @@ title: Tokenization & Embeddings
 === "中文 Reading Helper"
     **大模型“读懂”文字前，先把文字变成几何数字：** 第一步用 **BPE 子词分词**把句子切成整数 ID 序列；第二步查 **词向量矩阵（Embeddings）**，把每个 ID 变成高维空间里的坐标箭头，意义相近的词方向一致。
 
-![Scramble to Self-Attention Ladder](../assets/diagrams/scramble-to-attention.svg)
+![BPE Tokenization and Semantic Vector Geometry](../assets/diagrams/llm-tokenization-geometry.svg)
 
 ---
 
@@ -38,7 +38,8 @@ title: Tokenization & Embeddings
 
 ??? question "Check Your Understanding · 自测一题"
     **What is the key job difference between `splitTokens()` in Mimi's p5.js sketch and BPE tokenization in LLMs?**
-    - `splitTokens()` splits naively on spaces (`"running"` and `"runner"` become completely unrelated tokens), whereas **BPE** splits common stems (`"run"` + `"ning"`, `"run"` + `"ner"`) and merges frequent byte pairs so the model shares meaning across word families and languages!
+
+    `splitTokens()` splits naively on spaces (`"running"` and `"runner"` become completely unrelated tokens), whereas **BPE** splits common stems (`"run"` + `"ning"`, `"run"` + `"ner"`) and merges frequent byte pairs so the model shares meaning across word families and languages!
 
 !!! tip "Compare in p5.js Studio · 代码对比"
     Remember Mimi's sketch `-mE9aOLiU` (`word_count`)? It maps each word string to a frequency count. An LLM's **Embedding Layer** maps each subword token ID to a rich dense vector instead of a single number!

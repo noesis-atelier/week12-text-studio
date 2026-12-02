@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 240" role="img" aria-label="Bag of Words versus Syntax tracking WHO, ACTION, and TO WHOM for man bit dog versus dog bit man, plus Chinese Room note">
+  <defs>
+    <marker id="arrow-patina" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1 1 L 7 4 L 1 7 z" fill="#5fb8a6"/>
+    </marker>
+    <marker id="arrow-amber" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M 1 1 L 7 4 L 1 7 z" fill="#d9a45b"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas ground -->
+  <rect x="0" y="0" width="880" height="240" rx="10" fill="#111214" stroke="#262b33" stroke-width="1.5"/>
+
+  <!-- Eyebrow -->
+  <text x="24" y="27" fill="#a8abb2" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="0.6">§2 · WORD ORDER &amp; SYNTAX · 词袋模型 VS. 语序结构 (“MAN BIT DOG” VS. “DOG BIT MAN”)</text>
+
+  <!-- Left Panel: Mixed Bag of Words -->
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <rect x="24" y="42" width="308" height="148" rx="8" fill="#15171a" stroke="#7aa7d9" stroke-width="1.5"/>
+    <text x="42" y="65" fill="#7aa7d9" font-size="13.5" font-weight="700">Bag of Words · 无序词袋 (Pre-2018)</text>
+
+    <!-- Jumbled bag box -->
+    <rect x="42" y="77" width="272" height="54" rx="7" fill="#191c21" stroke="#353c47" stroke-width="1.2"/>
+    <g transform="rotate(-5 95 104)">
+      <rect x="64" y="90" width="60" height="26" rx="5" fill="#171f29" stroke="#7aa7d9" stroke-width="1.1"/>
+      <text x="94" y="108" text-anchor="middle" fill="#eceae4" font-size="12.5" font-weight="600">man</text>
+    </g>
+    <g transform="rotate(6 178 104)">
+      <rect x="150" y="90" width="54" height="26" rx="5" fill="#171f29" stroke="#7aa7d9" stroke-width="1.1"/>
+      <text x="177" y="108" text-anchor="middle" fill="#eceae4" font-size="12.5" font-weight="600">bit</text>
+    </g>
+    <g transform="rotate(-4 260 104)">
+      <rect x="230" y="90" width="60" height="26" rx="5" fill="#171f29" stroke="#7aa7d9" stroke-width="1.1"/>
+      <text x="260" y="108" text-anchor="middle" fill="#eceae4" font-size="12.5" font-weight="600">dog</text>
+    </g>
+
+    <text x="178" y="152" text-anchor="middle" fill="#d9a45b" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="600">"man bit dog" == "dog bit man"</text>
+    <text x="178" y="174" text-anchor="middle" fill="#a8abb2" font-size="11.5">Same word counts → loses who did what</text>
+  </g>
+
+  <!-- Right Panel: Syntax Tracking WHO -> ACTION -> TO WHOM -->
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <rect x="348" y="42" width="508" height="148" rx="8" fill="#162420" stroke="#5fb8a6" stroke-width="1.5"/>
+    <text x="366" y="65" fill="#5fb8a6" font-size="13.5" font-weight="700">Syntax Structure · 预训练学会追踪语序角色</text>
+
+    <!-- Column headers -->
+    <text x="404" y="85" text-anchor="middle" fill="#a8abb2" font-family="ui-monospace, Menlo, monospace" font-size="10.5">WHO · 主语</text>
+    <text x="524" y="85" text-anchor="middle" fill="#a8abb2" font-family="ui-monospace, Menlo, monospace" font-size="10.5">ACTION · 动作</text>
+    <text x="644" y="85" text-anchor="middle" fill="#a8abb2" font-family="ui-monospace, Menlo, monospace" font-size="10.5">TO WHOM · 宾语</text>
+    <text x="774" y="85" text-anchor="middle" fill="#a8abb2" font-family="ui-monospace, Menlo, monospace" font-size="10.5">MEANING · 语义</text>
+
+    <!-- Row 1: man -> bit -> dog -->
+    <rect x="370" y="96" width="68" height="28" rx="6" fill="#241d15" stroke="#d9a45b" stroke-width="1.3"/>
+    <text x="404" y="115" text-anchor="middle" fill="#eceae4" font-size="13" font-weight="600">man</text>
+    <path d="M 442 110 L 484 110" stroke="#d9a45b" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+
+    <rect x="490" y="96" width="68" height="28" rx="6" fill="#191c21" stroke="#353c47" stroke-width="1.3"/>
+    <text x="524" y="115" text-anchor="middle" fill="#eceae4" font-size="13" font-weight="600">bit</text>
+    <path d="M 562 110 L 604 110" stroke="#d9a45b" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+
+    <rect x="610" y="96" width="68" height="28" rx="6" fill="#191c21" stroke="#353c47" stroke-width="1.3"/>
+    <text x="644" y="115" text-anchor="middle" fill="#eceae4" font-size="13" font-weight="600">dog</text>
+
+    <rect x="700" y="96" width="138" height="28" rx="6" fill="#241d15" stroke="#d9a45b" stroke-opacity="0.7" stroke-width="1"/>
+    <text x="769" y="114" text-anchor="middle" fill="#d9a45b" font-size="11.5" font-weight="600">Man attacks · 人咬狗</text>
+
+    <!-- Row 2: dog -> bit -> man -->
+    <rect x="370" y="140" width="68" height="28" rx="6" fill="#15171a" stroke="#5fb8a6" stroke-width="1.3"/>
+    <text x="404" y="159" text-anchor="middle" fill="#eceae4" font-size="13" font-weight="600">dog</text>
+    <path d="M 442 154 L 484 154" stroke="#5fb8a6" stroke-width="1.8" marker-end="url(#arrow-patina)"/>
+
+    <rect x="490" y="140" width="68" height="28" rx="6" fill="#191c21" stroke="#353c47" stroke-width="1.3"/>
+    <text x="524" y="159" text-anchor="middle" fill="#eceae4" font-size="13" font-weight="600">bit</text>
+    <path d="M 562 154 L 604 154" stroke="#5fb8a6" stroke-width="1.8" marker-end="url(#arrow-patina)"/>
+
+    <rect x="610" y="140" width="68" height="28" rx="6" fill="#191c21" stroke="#353c47" stroke-width="1.3"/>
+    <text x="644" y="159" text-anchor="middle" fill="#eceae4" font-size="13" font-weight="600">man</text>
+
+    <rect x="700" y="140" width="138" height="28" rx="6" fill="#15171a" stroke="#5fb8a6" stroke-opacity="0.7" stroke-width="1"/>
+    <text x="769" y="158" text-anchor="middle" fill="#5fb8a6" font-size="11.5" font-weight="600">Dog attacks · 狗咬人</text>
+  </g>
+
+  <!-- Bottom Note: Chinese Room -->
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <rect x="24" y="198" width="832" height="28" rx="6" fill="#191c21" stroke="#262b33" stroke-width="1.2"/>
+    <rect x="32" y="203" width="150" height="18" rx="4" fill="#241d15" stroke="#d9a45b" stroke-opacity="0.6" stroke-width="1"/>
+    <text x="107" y="216" text-anchor="middle" fill="#d9a45b" font-size="11" font-weight="600">Chinese Room · 中文屋</text>
+    <text x="196" y="216" fill="#a8abb2" font-size="11.5">Hand-written lookup rules break on real slang — self-supervised pretraining learns syntax directly from text.</text>
+  </g>
+</svg>
