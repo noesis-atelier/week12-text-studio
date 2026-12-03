@@ -54,6 +54,7 @@ function buildAll() {
 
   for (const fileName of [
     "MANIFEST.json",
+    "assignment.html",
     "homework.html",
     "homework-app.js",
     "studio.html",
